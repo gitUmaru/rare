@@ -8,6 +8,7 @@ from .mixture import (
     uniform_grid,
     wilson,
 )
+from .score_net import LearnedScore, ScoreNet, load_checkpoint, save_checkpoint, train_score_net
 
 __all__ = [
     "GaussianMixture",
@@ -18,4 +19,9 @@ __all__ = [
     "rare_region",
     "uniform_grid",
     "wilson",
+    "LearnedScore",
+    "ScoreNet",
+    "load_checkpoint",
+    "save_checkpoint",
+    "train_score_net",
 ]

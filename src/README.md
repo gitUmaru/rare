@@ -13,6 +13,11 @@
 - `experiments/factor_sweep_experiment.py` — sweeps separation, rare weight, step budget and
   step spacing (eight schedules) with the exact score and no network. Writes `results/factor_sweep/` and
   `figures/factor_sweep_*.png`. See `docs/FACTOR_SWEEP.md`.
+- `models/score_net.py` — small noise-conditioned MLP trained by denoising score matching on the
+  training points only, plus `LearnedScore`, a drop-in replacement for `GaussianMixture`.
+- `experiments/learned_score_experiment.py` — M5: trains one network per case, saves the checkpoint,
+  and reruns the schedule comparison with exact vs learned score. Writes `results/learned_score/` and
+  `figures/learned_score_*.png`. Final cases stay locked until `--frozen`. See `docs/LEARNED_SCORE.md`.
 - `plot_data.py` — the original numpy/matplotlib figure script.
 
 ## Running the torch replica
