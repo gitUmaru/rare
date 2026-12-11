@@ -71,6 +71,8 @@ All four layouts, with 8 steps shown for both schedules:
 | rare 8%, sep 0.8 | −0.05 | −0.16 | +10.69 | +10.70 | +5.93 | +5.77 |
 | rare 8%, sep 2.0 | +0.38 | +0.51 | +5.98 | +6.06 | +3.21 | +3.29 |
 
+These two tables show only 1,024 and 8 steps. Every other step count (4, 16, 32, 64 and 128) and the uniform schedule at 1,024 steps are in Figure 1, in the appendix at the end of this note, and in `results/learned_score/summary_development.json`. The conclusion is the same at every setting: the learned score is never more than 0.31 pp away from the exact score.
+
 Read across a row:
 
 - **Exact score, 1,024 quadratic steps** is the floor.
@@ -121,3 +123,94 @@ At 8 steps (uniform or quadratic) the two are within 0.005 of each other in ever
 - **Not tested: other schedules or Umar's factor-sweep geometries.** Only the two starter schedules and the 12 supplied development cases were used.
 - **The clamp at $v = 10^{-3}$.** It only affects grids that evaluate the score below $10^{-3}$, which here means the last step of the quadratic 128- and 1,024-step runs.
   At that level the true score changes by under 1%.
+
+## Appendix: every step count and both schedules
+
+Every number the experiment produced for the rare-region error, so nothing above is a hand-picked subset.
+Each value is the mean over seeds 940, 941 and 942, in pp (generated share minus reference share).
+"Learned minus exact" is the paired difference between the two scores from the same 5,000 starting points.
+"Seeds where the difference is significant" counts the seeds (out of 3) whose paired 95% interval for learned minus exact excludes zero.
+
+### Layout: rare weight 2%, separation 0.8 (reference share 6.75%)
+
+| Schedule | Steps | Exact score: error (pp) | Learned score: error (pp) | Learned minus exact (pp) | Seeds where the difference is significant | Exact score: sliced Wasserstein | Learned score: sliced Wasserstein |
+|---|---|---|---|---|---|---|---|
+| uniform | 4 | +15.70 | +15.83 | +0.13 | 2 of 3 | 0.467 | 0.466 |
+| uniform | 8 | +13.51 | +13.83 | +0.31 | 2 of 3 | 0.285 | 0.284 |
+| uniform | 16 | +10.91 | +11.17 | +0.27 | 2 of 3 | 0.173 | 0.173 |
+| uniform | 32 | +7.66 | +7.91 | +0.25 | 2 of 3 | 0.104 | 0.104 |
+| uniform | 64 | +4.77 | +4.79 | +0.03 | 0 of 3 | 0.060 | 0.060 |
+| uniform | 128 | +2.73 | +2.79 | +0.07 | 1 of 3 | 0.034 | 0.035 |
+| uniform | 1,024 | +0.30 | +0.38 | +0.08 | 0 of 3 | 0.015 | 0.019 |
+| quadratic | 4 | +11.88 | +12.11 | +0.23 | 2 of 3 | 0.271 | 0.271 |
+| quadratic | 8 | +7.22 | +7.36 | +0.14 | 1 of 3 | 0.124 | 0.123 |
+| quadratic | 16 | +4.06 | +4.20 | +0.14 | 1 of 3 | 0.061 | 0.061 |
+| quadratic | 32 | +2.17 | +2.29 | +0.13 | 1 of 3 | 0.033 | 0.034 |
+| quadratic | 64 | +0.99 | +1.27 | +0.29 | 3 of 3 | 0.020 | 0.023 |
+| quadratic | 128 | +0.45 | +0.61 | +0.15 | 1 of 3 | 0.016 | 0.020 |
+| quadratic | 1,024 | -0.00 | +0.10 | +0.10 | 1 of 3 | 0.015 | 0.019 |
+
+Sliced Wasserstein floor (two batches of real reference points): 0.015.
+
+### Layout: rare weight 2%, separation 2.0 (reference share 1.98%)
+
+| Schedule | Steps | Exact score: error (pp) | Learned score: error (pp) | Learned minus exact (pp) | Seeds where the difference is significant | Exact score: sliced Wasserstein | Learned score: sliced Wasserstein |
+|---|---|---|---|---|---|---|---|
+| uniform | 4 | +11.41 | +11.41 | +0.01 | 1 of 3 | 0.530 | 0.530 |
+| uniform | 8 | +6.75 | +6.77 | +0.02 | 0 of 3 | 0.371 | 0.374 |
+| uniform | 16 | +3.53 | +3.27 | -0.27 | 2 of 3 | 0.237 | 0.240 |
+| uniform | 32 | +1.60 | +1.39 | -0.21 | 1 of 3 | 0.138 | 0.142 |
+| uniform | 64 | +0.56 | +0.54 | -0.02 | 1 of 3 | 0.077 | 0.081 |
+| uniform | 128 | +0.21 | +0.23 | +0.02 | 1 of 3 | 0.044 | 0.050 |
+| uniform | 1,024 | -0.12 | -0.03 | +0.09 | 1 of 3 | 0.026 | 0.033 |
+| quadratic | 4 | +5.99 | +5.69 | -0.30 | 3 of 3 | 0.331 | 0.333 |
+| quadratic | 8 | +2.74 | +2.79 | +0.05 | 2 of 3 | 0.165 | 0.170 |
+| quadratic | 16 | +1.12 | +1.19 | +0.07 | 2 of 3 | 0.084 | 0.088 |
+| quadratic | 32 | +0.44 | +0.46 | +0.02 | 3 of 3 | 0.046 | 0.052 |
+| quadratic | 64 | +0.17 | +0.21 | +0.04 | 1 of 3 | 0.030 | 0.038 |
+| quadratic | 128 | +0.00 | +0.08 | +0.08 | 1 of 3 | 0.026 | 0.034 |
+| quadratic | 1,024 | -0.13 | -0.06 | +0.07 | 1 of 3 | 0.025 | 0.033 |
+
+Sliced Wasserstein floor (two batches of real reference points): 0.034.
+
+### Layout: rare weight 8%, separation 0.8 (reference share 11.91%)
+
+| Schedule | Steps | Exact score: error (pp) | Learned score: error (pp) | Learned minus exact (pp) | Seeds where the difference is significant | Exact score: sliced Wasserstein | Learned score: sliced Wasserstein |
+|---|---|---|---|---|---|---|---|
+| uniform | 4 | +12.08 | +12.05 | -0.03 | 0 of 3 | 0.461 | 0.462 |
+| uniform | 8 | +10.69 | +10.70 | +0.01 | 0 of 3 | 0.276 | 0.277 |
+| uniform | 16 | +8.64 | +8.73 | +0.09 | 1 of 3 | 0.164 | 0.165 |
+| uniform | 32 | +6.18 | +6.20 | +0.02 | 2 of 3 | 0.098 | 0.098 |
+| uniform | 64 | +4.07 | +3.98 | -0.09 | 1 of 3 | 0.056 | 0.057 |
+| uniform | 128 | +2.33 | +2.19 | -0.13 | 1 of 3 | 0.031 | 0.033 |
+| uniform | 1,024 | +0.31 | +0.21 | -0.11 | 1 of 3 | 0.012 | 0.015 |
+| quadratic | 4 | +9.42 | +9.47 | +0.05 | 0 of 3 | 0.265 | 0.267 |
+| quadratic | 8 | +5.93 | +5.77 | -0.15 | 1 of 3 | 0.119 | 0.121 |
+| quadratic | 16 | +3.40 | +3.42 | +0.02 | 2 of 3 | 0.058 | 0.059 |
+| quadratic | 32 | +1.82 | +1.73 | -0.09 | 1 of 3 | 0.030 | 0.032 |
+| quadratic | 64 | +0.95 | +0.77 | -0.19 | 1 of 3 | 0.017 | 0.020 |
+| quadratic | 128 | +0.49 | +0.30 | -0.19 | 1 of 3 | 0.013 | 0.016 |
+| quadratic | 1,024 | -0.05 | -0.16 | -0.11 | 1 of 3 | 0.011 | 0.015 |
+
+Sliced Wasserstein floor (two batches of real reference points): 0.015.
+
+### Layout: rare weight 8%, separation 2.0 (reference share 7.98%)
+
+| Schedule | Steps | Exact score: error (pp) | Learned score: error (pp) | Learned minus exact (pp) | Seeds where the difference is significant | Exact score: sliced Wasserstein | Learned score: sliced Wasserstein |
+|---|---|---|---|---|---|---|---|
+| uniform | 4 | +9.31 | +9.37 | +0.06 | 0 of 3 | 0.503 | 0.504 |
+| uniform | 8 | +5.98 | +6.06 | +0.08 | 1 of 3 | 0.354 | 0.356 |
+| uniform | 16 | +3.46 | +3.35 | -0.11 | 1 of 3 | 0.229 | 0.230 |
+| uniform | 32 | +1.90 | +1.87 | -0.03 | 2 of 3 | 0.136 | 0.136 |
+| uniform | 64 | +1.07 | +1.18 | +0.11 | 2 of 3 | 0.076 | 0.076 |
+| uniform | 128 | +0.65 | +0.83 | +0.17 | 3 of 3 | 0.043 | 0.044 |
+| uniform | 1,024 | +0.39 | +0.53 | +0.15 | 3 of 3 | 0.021 | 0.024 |
+| quadratic | 4 | +5.81 | +5.69 | -0.11 | 1 of 3 | 0.319 | 0.320 |
+| quadratic | 8 | +3.21 | +3.29 | +0.09 | 2 of 3 | 0.162 | 0.164 |
+| quadratic | 16 | +1.75 | +1.94 | +0.19 | 3 of 3 | 0.084 | 0.085 |
+| quadratic | 32 | +0.99 | +1.21 | +0.21 | 3 of 3 | 0.046 | 0.047 |
+| quadratic | 64 | +0.65 | +0.87 | +0.23 | 3 of 3 | 0.029 | 0.031 |
+| quadratic | 128 | +0.51 | +0.63 | +0.13 | 3 of 3 | 0.023 | 0.025 |
+| quadratic | 1,024 | +0.38 | +0.51 | +0.13 | 3 of 3 | 0.021 | 0.023 |
+
+Sliced Wasserstein floor (two batches of real reference points): 0.029.
