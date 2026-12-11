@@ -81,7 +81,7 @@ The one-time cost equals generating about 25 million samples at 8 steps.
 Dashed lines are the hand-made schedules and solid lines the learned ones.
 The network and per-layout lines lie on top of each other in the first two panels.
 
-| Steps | Best hand-made, mean pp | Shared | Network | Per layout | Network beats best hand-made per layout | Network loses |
+| Steps | Best hand-made schedule: mean error over 60 layouts (pp) | Shared learned schedule: mean error (pp) | Network schedule: mean error (pp) | Per-layout learned schedule: mean error (pp) | Layouts where the network beats the best hand-made schedule for that layout by > 0.2 pp | Layouts where the network loses by > 0.2 pp |
 |---|---|---|---|---|---|---|
 | 4 | 5.46 (`two_piece`) | 5.22 | 4.78 | 4.76 | 50 of 60 | 1 |
 | 8 | 2.91 (`two_piece`) | 2.67 | 2.43 | 2.42 | 46 of 60 | 1 |
@@ -104,14 +104,14 @@ This matches Result 4 in `SENSITIVITY_DIAGNOSTIC.md`, from a different method: d
 
 ## Course development cases
 
-Mean absolute error over the 12 cases, in pp. The numbers in parentheses count cases significantly better / worse than quadratic.
+Mean absolute rare-region error over the 12 cases, in pp. The numbers in parentheses are (cases significantly better than quadratic / cases significantly worse than quadratic), out of 12.
 
-| Steps | Score | quadratic | `two_piece` | shared | network |
+| Steps | Score used by the sampler | Quadratic schedule (hand-made) | `two_piece` schedule (hand-made) | Shared learned schedule | Network schedule |
 |---|---|---|---|---|---|
-| 8 | exact | 4.77 | 3.94 (6/2) | 3.60 (9/1) | **3.39 (12/0)** |
-| 8 | learned (M5) | 4.80 | 4.03 (6/3) | 3.68 (9/0) | **3.44 (12/0)** |
-| 16 | exact | 2.58 | 2.10 (6/3) | 1.92 (10/0) | **1.75 (12/0)** |
-| 16 | learned (M5) | 2.69 | 2.17 (6/4) | 1.98 (10/0) | **1.79 (12/0)** |
+| 8 | exact score (the formula) | 4.77 | 3.94 (6/2) | 3.60 (9/1) | **3.39 (12/0)** |
+| 8 | learned score (M5 network) | 4.80 | 4.03 (6/3) | 3.68 (9/0) | **3.44 (12/0)** |
+| 16 | exact score (the formula) | 2.58 | 2.10 (6/3) | 1.92 (10/0) | **1.75 (12/0)** |
+| 16 | learned score (M5 network) | 2.69 | 2.17 (6/4) | 1.98 (10/0) | **1.79 (12/0)** |
 
 Against the best of quadratic, `power_2`, `geometric` and `two_piece` chosen separately for each case (an optimistic baseline), the network is significantly better in 12 of 12 cases at 4, 8 and 16 steps with both scores.
 At 32 steps it is better in 11 of 12 cases with the exact score and 7 of 12 with the learned score, and worse in none.

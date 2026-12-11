@@ -40,12 +40,12 @@ For each of the 12 development cases, one network was trained on that case's 6,0
   Because the starting points are shared, every difference is paired.
   Its 95% interval is $\bar d \pm 1.96\,\mathrm{sd}(d)/\sqrt{5000}$, where $d$ is the per-point difference in the 0/1 rare label.
 - **Reference.** Errors are measured against the rare-region share of the case's 50,000 reference points.
-  "Fine" means the quadratic schedule at 1,024 steps.
+  The careful baseline is always the quadratic schedule at 1,024 steps; the docs say "1,024 quadratic steps" wherever it is used.
 
 ## Short answer
 
 - **The network is accurate.** Its score is within 0.3% (relative squared error) of the exact score for $v \ge 0.1$, and within 6% at the smallest variance $v = 10^{-3}$ (Figure 2).
-- **Score error is tiny next to step error.** With fine sampling, swapping the exact score for the learned one moves the rare-region probability by −0.11 to +0.13 pp.
+- **Score error is tiny next to step error.** With 1,024 quadratic steps, swapping the exact score for the learned one moves the rare-region probability by −0.11 to +0.13 pp.
   With 8 uniform steps, the step error is 5.6 to 13.5 pp, about 40 to 130 times larger.
 - **The conclusion does not change.** With the learned score, quadratic spacing still beats uniform spacing at equal steps in every geometry and every seed, at 4 to 128 steps.
   The paired 95% interval lies below zero in all 3 of 3 seeds each time, and the size of the gain matches the exact score to within 0.4 pp.
@@ -53,9 +53,18 @@ For each of the 12 development cases, one network was trained on that case's 6,0
 
 ## The four-box table
 
-Rare-region error in pp (generated minus reference), mean over seeds 940, 941 and 942.
+Rare-region error in pp (generated share minus reference share), mean over seeds 940, 941 and 942.
 
-| Geometry | Exact, fine | Learned, fine | Exact, 8 uniform | Learned, 8 uniform | Exact, 8 quadratic | Learned, 8 quadratic |
+The simple version, for one layout (rare 2%, sep 0.8):
+
+| | 1,024 steps, quadratic schedule (careful) | 8 steps, uniform schedule (rushed) |
+|---|---|---|
+| **Exact score** (the formula) | −0.00 | +13.51 |
+| **Learned score** (the M5 network) | +0.10 | +13.83 |
+
+All four layouts, with 8 steps shown for both schedules:
+
+| Layout | Exact score, 1,024 steps, quadratic | Learned score, 1,024 steps, quadratic | Exact score, 8 steps, uniform | Learned score, 8 steps, uniform | Exact score, 8 steps, quadratic | Learned score, 8 steps, quadratic |
 |---|---|---|---|---|---|---|
 | rare 2%, sep 0.8 | −0.00 | +0.10 | +13.51 | +13.83 | +7.22 | +7.36 |
 | rare 2%, sep 2.0 | −0.13 | −0.06 | +6.75 | +6.77 | +2.74 | +2.79 |
@@ -64,13 +73,13 @@ Rare-region error in pp (generated minus reference), mean over seeds 940, 941 an
 
 Read across a row:
 
-- **Exact, fine** is the floor.
+- **Exact score, 1,024 quadratic steps** is the floor.
   It is not exactly zero because 5,000 starting points estimate the rate with a standard error of 0.2 to 0.5 pp.
   The +0.38 in the last row is about one standard error.
-- **Learned minus exact, fine** is the **score error** alone: +0.10, +0.07, −0.11 and +0.13 pp.
-- **Exact, 8 steps minus exact, fine** is the **discretization error** alone: 13.5, 6.9, 10.7 and 5.6 pp with uniform spacing, and 7.2, 2.9, 6.0 and 2.8 pp with quadratic.
-- **Learned, 8 steps** carries both.
-  It is within 0.32 pp of exact at 8 steps, so the two errors roughly add, with no sign that they amplify each other.
+- **Learned score minus exact score, both at 1,024 quadratic steps,** is the **score error** alone: +0.10, +0.07, −0.11 and +0.13 pp.
+- **Exact score at 8 steps minus exact score at 1,024 quadratic steps** is the **discretization error** (error from too few steps) alone: 13.5, 6.9, 10.7 and 5.6 pp with uniform spacing, and 7.2, 2.9, 6.0 and 2.8 pp with quadratic.
+- **Learned score at 8 steps** carries both.
+  It is within 0.32 pp of the exact score at 8 steps (same schedule), so the two errors roughly add, with no sign that they amplify each other.
 
 Over all 4 geometries, 2 schedules and 7 budgets, the largest gap between learned and exact is 0.31 pp (rare 2%, sep 0.8, 8 uniform steps).
 Its interval excludes zero in 2 of 3 seeds.
@@ -98,8 +107,8 @@ Even there it stays under 6%.
 ## Distribution quality
 
 The sliced Wasserstein distance (32 random projections, 5,000 points) shows the same thing.
-At fine sampling the learned score sits slightly above the exact score: 0.019 against 0.015 for rare 2%, sep 0.8, with a floor of 0.015 between two reference subsets.
-At 8 steps the two are within 0.005 of each other in every geometry, because step error dominates.
+At 1,024 quadratic steps the learned score sits slightly above the exact score: 0.019 against 0.015 for rare 2%, sep 0.8, with a floor of 0.015 between two reference subsets.
+At 8 steps (uniform or quadratic) the two are within 0.005 of each other in every layout, because step error dominates.
 
 ## What this does and does not show
 
