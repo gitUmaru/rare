@@ -18,6 +18,12 @@
 - `experiments/learned_score_experiment.py` — M5: trains one network per case, saves the checkpoint,
   and reruns the schedule comparison with exact vs learned score. Writes `results/learned_score/` and
   `figures/learned_score_*.png`. Final cases stay locked until `--frozen`. See `docs/LEARNED_SCORE.md`.
+- `models/learned_schedule.py` — trainable step schedules (softmax over step sizes in sigma), a
+  smooth rare-region label for gradients, and `ScheduleNet`, which maps (separation, rare weight) to a schedule.
+- `experiments/learned_schedule_experiment.py` — learns per-layout, shared and network schedules and
+  compares them with the eight hand-made ones on the 60 factor-sweep layouts and the 12 development
+  cases (exact and learned score). Writes `results/learned_schedule/` and `figures/learned_schedule_*.png`.
+  See `docs/LEARNED_SCHEDULE.md`.
 - `plot_data.py` — the original numpy/matplotlib figure script.
 
 ## Running the torch replica
