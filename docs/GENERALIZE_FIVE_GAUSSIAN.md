@@ -38,6 +38,14 @@ At small separation the four common blobs crowd right up against the rare wedge,
 rare region swells to 9.8% of the mass. At large separation the rare blob stands alone and
 the region holds only 2.6%, close to its latent 2% weight.
 
+![The four geometries: four common blobs (blue, black stars) and one rare blob (red star) with its Voronoi region shaded. At sep 0.8 the blobs merge and the rare region is large; at sep 2.0 the rare blob is isolated and its region is small.](../figures/five_gaussian_datasets.png)
+
+The figure makes the crowding concrete. In the left two panels (sep 0.8) the five blobs
+merge into one cloud and the shaded rare wedge captures a large slice of it; in the right
+two panels (sep 2.0) the rare blob sits clear of the four common ones and its wedge is a
+thin, lightly populated sliver. That difference in how much mass the rare region holds is
+what drives the error, as the next section shows.
+
 ## Short answer
 
 - **The sampler-side findings generalize.** More steps shrink the error toward zero in
@@ -68,6 +76,8 @@ rare weight 2%.
 | sep 0.8 (crowded), two_piece | 0.84 | 0.57 | 0.42 | 0.26 | 0.13 |
 | sep 2.0 (isolated), uniform | 7.57 | 6.94 | 5.41 | 3.46 | 0.96 |
 | sep 2.0 (isolated), two_piece | 3.80 | 2.25 | 1.17 | 0.52 | −0.01 |
+
+![Signed rare-region error against step count, one line per geometry and schedule. Every line falls toward zero as steps grow; the solid two_piece lines sit below the dashed uniform lines; the isolated sep-2.0 case (red) has the largest error.](../figures/five_gaussian_error_vs_steps.png)
 
 Three things match the three-component story:
 
