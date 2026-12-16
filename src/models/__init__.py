@@ -9,6 +9,7 @@ from .mixture import (
     wilson,
 )
 from .score_net import LearnedScore, ScoreNet, load_checkpoint, save_checkpoint, train_score_net
+from .mnist_ae import Decoder, Encoder
 
 __all__ = [
     "GaussianMixture",
@@ -24,4 +25,6 @@ __all__ = [
     "load_checkpoint",
     "save_checkpoint",
     "train_score_net",
+    "Encoder",
+    "Decoder",
 ]
