@@ -142,6 +142,22 @@ class LearnedScore:
     def rare_region(self, x):
         return rare_region(x, self.means)
 
+    def perturb_weights(self, rel_w, gen):
+        """Return a copy with Gaussian noise added to every weight tensor.
+
+        Each parameter tensor gets noise of standard deviation rel_w times that
+        tensor's own standard deviation, so every layer is perturbed in proportion
+        to its own scale (buffers such as data_var and freqs are left untouched).
+        This is the model-side analogue of the point nudge: it probes how sensitive
+        the output is to the learned parameters, in the spirit of Fisher information.
+        """
+        net = copy.deepcopy(self.net)
+        with torch.no_grad():
+            for p in net.parameters():
+                scale = rel_w * float(p.detach().std()) if p.numel() > 1 else rel_w
+                p.add_(torch.randn(p.shape, generator=gen) * scale)
+        return LearnedScore(net, self.means, v_min=self.v_min)
+
 
 def save_checkpoint(path, net, meta):
     torch.save({"state_dict": net.state_dict(), "data_var": float(net.data_var),
