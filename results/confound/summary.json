@@ -1,0 +1,362 @@
+[
+  {
+    "score": "exact",
+    "schedule": "uniform",
+    "steps": 4,
+    "signed_error_pct": 11.903333333333334,
+    "rate_pct": 19.278333333333332,
+    "auroc_point": 0.6870485122005144,
+    "auroc_minority": null
+  },
+  {
+    "score": "exact",
+    "schedule": "uniform",
+    "steps": 8,
+    "signed_error_pct": 9.015,
+    "rate_pct": 16.390000000000004,
+    "auroc_point": 0.7315104603767395,
+    "auroc_minority": null
+  },
+  {
+    "score": "exact",
+    "schedule": "uniform",
+    "steps": 16,
+    "signed_error_pct": 6.415000000000002,
+    "rate_pct": 13.79,
+    "auroc_point": null,
+    "auroc_minority": null
+  },
+  {
+    "score": "exact",
+    "schedule": "uniform",
+    "steps": 32,
+    "signed_error_pct": 4.115,
+    "rate_pct": 11.49,
+    "auroc_point": null,
+    "auroc_minority": null
+  },
+  {
+    "score": "exact",
+    "schedule": "uniform",
+    "steps": 128,
+    "signed_error_pct": 1.2583333333333333,
+    "rate_pct": 8.633333333333335,
+    "auroc_point": null,
+    "auroc_minority": null
+  },
+  {
+    "score": "exact",
+    "schedule": "two_piece",
+    "steps": 4,
+    "signed_error_pct": 6.88,
+    "rate_pct": 14.254999999999997,
+    "auroc_point": 0.7553122738997141,
+    "auroc_minority": null
+  },
+  {
+    "score": "exact",
+    "schedule": "two_piece",
+    "steps": 8,
+    "signed_error_pct": 3.725,
+    "rate_pct": 11.100000000000001,
+    "auroc_point": 0.7929692914088567,
+    "auroc_minority": null
+  },
+  {
+    "score": "exact",
+    "schedule": "two_piece",
+    "steps": 16,
+    "signed_error_pct": 1.8766666666666663,
+    "rate_pct": 9.251666666666667,
+    "auroc_point": null,
+    "auroc_minority": null
+  },
+  {
+    "score": "exact",
+    "schedule": "two_piece",
+    "steps": 32,
+    "signed_error_pct": 0.8816666666666667,
+    "rate_pct": 8.256666666666666,
+    "auroc_point": null,
+    "auroc_minority": null
+  },
+  {
+    "score": "exact",
+    "schedule": "two_piece",
+    "steps": 128,
+    "signed_error_pct": 0.07666666666666676,
+    "rate_pct": 7.451666666666667,
+    "auroc_point": null,
+    "auroc_minority": null
+  },
+  {
+    "score": "m5",
+    "schedule": "uniform",
+    "steps": 4,
+    "signed_error_pct": 11.943333333333335,
+    "rate_pct": 19.31833333333333,
+    "auroc_point": 0.6742211431264877,
+    "auroc_minority": 0.4746459846695264
+  },
+  {
+    "score": "m5",
+    "schedule": "uniform",
+    "steps": 8,
+    "signed_error_pct": 9.120000000000001,
+    "rate_pct": 16.495,
+    "auroc_point": 0.7219846745332082,
+    "auroc_minority": 0.47698667893807095
+  },
+  {
+    "score": "m5",
+    "schedule": "uniform",
+    "steps": 16,
+    "signed_error_pct": 6.408333333333334,
+    "rate_pct": 13.783333333333333,
+    "auroc_point": null,
+    "auroc_minority": null
+  },
+  {
+    "score": "m5",
+    "schedule": "uniform",
+    "steps": 32,
+    "signed_error_pct": 4.121666666666666,
+    "rate_pct": 11.496666666666668,
+    "auroc_point": null,
+    "auroc_minority": null
+  },
+  {
+    "score": "m5",
+    "schedule": "uniform",
+    "steps": 128,
+    "signed_error_pct": 1.2899999999999998,
+    "rate_pct": 8.665000000000001,
+    "auroc_point": null,
+    "auroc_minority": null
+  },
+  {
+    "score": "m5",
+    "schedule": "two_piece",
+    "steps": 4,
+    "signed_error_pct": 6.855000000000001,
+    "rate_pct": 14.229999999999997,
+    "auroc_point": 0.7575092514355978,
+    "auroc_minority": 0.5806635916233063
+  },
+  {
+    "score": "m5",
+    "schedule": "two_piece",
+    "steps": 8,
+    "signed_error_pct": 3.811666666666667,
+    "rate_pct": 11.186666666666667,
+    "auroc_point": 0.7963618735472361,
+    "auroc_minority": 0.5692494859298071
+  },
+  {
+    "score": "m5",
+    "schedule": "two_piece",
+    "steps": 16,
+    "signed_error_pct": 1.955,
+    "rate_pct": 9.33,
+    "auroc_point": null,
+    "auroc_minority": null
+  },
+  {
+    "score": "m5",
+    "schedule": "two_piece",
+    "steps": 32,
+    "signed_error_pct": 0.9166666666666665,
+    "rate_pct": 8.291666666666666,
+    "auroc_point": null,
+    "auroc_minority": null
+  },
+  {
+    "score": "m5",
+    "schedule": "two_piece",
+    "steps": 128,
+    "signed_error_pct": 0.10166666666666672,
+    "rate_pct": 7.476666666666667,
+    "auroc_point": null,
+    "auroc_minority": null
+  },
+  {
+    "score": "mid",
+    "schedule": "uniform",
+    "steps": 4,
+    "signed_error_pct": 11.631666666666668,
+    "rate_pct": 19.00666666666667,
+    "auroc_point": 0.7446378519137701,
+    "auroc_minority": 0.453129140039285
+  },
+  {
+    "score": "mid",
+    "schedule": "uniform",
+    "steps": 8,
+    "signed_error_pct": 9.08,
+    "rate_pct": 16.455000000000002,
+    "auroc_point": 0.7859020382165909,
+    "auroc_minority": 0.46413546552260715
+  },
+  {
+    "score": "mid",
+    "schedule": "uniform",
+    "steps": 16,
+    "signed_error_pct": 6.846666666666667,
+    "rate_pct": 14.221666666666666,
+    "auroc_point": null,
+    "auroc_minority": null
+  },
+  {
+    "score": "mid",
+    "schedule": "uniform",
+    "steps": 32,
+    "signed_error_pct": 4.966666666666666,
+    "rate_pct": 12.341666666666669,
+    "auroc_point": null,
+    "auroc_minority": null
+  },
+  {
+    "score": "mid",
+    "schedule": "uniform",
+    "steps": 128,
+    "signed_error_pct": 2.6850000000000005,
+    "rate_pct": 10.06,
+    "auroc_point": null,
+    "auroc_minority": null
+  },
+  {
+    "score": "mid",
+    "schedule": "two_piece",
+    "steps": 4,
+    "signed_error_pct": 7.608333333333332,
+    "rate_pct": 14.983333333333334,
+    "auroc_point": 0.7792424857616425,
+    "auroc_minority": 0.4622122993071874
+  },
+  {
+    "score": "mid",
+    "schedule": "two_piece",
+    "steps": 8,
+    "signed_error_pct": 4.8950000000000005,
+    "rate_pct": 12.270000000000001,
+    "auroc_point": 0.8082161496082941,
+    "auroc_minority": 0.47442646821339923
+  },
+  {
+    "score": "mid",
+    "schedule": "two_piece",
+    "steps": 16,
+    "signed_error_pct": 3.346666666666667,
+    "rate_pct": 10.721666666666666,
+    "auroc_point": null,
+    "auroc_minority": null
+  },
+  {
+    "score": "mid",
+    "schedule": "two_piece",
+    "steps": 32,
+    "signed_error_pct": 2.53,
+    "rate_pct": 9.905000000000001,
+    "auroc_point": null,
+    "auroc_minority": null
+  },
+  {
+    "score": "mid",
+    "schedule": "two_piece",
+    "steps": 128,
+    "signed_error_pct": 1.816666666666667,
+    "rate_pct": 9.191666666666666,
+    "auroc_point": null,
+    "auroc_minority": null
+  },
+  {
+    "score": "weak",
+    "schedule": "uniform",
+    "steps": 4,
+    "signed_error_pct": 15.749999999999998,
+    "rate_pct": 23.124999999999996,
+    "auroc_point": 0.7346789489189783,
+    "auroc_minority": 0.3891577174266179
+  },
+  {
+    "score": "weak",
+    "schedule": "uniform",
+    "steps": 8,
+    "signed_error_pct": 15.046666666666667,
+    "rate_pct": 22.421666666666667,
+    "auroc_point": 0.7290779848893484,
+    "auroc_minority": 0.3978392904003461
+  },
+  {
+    "score": "weak",
+    "schedule": "uniform",
+    "steps": 16,
+    "signed_error_pct": 14.30666666666667,
+    "rate_pct": 21.68166666666667,
+    "auroc_point": null,
+    "auroc_minority": null
+  },
+  {
+    "score": "weak",
+    "schedule": "uniform",
+    "steps": 32,
+    "signed_error_pct": 13.915,
+    "rate_pct": 21.290000000000003,
+    "auroc_point": null,
+    "auroc_minority": null
+  },
+  {
+    "score": "weak",
+    "schedule": "uniform",
+    "steps": 128,
+    "signed_error_pct": 13.403333333333334,
+    "rate_pct": 20.778333333333332,
+    "auroc_point": null,
+    "auroc_minority": null
+  },
+  {
+    "score": "weak",
+    "schedule": "two_piece",
+    "steps": 4,
+    "signed_error_pct": 14.450000000000001,
+    "rate_pct": 21.825,
+    "auroc_point": 0.6343980183204015,
+    "auroc_minority": 0.4013592501481374
+  },
+  {
+    "score": "weak",
+    "schedule": "two_piece",
+    "steps": 8,
+    "signed_error_pct": 13.805000000000001,
+    "rate_pct": 21.180000000000003,
+    "auroc_point": 0.64029394586881,
+    "auroc_minority": 0.41427158812681836
+  },
+  {
+    "score": "weak",
+    "schedule": "two_piece",
+    "steps": 16,
+    "signed_error_pct": 13.383333333333333,
+    "rate_pct": 20.75833333333333,
+    "auroc_point": null,
+    "auroc_minority": null
+  },
+  {
+    "score": "weak",
+    "schedule": "two_piece",
+    "steps": 32,
+    "signed_error_pct": 13.156666666666666,
+    "rate_pct": 20.531666666666666,
+    "auroc_point": null,
+    "auroc_minority": null
+  },
+  {
+    "score": "weak",
+    "schedule": "two_piece",
+    "steps": 128,
+    "signed_error_pct": 12.980000000000002,
+    "rate_pct": 20.355,
+    "auroc_point": null,
+    "auroc_minority": null
+  }
+]
