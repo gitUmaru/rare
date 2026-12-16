@@ -13,6 +13,9 @@
 - `experiments/factor_sweep_experiment.py` — sweeps separation, rare weight, step budget and
   step spacing (eight schedules) with the exact score and no network. Writes `results/factor_sweep/` and
   `figures/factor_sweep_*.png`. See `docs/FACTOR_SWEEP.md`.
+- `experiments/posterior_blobs_experiment.py` — samples Gaussian component labels from the
+  clean posterior after exact-score denoising. Saves points, counts and variances to
+  `results/posterior_blobs/` and plots all 300 runs in [the report](../docs/POSTERIOR_BLOBS.md).
 - `models/score_net.py` — small noise-conditioned MLP trained by denoising score matching on the
   training points only, plus `LearnedScore`, a drop-in replacement for `GaussianMixture`.
 - `experiments/learned_score_experiment.py` — M5: trains one network per case, saves the checkpoint,
