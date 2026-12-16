@@ -1,0 +1,98 @@
+{
+  "case": "dev5_r0.02_s2.0_seed941",
+  "separation": 2.0,
+  "rare_weight": 0.02,
+  "true_rate_pct": 2.776,
+  "cells": [
+    {
+      "schedule": "uniform",
+      "steps": 4,
+      "rate_pct": 12.22,
+      "signed_error_pct": 9.443999999999999,
+      "fast_rare": 611,
+      "spurious": 489,
+      "auroc_point": 0.6646468043327332
+    },
+    {
+      "schedule": "uniform",
+      "steps": 8,
+      "rate_pct": 11.219999999999999,
+      "signed_error_pct": 8.443999999999999,
+      "fast_rare": 561,
+      "spurious": 439,
+      "auroc_point": 0.6758654117584229
+    },
+    {
+      "schedule": "uniform",
+      "steps": 16,
+      "rate_pct": 8.98,
+      "signed_error_pct": 6.204000000000001,
+      "fast_rare": 449,
+      "spurious": null,
+      "auroc_point": null
+    },
+    {
+      "schedule": "uniform",
+      "steps": 32,
+      "rate_pct": 6.4799999999999995,
+      "signed_error_pct": 3.7039999999999997,
+      "fast_rare": 324,
+      "spurious": null,
+      "auroc_point": null
+    },
+    {
+      "schedule": "uniform",
+      "steps": 128,
+      "rate_pct": 3.5999999999999996,
+      "signed_error_pct": 0.8239999999999997,
+      "fast_rare": 180,
+      "spurious": null,
+      "auroc_point": null
+    },
+    {
+      "schedule": "two_piece",
+      "steps": 4,
+      "rate_pct": 6.88,
+      "signed_error_pct": 4.104,
+      "fast_rare": 344,
+      "spurious": 222,
+      "auroc_point": 0.6830416321754456
+    },
+    {
+      "schedule": "two_piece",
+      "steps": 8,
+      "rate_pct": 4.9799999999999995,
+      "signed_error_pct": 2.2039999999999997,
+      "fast_rare": 249,
+      "spurious": 127,
+      "auroc_point": 0.6789724826812744
+    },
+    {
+      "schedule": "two_piece",
+      "steps": 16,
+      "rate_pct": 3.7800000000000002,
+      "signed_error_pct": 1.004,
+      "fast_rare": 189,
+      "spurious": null,
+      "auroc_point": null
+    },
+    {
+      "schedule": "two_piece",
+      "steps": 32,
+      "rate_pct": 3.0,
+      "signed_error_pct": 0.2239999999999999,
+      "fast_rare": 150,
+      "spurious": null,
+      "auroc_point": null
+    },
+    {
+      "schedule": "two_piece",
+      "steps": 128,
+      "rate_pct": 2.5,
+      "signed_error_pct": -0.27599999999999986,
+      "fast_rare": 125,
+      "spurious": null,
+      "auroc_point": null
+    }
+  ]
+}
