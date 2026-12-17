@@ -1,30 +1,30 @@
 # src/ layout
 
-- `starter/` — course-provided starter files, unchanged. numpy/scipy. Run from the
+- `starter/` , course-provided starter files, unchanged. numpy/scipy. Run from the
   project root, for example `python src/starter/starter.py --quick`.
-- `models/` — torch reimplementation of the mixture, score, and probability-flow ODE
+- `models/` , torch reimplementation of the mixture, score, and probability-flow ODE
   sampler (`mixture.py`). Matches the starter numerics to machine precision.
-- `experiments/` — `Experiment` base class (`experiment_abc.py`) plus two torch
+- `experiments/` , `Experiment` base class (`experiment_abc.py`) plus two torch
   experiments that replicate the starter results and the figures. No training is
   needed since the score is exact, so `train()` is a no-op.
-- `experiments/sensitivity_experiment.py` — per-trajectory early-warning score for
+- `experiments/sensitivity_experiment.py` , per-trajectory early-warning score for
   spurious rare labels, with matched-cost baselines. Writes `results/sensitivity/`.
   Final cases stay locked until `frozen=True`. See `docs/SENSITIVITY_DIAGNOSTIC.md`.
-- `experiments/factor_sweep_experiment.py` — sweeps separation, rare weight, step budget and
+- `experiments/factor_sweep_experiment.py` , sweeps separation, rare weight, step budget and
   step spacing (eight schedules) with the exact score and no network. Writes `results/factor_sweep/` and
   `figures/factor_sweep_*.png`. See `docs/FACTOR_SWEEP.md`.
-- `models/score_net.py` — small noise-conditioned MLP trained by denoising score matching on the
+- `models/score_net.py` , small noise-conditioned MLP trained by denoising score matching on the
   training points only, plus `LearnedScore`, a drop-in replacement for `GaussianMixture`.
-- `experiments/learned_score_experiment.py` — M5: trains one network per case, saves the checkpoint,
+- `experiments/learned_score_experiment.py` , M5: trains one network per case, saves the checkpoint,
   and reruns the schedule comparison with exact vs learned score. Writes `results/learned_score/` and
   `figures/learned_score_*.png`. Final cases stay locked until `--frozen`. See `docs/LEARNED_SCORE.md`.
-- `models/learned_schedule.py` — trainable step schedules (softmax over step sizes in sigma), a
+- `models/learned_schedule.py` , trainable step schedules (softmax over step sizes in sigma), a
   smooth rare-region label for gradients, and `ScheduleNet`, which maps (separation, rare weight) to a schedule.
-- `experiments/learned_schedule_experiment.py` — learns per-layout, shared and network schedules and
+- `experiments/learned_schedule_experiment.py` , learns per-layout, shared and network schedules and
   compares them with the eight hand-made ones on the 60 factor-sweep layouts and the 12 development
   cases (exact and learned score). Writes `results/learned_schedule/` and `figures/learned_schedule_*.png`.
   See `docs/LEARNED_SCHEDULE.md`.
-- `plot_data.py` — the original numpy/matplotlib figure script.
+- `plot_data.py` , the original numpy/matplotlib figure script.
 
 ## Running the torch replica
 
