@@ -102,6 +102,29 @@ Running the sensitivity gate on the six final cases (exact score, two_piece):
   (matched 69.3 disagreements vs gate 102.2 at ~15 evaluations), and redoing every rare point
   sits between (93.8). The detector is a real ranker that still does not pay for itself.
 
+## The learned schedule on held-out final cases (confirmed)
+
+After the first final run we closed the freeze-doc limitation by extending
+`learned_schedule_experiment.py` to evaluate its trained schedules on `data/final/` (the
+`--frozen` path). This is a genuine held-out test: the shared and network schedules were
+trained only on random factor-sweep layouts, never on any course case, so the final cases
+are unseen.
+
+Mean absolute rare-rate error (pp) over the six final cases, exact score:
+
+| steps | uniform | quadratic | two_piece | shared | network |
+|---|---|---|---|---|---|
+| 4 | 10.58 | 6.19 | 5.95 | 5.65 | 5.04 |
+| 8 | 6.90 | 3.08 | 2.84 | 2.49 | 2.26 |
+| 16 | 4.08 | 1.36 | 1.25 | 1.11 | 1.02 |
+| 32 | 2.20 | 0.67 | 0.60 | 0.56 | 0.48 |
+
+The ordering network < shared < two_piece < quadratic < uniform holds at every budget, and
+the learned network beats quadratic in 4 to 6 of the 6 cases at each budget with none worse.
+The same holds with the M5 learned score (network 2.30 pp vs quadratic 2.98 pp at 8 steps,
+better in 6 of 6). So the learned schedule generalizes to the held-out final cases, not just
+the development cases and the training layouts.
+
 ## The falsifier check
 
 The freeze doc named two falsifiers.
@@ -117,10 +140,13 @@ The freeze doc named two falsifiers.
 
 ## Stated limitations
 
-- **The learned-schedule claim is not tested on held-out final data.** As noted in the
-  freeze doc, `learned_schedule_experiment.py`'s `test()` re-evaluates the development cases
-  and the factor-sweep layouts; it does not read `data/final/`. We therefore do not claim the
-  learned schedule generalizes to the final cases. This is an honest gap, not a result.
+- **The learned-schedule claim is now tested on held-out final data (addendum).** The freeze
+  doc originally flagged that `learned_schedule_experiment.py` did not read `data/final/`. We
+  closed that after the first final run by adding a `--frozen` path that evaluates the
+  already-trained schedules on the final split; the result is the confirmed section above.
+  Because the schedules were trained only on random layouts, this remains a genuine held-out
+  test. The code change happened after the first final run, so it is reported as an addendum,
+  not part of the original frozen protocol.
 - **Two final geometries only.** The final split has two weight/separation pairs with three
   seeds each. The confirmations are consistent across both and all seeds, but six cases is a
   small sample, and the overlapping case carries ~1 pp of seed-to-seed spread.
@@ -134,8 +160,9 @@ The freeze doc named two falsifiers.
 
 All three frozen claims hold on the final cases, across both geometries and all three seeds,
 with effects well above the sampling-noise floor, and neither stated falsifier triggered. The
-one honest shortfall is that the learned-schedule generalization was not tested on held-out
-final data, which we report as a limitation rather than a result.
+learned-schedule generalization, originally flagged as untested on final data, was added as a
+post-freeze addendum and also holds: the learned network beats the hand-made schedules on the
+held-out final cases at every budget.
 
 ## Reproducibility
 

@@ -59,6 +59,7 @@ class LearnedScheduleExperiment(Experiment):
         self.n_sw = config.get("n_sw", 20_000)
         self.n_proj = config.get("n_proj", 32)
         self.retrain = config.get("retrain", False)
+        self.frozen = config.get("frozen", False)
         self.out_dir = Path(config.get("out_dir", ROOT / "results" / "learned_schedule"))
         self.fig_dir = Path(config.get("fig_dir", ROOT / "figures"))
 
@@ -134,11 +135,21 @@ class LearnedScheduleExperiment(Experiment):
     @torch.no_grad()
     def evaluate_dev_cases(self):
         """The 12 course development cases, exact and M5 learned score, supplied starting points."""
+        return self.evaluate_course_cases("development")
+
+    def evaluate_course_cases(self, split):
+        """Course cases for a split, exact and M5 learned score, supplied starting points.
+
+        The learned schedules (shared, network) were trained only on random factor-sweep
+        layouts, never on these cases, so evaluating them on the final split is a genuine
+        held-out test. The per-case M5 checkpoints must already exist (train the learned
+        score for that split first).
+        """
         rows = []
         ck_dir = ROOT / "results" / "learned_score" / "checkpoints"
         methods = ["uniform", "quadratic", "power_2", "geometric", "two_piece", "shared", "network"]
-        for info in [c for c in manifest() if c["split"] == "development"]:
-            c = load_case(info["name"], "development")
+        for info in [c for c in manifest() if c["split"] == split]:
+            c = load_case(info["name"], split)
             s, w = info["separation"], info["rare_weight"]
             scores = {"exact": GaussianMixture(c["means"], c["weights"], c["base_variance"])}
             ck = ck_dir / f"{info['name']}.pt"
@@ -239,18 +250,27 @@ class LearnedScheduleExperiment(Experiment):
         return self.evaluate_layouts(), self.evaluate_dev_cases()
 
     def test(self):
-        return self.validate()
+        if not self.frozen:
+            raise RuntimeError("final cases are locked: pass frozen=True only after the freeze is committed")
+        return self.evaluate_layouts(), self.evaluate_course_cases("final")
 
     def run(self):
         self.setup()
         self.train()
-        layout_rows, dev_rows = self.test()
+        layout_rows, dev_rows = self.validate()
         summary = self.summarize(layout_rows, dev_rows)
         (self.out_dir / "layout_records.json").write_text(json.dumps(layout_rows, indent=1))
         (self.out_dir / "dev_records.json").write_text(json.dumps(dev_rows, indent=1))
         (self.out_dir / "summary.json").write_text(json.dumps(summary, indent=1))
         self.figure_performance(summary)
         self.figure_schedules()
+        if self.frozen:
+            # Held-out final cases: reuse the trained schedules, evaluate on data/final.
+            final_rows = self.evaluate_course_cases("final")
+            final_summary = self.summarize(layout_rows, final_rows)
+            (self.out_dir / "final_records.json").write_text(json.dumps(final_rows, indent=1))
+            (self.out_dir / "summary_final.json").write_text(json.dumps(final_summary, indent=1))
+            print("wrote final-case evaluation to results/learned_schedule/summary_final.json")
         return summary
 
 
@@ -259,8 +279,10 @@ def main():
 
     p = argparse.ArgumentParser()
     p.add_argument("--retrain", action="store_true")
+    p.add_argument("--frozen", action="store_true",
+                   help="also evaluate the held-out final cases (needs final M5 checkpoints)")
     a = p.parse_args()
-    LearnedScheduleExperiment({"retrain": a.retrain}).run()
+    LearnedScheduleExperiment({"retrain": a.retrain, "frozen": a.frozen}).run()
 
 
 if __name__ == "__main__":
