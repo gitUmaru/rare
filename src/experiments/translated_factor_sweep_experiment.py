@@ -4,16 +4,22 @@ import csv
 
 import numpy as np
 import torch
+from scipy.special import softmax
 
 from models import ROOT, GaussianMixture, rare_region
-from models.learned_schedule import draw_starts
+from models.learned_schedule import SIGMA, draw_starts
 from .factor_sweep_experiment import (
     COMPARISON_BUDGETS, FactorSweepExperiment, build_mixture, exact_region_probability,
 )
-from .posterior_blobs_experiment import posterior
 
 
 SOURCE = 4.0
+
+
+def posterior(points, means, weights):
+    """Component probabilities under the clean mixture, at noise variance zero."""
+    distance2 = ((points[:, None, :] - means) ** 2).sum(axis=2)
+    return softmax(np.log(weights) - distance2 / (2 * SIGMA ** 2), axis=1)
 
 
 def translated_records(sweep):

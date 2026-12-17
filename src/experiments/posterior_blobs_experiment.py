@@ -10,7 +10,6 @@ from multiprocessing import get_context
 import matplotlib
 import numpy as np
 import torch
-from scipy.special import softmax
 
 matplotlib.use("Agg")
 from matplotlib import pyplot as plt
@@ -18,6 +17,7 @@ from matplotlib.colors import LogNorm
 from matplotlib.lines import Line2D
 
 from models import ROOT
+from models.blob_em import fit_blobs, posterior
 from models.learned_schedule import SIGMA, TERMINAL_VARIANCE, build_mixture, fit_layout
 from starter.generate_data import draw
 from starter.starter import sample
@@ -68,12 +68,6 @@ def load_schedules():
     return schedules
 
 
-def posterior(points, means, weights):
-    """Component probabilities under the clean mixture, at noise variance zero."""
-    distance2 = ((points[:, None, :] - means) ** 2).sum(axis=2)
-    return softmax(np.log(weights) - distance2 / (2 * SIGMA ** 2), axis=1)
-
-
 def layout_name(s, w):
     return f"s{s}_w{w}"
 
@@ -97,17 +91,44 @@ def generate(schedules, s, w):
                 or not np.all(np.diff(grid) < 0)):
             raise ValueError(f"Invalid grid for {method}, {steps}, {s}, {w}")
         points = sample(terminal, grid, means, weights, SIGMA ** 2)
-        probabilities = posterior(points, means, weights)
-        if not np.allclose(probabilities.sum(axis=1), 1):
-            raise ValueError(f"Invalid posterior for {method}, {steps}, {s}, {w}")
-        cdf = probabilities.cumsum(axis=1)[:, :-1]
-        labels = (u[:, None] >= cdf).sum(axis=1).astype(np.uint8)
         key = f"{method}_{steps}"
         arrays[key] = points
         arrays[key + "_grid"] = grid
-        arrays[key + "_labels"] = labels
-    np.savez_compressed(RESULTS / "samples" / layout_name(s, w), **arrays)
     return arrays
+
+
+def fit_and_label(arrays):
+    """Fit weights and variances at fixed ground-truth means, then draw posterior labels."""
+    initial_variances = np.full(len(BLOBS), float(arrays["base_variance"]))
+    for steps, method in product(BUDGETS, METHODS):
+        key = f"{method}_{steps}"
+        points = arrays[key]
+        fit = fit_blobs(points, arrays["means"], initial_variances, arrays["weights"])
+        probabilities = posterior(points, fit.means, fit.variances, fit.weights)
+        if not np.allclose(probabilities.sum(axis=1), 1):
+            raise ValueError(f"Invalid EM posterior for {key}")
+        cdf = probabilities.cumsum(axis=1)[:, :-1]
+        arrays[key + "_labels"] = (arrays["label_uniforms"][:, None] >= cdf).sum(axis=1).astype(np.uint8)
+        arrays[key + "_em_means"] = fit.means
+        arrays[key + "_em_variances"] = fit.variances
+        arrays[key + "_em_weights"] = fit.weights
+        arrays[key + "_em_iterations"] = fit.iterations
+        arrays[key + "_em_log_likelihood"] = fit.log_likelihood
+
+
+def fitted_parameters(arrays, s, w):
+    for steps, method in product(BUDGETS, METHODS):
+        key = f"{method}_{steps}_em"
+        means = arrays[key + "_means"]
+        weights = arrays[key + "_weights"]
+        for i, blob in enumerate(BLOBS):
+            variance = arrays[key + "_variances"][i]
+            yield dict(separation=s, rare_weight=w, steps=steps, schedule=method, blob=blob,
+                       mean_x=means[i, 0], mean_y=means[i, 1], weight=weights[i],
+                       mean_shift=np.linalg.norm(means[i] - arrays["means"][i]),
+                       variance=variance, relative_variance=variance / SIGMA ** 2,
+                       iterations=int(arrays[key + "_iterations"]),
+                       mean_log_likelihood=float(arrays[key + "_log_likelihood"]))
 
 
 def statistics(arrays, s, w):
@@ -129,23 +150,19 @@ def display_name(method):
     return method.replace("_", "-").capitalize()
 
 
-def nearest_regions(arrays):
-    """Use the starter's nearest-mean convention, independent of posterior draws."""
-    means = arrays["means"]
-    regions = {}
-    for steps, method in product(BUDGETS, METHODS):
-        key = f"{method}_{steps}"
-        distances = ((arrays[key][:, None, :] - means) ** 2).sum(axis=2)
-        regions[key] = distances.argmin(axis=1)
-    return regions
+def region_ids(points):
+    """Fixed nearest-mean regions of the starter, used only for diagnostics."""
+    x, y = points.T
+    return np.where(y > np.abs(x), 2, (x > 0).astype(int))
 
 
-def region_statistics(arrays, regions, s, w):
+def region_statistics(arrays, s, w):
     for steps, method in product(BUDGETS, METHODS):
         key = f"{method}_{steps}"
         labels = arrays[key + "_labels"]
+        regions = region_ids(arrays[key])
         for i, blob in enumerate(BLOBS):
-            counts = np.bincount(regions[key][labels == i], minlength=len(BLOBS))
+            counts = np.bincount(regions[labels == i], minlength=len(BLOBS))
             n = counts.sum()
             outside = n - counts[i]
             yield dict(separation=s, rare_weight=w, steps=steps, schedule=method, blob=blob,
@@ -163,7 +180,7 @@ def layout_limits(arrays, budgets=BUDGETS):
     return (-span / 2, span / 2), (center - span / 2, center + span / 2)
 
 
-def draw_regions(ax, limits, means):
+def draw_regions(ax, limits, fixed_means):
     xlim, ylim = limits
     ax.set(xlim=xlim, ylim=ylim, aspect="equal", axisbelow=True)
     # The three means have equal norm. Only these rays of the bisectors
@@ -172,7 +189,7 @@ def draw_regions(ax, limits, means):
         ax.plot([xlim[0], 0, xlim[1]], [-xlim[0], 0, xlim[1]], color=color, lw=width, zorder=2)
         ax.plot([0, 0], [ylim[0], 0], color=color, lw=width, zorder=2)
     for color, width in [("white", 2.8), (INK, 1.35)]:
-        ax.plot(*means.T, "+", color=color, ms=6.5, mew=width, zorder=3)
+        ax.plot(*fixed_means.T, "+", color=color, ms=6.5, mew=width, zorder=3)
     ax.locator_params(axis="both", nbins=5)
     ax.grid(color="#e9eef3", linewidth=.65)
     ax.tick_params(labelsize=10, colors="#476078", length=0, pad=5)
@@ -194,7 +211,7 @@ def plot_separate(arrays, region_index, s, w, steps):
              fontsize=17, color=INK, weight="bold")
     handles = [Line2D([], [], color=INK, lw=1.4),
                Line2D([], [], marker="+", color=INK, ls="", ms=10, mew=1.8)]
-    fig.legend(handles, ["Region boundary", "True means"], ncol=2,
+    fig.legend(handles, ["Region boundary", "Fixed means"], ncol=2,
                loc="upper right", bbox_to_anchor=(.99, .988), frameon=False, fontsize=12,
                labelcolor=INK, handlelength=1.25, handletextpad=.45, columnspacing=1.5)
     for col, method in enumerate(METHODS):
@@ -204,7 +221,7 @@ def plot_separate(arrays, region_index, s, w, steps):
         for i, (blob, color) in enumerate(zip(BLOBS, COLORS)):
             ax = axes[i, col]
             scatter_blob(ax, xy, labels, i)
-            draw_regions(ax, limits, arrays["means"])
+            draw_regions(ax, limits, arrays[key + "_em_means"])
             if col == 0:
                 ax.set_ylabel(f"{blob.capitalize()} blob", color=color, fontsize=15, weight="bold", labelpad=8)
             stats = region_index[s, w, steps, method, blob]
@@ -233,14 +250,14 @@ def plot_layout(arrays, s, w):
             xy, labels = arrays[key], arrays[key + "_labels"]
             for i in range(len(BLOBS)):
                 scatter_blob(ax, xy, labels, i)
-            draw_regions(ax, limits, arrays["means"])
+            draw_regions(ax, limits, arrays[key + "_em_means"])
             if row == 0:
                 ax.set_title(display_name(method), fontsize=14, weight="bold", color=INK, pad=10)
             if col == 0:
                 ax.set_ylabel(f"{steps} steps", fontsize=14, weight="bold", color=INK, labelpad=8)
     handles = [Line2D([], [], marker="o", color=c, ls="", ms=8) for c in COLORS]
     handles.append(Line2D([], [], marker="+", color=INK, ls="", ms=10, mew=1.8))
-    fig.legend(handles, ["Left", "Right", "Rare", "True means"], ncol=4, loc="upper right",
+    fig.legend(handles, ["Left", "Right", "Rare", "Fixed means"], ncol=4, loc="upper right",
                frameon=False, bbox_to_anchor=(.99, .995), fontsize=13, handletextpad=.25,
                labelcolor=INK, columnspacing=1.5)
     fig.savefig(FIGURES / f"{layout_name(s, w)}.png", dpi=150)
@@ -250,11 +267,15 @@ def plot_layout(arrays, s, w):
 def plot_overview(index, blob):
     fig, axes = plt.subplots(2, 5, figsize=(15, 8.5), sharex=True, sharey=True)
     fig.subplots_adjust(left=.075, right=.985, top=.85, bottom=.18, hspace=.24, wspace=.13)
-    fig.text(.025, .935, f"{blob.capitalize()} blob variance relative to the clean target",
+    fig.text(.025, .935, f"{blob.capitalize()} blob EM variance relative to the clean target",
              color=INK, weight="bold", fontsize=18)
     fig.text(.975, .935, "Rows show separation   /   Columns show rare weight",
              color=INK, ha="right", fontsize=13)
-    norm = LogNorm(1, 24)
+    # Use the same scale across all three components, including very diffuse fits.
+    ratios_all = [r["relative_variance"] for r in index.values()]
+    low = int(np.floor(np.log2(min(1, min(ratios_all)))))
+    high = int(np.ceil(np.log2(max(2, max(ratios_all)))))
+    norm = LogNorm(2 ** low, 2 ** high)
     for row, steps in enumerate(BUDGETS):
         for col, method in enumerate(METHODS):
             ax = axes[row, col]
@@ -273,7 +294,7 @@ def plot_overview(index, blob):
             if row == 0:
                 ax.set_title(display_name(method), fontsize=14, weight="bold", color=INK, pad=10)
     bar = fig.colorbar(im, cax=fig.add_axes([.29, .075, .42, .019]), orientation="horizontal")
-    ticks = [1, 2, 4, 8, 16, 24]
+    ticks = [2 ** k for k in range(low, high + 1)]
     bar.set_ticks(ticks, labels=[f"{x}×" for x in ticks])
     bar.ax.minorticks_off()
     bar.ax.tick_params(colors=INK, labelsize=11, length=0, pad=6)
@@ -282,74 +303,77 @@ def plot_overview(index, blob):
     plt.close(fig)
 
 
-def write_report(index, region_index):
+def write_report(index, region_index, fitted):
     lines = [r"""# Blob membership and spread after denoising
 
-Each of 30 layouts starts with 10,000 noisy points. Five schedules and two step counts give 300 runs.
-Each point gets **one sampled Gaussian component label** after denoising. This determines which blob's plot and variance it contributes to.
+We fit a separate three-component Gaussian mixture by **expectation-maximization (EM)** to each set of 10,000 denoised points.
+Thirty layouts, five schedules and two step counts give 300 fits. We **fix the three means at their ground-truth positions** and estimate only the weights and variances.
 
-[Relative variance](#relative-variance-by-blob) · [Browse layouts](#layouts) · [Blob and region counts](../results/posterior_blobs/regions.csv) · [All variances](../results/posterior_blobs/variances.csv) · [Reproduction](#reproduction)
+[Browse layouts](#layouts) · [Relative variance](#relative-variance-by-blob) · [EM parameters](../results/posterior_blobs/em_parameters.csv) · [Region counts](../results/posterior_blobs/regions.csv) · [Sample variances](../results/posterior_blobs/variances.csv) · [Reproduction](#reproduction)
 
+## Interpreting the fits
+
+The centers stay at $(-s,0)$, $(s,0)$ and $(0,s)$ throughout EM. Crosses show these fixed locations.
+Each blob has its own weight and one variance shared by its x and y axes. We initialize the weights and variances at their clean values and update them using the denoised points.
+
+The rare weight in each layout heading is the initial weight $w$. The fitted rare weight can differ from $w$, even with the center fixed.
+The sampled count varies around the sum of the final rare posterior probabilities. We use the same label for a point's plot color, region counts and sample variance.
+
+### Rare counts at separation 2.0 and weight 0.005
+
+The clean expectation is 50 rare points out of 10,000. Each row below uses the same noisy inputs and uniform draws. [View the plots](#separation-20-and-weight-0005).
+
+| Steps | Schedule | Fitted rare weight | Fitted rare variance | Sampled rare count |
+|---:|:---|---:|---:|---:|"""]
+    for steps, method in product(BUDGETS, METHODS):
+        key = (2.0, 0.005, steps, method, "rare")
+        fit = fitted[key]
+        lines.append(f"| {steps} | {display_name(method)} | {fit['weight']:.3%} | "
+                     f"{fit['variance']:.4f} | {index[key]['count']:,} |")
+    lines.append(r"""
 ## Where points from each blob land
 
 Each layout has two figures with **one row per posterior-sampled blob** and one column per schedule.
-The dark lines separate the starter's nearest-mean regions. The rare region lies above $y=|x|$. Below that V, the ray $x=0, y\leq 0$ separates left and right.
-These boundaries depend on geometry alone. The posterior also uses the mixture weights.
+The dark lines show the original nearest-mean regions for comparison. The rare region lies above $y=|x|$. Below that V, the ray $x=0, y\leq 0$ separates left and right.
+The regions stay fixed across samplers and play no role in fitting or drawing labels.
 
-Points keep their sampled blob's color in every region. **Outside** gives the percentage of that row's blob closer to another mean. The two counts below it show how many points fall in each of the other regions.
-The plots show final positions. Overlap occurs even in clean Gaussian draws, so a point outside its own region does not by itself imply a sampling error or a trajectory crossing.
+**Outside** gives the percentage of each sampled group lying in another region. The counts below it show the two destinations.
+These are final positions. Overlapping Gaussians can produce points outside their own regions even under exact sampling.
 
 ### Example with overlapping blobs
 
 At [separation 0.4 and weight 0.005](#separation-04-and-weight-0005), the 32-step two-piece sampler gives the following counts.
 
 | Sampled blob | Left region | Right region | Rare region | Outside own region |
-|:---|---:|---:|---:|---:|"""]
+|:---|---:|---:|---:|---:|""")
     example = [region_index[0.4, 0.005, 32, "two_piece", blob] for blob in BLOBS]
     for row in example:
         counts = " | ".join(f"{row[b + '_region']:,}" for b in BLOBS)
         lines.append(f"| {row['blob'].capitalize()} | {counts} | {row['outside_fraction']:.1%} |")
-    common = sum(row["rare_region"] for row in example[:2])
-    total = common + example[2]["rare_region"]
-    lines.append(f"\nOf the {total:,} points in the rare region, **{common:,} ({common / total:.1%})** "
-                 f"have a left or right blob label. Only {total - common:,} have a rare blob label.")
+    top = fitted[0.4, 0.005, 32, "two_piece", "rare"]
+    lines.append(f"\nThe rare mean stays at (0, 0.4). Its fitted weight is {top['weight']:.3%} "
+                 f"and its fitted variance is {top['variance']:.4f}.")
     lines.append(r"""
+## Median EM variance
 
-## Results
-
-The clean variance is **0.1225** on each axis of each blob. The table shows the median across 30 layouts, giving each layout equal weight.
-For each layout and blob, the reported variance is the average of the two sample variances, $(s_x^2+s_y^2)/2$, around that group's own sample means with denominator $n-1$.
-The value in parentheses gives the variance as a multiple of the clean target.
+Each cell reports the median fitted variance over 30 layouts and its ratio to the clean variance **0.1225**.
+The clean variance serves as a benchmark here. Each fitted component has its own estimated variance per axis.
+EM uses posterior probabilities and squared distances from the fixed center. The sample variances use randomly drawn labels and deviations from each group's sample mean. Both quantities appear in the layout tables.
 
 | Steps | Schedule | Left variance | Right variance | Rare variance |
 |---:|:---|---:|---:|---:|""")
-    medians = {}
     for steps, method in product(BUDGETS, METHODS):
         values = []
         for blob in BLOBS:
-            value = np.median([index[s, w, steps, method, blob]["mean_variance"]
+            value = np.median([fitted[s, w, steps, method, blob]["variance"]
                                for s, w in product(SEPARATIONS, WEIGHTS)])
-            medians[steps, method, blob] = value
             values.append(f"{value:.4f} ({value / SIGMA ** 2:.2f}×)")
         lines.append(f"| {steps} | {display_name(method)} | " + " | ".join(values) + " |")
 
-    reduced = sum(index[s, w, 32, m, b]["mean_variance"] < index[s, w, 4, m, b]["mean_variance"]
-                  for s, w, m, b in product(SEPARATIONS, WEIGHTS, METHODS, BLOBS))
-    winners = {min(METHODS, key=lambda m: abs(medians[n, m, b] - SIGMA ** 2))
-               for n, b in product(BUDGETS, BLOBS)}
-    lines.append(f"\n- **More steps reduced spread in {reduced} of {len(index) // 2} paired comparisons** "
-                 "across 30 layouts, five schedules and three blobs.")
-    if len(winners) == 1:
-        lines[-1] += f" {display_name(winners.pop())} gave the closest median to the clean variance for each blob at both budgets."
-    net = index[4.0, 0.005, 32, "network", "rare"]
-    two = index[4.0, 0.005, 32, "two_piece", "rare"]
-    lines.append(f"""- **Count and spread measure different things.** At [separation 4.0 and weight 0.005](#separation-40-and-weight-0005), the 32-step network schedule assigned {net['count']} points to the rare blob (expected clean count {N * .005:g}). Their variance was {net['mean_variance']:.4f}, or {net['mean_variance'] / SIGMA ** 2:.2f} times the target. Two-piece assigned {two['count']} points with variance {two['mean_variance']:.4f}.""")
-    lines.append(r"""- Each layout uses one noisy sample and one set of posterior draws. Estimates for small groups can vary substantially across draws.
-
+    lines.append(r"""
 ## Relative variance by blob
 
-Each heatmap shows all 300 runs on the same logarithmic color scale. Each cell divides the blob's mean axis variance by 0.1225. A value of 1.00× matches the clean variance.
-We calculate each common blob's variance separately, including all points assigned to it across the three regions.
+Each heatmap shows all 300 runs on the same logarithmic color scale. Each cell divides the fitted variance by 0.1225. A value of 1.00× matches the clean variance.
 
 ### Left common blob
 
@@ -365,18 +389,28 @@ We calculate each common blob's variance separately, including all points assign
 
 ## How a point gets its color
 
-The clean mixture has means $(-s,0)$, $(s,0)$ and $(0,s)$, with weights $\pi=((1-w)/2,(1-w)/2,w)$ and common standard deviation $\sigma=0.35$.
-For each denoised point $z=(x,y)$, the clean mixture gives the following posterior for blob $k$.
+The [EM implementation](../src/models/blob_em.py) uses one initialization per run. The first E-step uses means $(-s,0)$, $(s,0)$ and $(0,s)$, per-axis variances $0.35^2=0.1225$ and weights $((1-w)/2,(1-w)/2,w)$.
+Every M-step keeps the means fixed and updates only the component weights and per-axis variances.
+
+For point $z_i$, the E-step computes probabilities using the current weights $\pi_k$, fixed means $\mu_k$ and per-axis variances $v_k$ in two dimensions.
 
 $$
-P(K=k\mid z)=
-\frac{\pi_k \exp(-\lVert z-\mu_k\rVert^2/(2\sigma^2))}
-{\sum_{j=1}^3\pi_j \exp(-\lVert z-\mu_j\rVert^2/(2\sigma^2))}.
+r_{ik} = \frac{(\pi_k/v_k)\exp(-\lVert z_i-\mu_k\rVert^2/(2v_k))}
+{\sum_j (\pi_j/v_j)\exp(-\lVert z_i-\mu_j\rVert^2/(2v_j))}.
 $$
 
-We sample $K$ from these three probabilities. A point can receive any blob label with positive posterior probability.
-For example, the origin is equally far from all three means, so its rare posterior is exactly $w$.
-The label represents a draw from the clean model's posterior at the output point. The original component of the noisy input remains unknown.
+The M-step uses $N_k=\sum_i r_{ik}$ to update each component.
+
+$$
+\pi_k = N_k/N,\qquad
+v_k = \frac{\sum_i r_{ik}\lVert z_i-\mu_k\rVert^2}{2N_k}.
+$$
+
+We floor each variance at $10^{-8}$ times the batch's mean axis variance and stop when the mean log likelihood changes by less than $10^{-7}$.
+Each point gets one categorical draw from its final responsibilities. The plot colors, region counts and sample variances use those draws.
+EM parameters use the full probabilities. A fitted component is an estimate from the denoised sample and may differ from a generating component.
+
+## Sampling setup
 
 The [starter generator](../src/starter/generate_data.py) draws from the mixture with variance $0.35^2+16$ per axis.
 The [starter sampler](../src/starter/starter.py) uses the exact score and explicit Euler steps from added variance 16 to 0.
@@ -384,7 +418,7 @@ Within a layout all ten runs share the noisy inputs and one independent uniform 
 
 The [factor sweep](FACTOR_SWEEP.md) defines the schedules. Uniform spaces steps equally in variance, quadratic spaces them equally in noise standard deviation, and two-piece splits the steps equally between noise levels 4 to 1 and 1 to 0.
 Network predicts the grid from the layout. Per-layout fits one grid for each layout and step count.
-Both learned methods trained against a smoothed nearest-mean region objective. The posterior labels here measure component membership.
+Both learned methods trained against a smoothed nearest-mean region objective. The labels here come from the fitted EM posterior.
 
 We reused the saved networks and 40 matching per-layout grids. For separations 3.0 and 5.0 we fitted [20 additional grids](../results/posterior_blobs/extra_schedules.json) on independent draws with the original optimizer and settings (300 iterations of 8,192 points each).
 At separation **5.0** the network extrapolates beyond its training range of 0.4 to 4.0.
@@ -393,7 +427,7 @@ At separation **5.0** the network extrapolates beyond its training range of 0.4 
 
 ## Layouts
 
-Select a rare weight in the row for the desired separation. Crosses mark the clean means. Axes match within each figure.
+Select a rare weight in the row for the desired separation. Crosses mark the fixed ground-truth means. The weight in the heading identifies the original layout. Axes match within each figure.
 The separate figures use a scale fitted to each step count to reveal overlap. The combined figure uses one scale for both budgets and colors all 10,000 points by sampled blob (blue left, teal right, orange rare).
 
 | Separation | 0.5% | 2% | 5% | 10% | 20% |
@@ -412,6 +446,14 @@ The separate figures use a scale fitted to each step count to reveal overlap. Th
                           f"(../figures/posterior_blobs/{name}_regions_{steps}.png)", ""])
         lines.extend(["**All blobs together**", "",
                       f"![Posterior draws for s={s}, w={w}](../figures/posterior_blobs/{name}.png)", "",
+                      "**EM estimates** · Weight and variance (multiple of target) at the fixed means.", "",
+                      "| Steps | Schedule | Left | Right | Rare |", "|---:|:---|:---|:---|:---|"])
+        for steps, method in product(BUDGETS, METHODS):
+            groups = [fitted[s, w, steps, method, blob] for blob in BLOBS]
+            values = " | ".join(f"{r['weight']:.3%} · {r['variance']:.4f} ({r['relative_variance']:.2f}×)" for r in groups)
+            lines.append(f"| {steps} | {display_name(method)} | {values} |")
+        lines.extend(["", "**Sampled labels** · Count and average of the x and y sample variances "
+                      "with denominator $n-1$.", "",
                       "| Steps | Schedule | Left n | Left variance | Right n | Right variance | Rare n | Rare variance |",
                       "|---:|:---|---:|---:|---:|---:|---:|---:|"])
         for steps, method in product(BUDGETS, METHODS):
@@ -428,12 +470,13 @@ From the repository root, with NumPy, SciPy, PyTorch and Matplotlib installed, r
 
     PYTHONPATH=src python3 -m experiments.posterior_blobs_experiment
 
-Add `--reuse-samples` to redraw the plots and recompute the tables from the saved coordinates and labels.
+Add `--reuse-samples` to keep the saved denoised coordinates and uniform draws, refit EM, replace labels and regenerate the plots and tables.
 
 The [experiment script](../src/experiments/posterior_blobs_experiment.py) uses seed 940 with separate streams for noisy inputs and posterior draws per layout.
-Each [NPZ archive](../results/posterior_blobs/samples/) contains the mixture parameters, `terminal` inputs, `label_uniforms`, and ten outputs.
+Each [NPZ archive](../results/posterior_blobs/samples/) contains the original generation parameters, `terminal` inputs, `label_uniforms`, and ten outputs.
 For example, `two_piece_32` is the array of 10,000 denoised coordinate pairs, `two_piece_32_grid` gives its noise variances and `two_piece_32_labels` gives its sampled labels (0 left, 1 right, 2 rare).
-The script's `posterior(points, means, weights)` function returns the three probabilities for each point in that order.
+The fixed centers are stored in `two_piece_32_em_means`. The estimates are stored in `two_piece_32_em_variances` and `two_piece_32_em_weights`.
+Use `models.blob_em.posterior(points, means, variances, weights)` with those arrays to recover the probabilities.
 """)
     REPORT.write_text("\n".join(lines))
 
@@ -447,21 +490,25 @@ def write_csv(filename, index):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--reuse-samples", action="store_true", help="Read existing NPZ outputs and labels")
+    parser.add_argument("--reuse-samples", action="store_true", help="Refit EM and resample labels from existing denoised points")
     args = parser.parse_args()
     (RESULTS / "samples").mkdir(parents=True, exist_ok=True)
     FIGURES.mkdir(parents=True, exist_ok=True)
     schedules = None if args.reuse_samples else load_schedules()
     index = {}
     region_index = {}
+    fitted = {}
     for s, w in product(SEPARATIONS, WEIGHTS):
         if args.reuse_samples:
             with np.load(RESULTS / "samples" / f"{layout_name(s, w)}.npz") as data:
                 arrays = dict(data)
         else:
             arrays = generate(schedules, s, w)
-        regions = nearest_regions(arrays)
-        for row in region_statistics(arrays, regions, s, w):
+        fit_and_label(arrays)
+        np.savez_compressed(RESULTS / "samples" / layout_name(s, w), **arrays)
+        for row in fitted_parameters(arrays, s, w):
+            fitted[s, w, row["steps"], row["schedule"], row["blob"]] = row
+        for row in region_statistics(arrays, s, w):
             region_index[s, w, row["steps"], row["schedule"], row["blob"]] = row
         for row in statistics(arrays, s, w):
             index[s, w, row["steps"], row["schedule"], row["blob"]] = row
@@ -469,11 +516,12 @@ def main():
             plot_separate(arrays, region_index, s, w, steps)
         plot_layout(arrays, s, w)
         print(f"Completed {layout_name(s, w)}", flush=True)
+    write_csv("em_parameters.csv", fitted)
     write_csv("variances.csv", index)
     write_csv("regions.csv", region_index)
     for blob in BLOBS:
-        plot_overview(index, blob)
-    write_report(index, region_index)
+        plot_overview(fitted, blob)
+    write_report(index, region_index, fitted)
 
 
 if __name__ == "__main__":

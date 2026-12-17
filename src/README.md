@@ -13,8 +13,10 @@
 - `experiments/factor_sweep_experiment.py` — sweeps separation, rare weight, step budget and
   step spacing (eight schedules) with the exact score and no network. Writes `results/factor_sweep/` and
   `figures/factor_sweep_*.png`. See `docs/FACTOR_SWEEP.md`.
-- `experiments/posterior_blobs_experiment.py` — samples Gaussian component labels from the
-  clean posterior after exact-score denoising. Saves points, counts and variances to
+- `experiments/posterior_blobs_experiment.py` — fits a three-component Gaussian mixture to
+  each denoised output with `models/blob_em.py`. EM starts from the ground-truth mixture,
+  keeps the means fixed and estimates weights and variances for posterior label draws.
+  Saves fitted parameters, points, counts and variances to
   `results/posterior_blobs/` and plots all 300 runs in [the report](../docs/POSTERIOR_BLOBS.md).
 - `models/score_net.py` — small noise-conditioned MLP trained by denoising score matching on the
   training points only, plus `LearnedScore`, a drop-in replacement for `GaussianMixture`.
