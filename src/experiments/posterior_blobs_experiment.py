@@ -13,7 +13,7 @@ import torch
 
 matplotlib.use("Agg")
 from matplotlib import pyplot as plt
-from matplotlib.colors import LogNorm
+from matplotlib.colors import LogNorm, Normalize
 from matplotlib.lines import Line2D
 
 from models import ROOT
@@ -264,27 +264,45 @@ def plot_layout(arrays, s, w):
     plt.close(fig)
 
 
-def plot_overview(index, blob):
+def plot_overview(index, blob, metric="relative_variance"):
+    if metric == "weight":
+        title = f"{blob.capitalize()} blob fitted EM weight (%)"
+        filename = f"{blob}_weight.png"
+        # Keep the common blobs comparable and resolve sub-percent rare weights.
+        if blob == "rare":
+            norm = LogNorm(.0003, .25)
+            ticks = [.0003, .001, .003, .01, .03, .1, .25]
+            cmap = "YlOrRd"
+        else:
+            norm = Normalize(.38, .52)
+            ticks = np.linspace(.38, .52, 8)
+            cmap = "YlGnBu"
+        tick_labels = [f"{100*x:g}%" for x in ticks]
+    else:
+        title = f"{blob.capitalize()} blob EM variance relative to the clean target"
+        filename = f"{blob}_variance.png"
+        ratios_all = [r["relative_variance"] for r in index.values()]
+        low = int(np.floor(np.log2(min(1, min(ratios_all)))))
+        high = int(np.ceil(np.log2(max(2, max(ratios_all)))))
+        norm = LogNorm(2 ** low, 2 ** high)
+        ticks = [2 ** k for k in range(low, high + 1)]
+        tick_labels = [f"{x}×" for x in ticks]
+        cmap = "YlGnBu"
     fig, axes = plt.subplots(2, 5, figsize=(15, 8.5), sharex=True, sharey=True)
     fig.subplots_adjust(left=.075, right=.985, top=.85, bottom=.18, hspace=.24, wspace=.13)
-    fig.text(.025, .935, f"{blob.capitalize()} blob EM variance relative to the clean target",
-             color=INK, weight="bold", fontsize=18)
-    fig.text(.975, .935, "Rows show separation   /   Columns show rare weight",
+    fig.text(.025, .935, title, color=INK, weight="bold", fontsize=18)
+    fig.text(.975, .935, "Rows show separation   /   Columns show initial rare weight",
              color=INK, ha="right", fontsize=13)
-    # Use the same scale across all three components, including very diffuse fits.
-    ratios_all = [r["relative_variance"] for r in index.values()]
-    low = int(np.floor(np.log2(min(1, min(ratios_all)))))
-    high = int(np.ceil(np.log2(max(2, max(ratios_all)))))
-    norm = LogNorm(2 ** low, 2 ** high)
     for row, steps in enumerate(BUDGETS):
         for col, method in enumerate(METHODS):
             ax = axes[row, col]
-            ratios = np.array([[index[s, w, steps, method, blob]["relative_variance"]
+            values = np.array([[index[s, w, steps, method, blob][metric]
                                 for w in WEIGHTS] for s in SEPARATIONS])
-            im = ax.imshow(ratios, norm=norm, cmap="YlGnBu", aspect="auto")
-            for (i, j), ratio in np.ndenumerate(ratios):
-                ax.text(j, i, f"{ratio:.2f}", fontsize=10, ha="center", va="center",
-                        color="white" if norm(ratio) > .58 else INK)
+            im = ax.imshow(values, norm=norm, cmap=cmap, aspect="auto")
+            for (i, j), value in np.ndenumerate(values):
+                number = 100 * value if metric == "weight" else value
+                ax.text(j, i, f"{number:.2f}", fontsize=10, ha="center", va="center",
+                        color="white" if norm(value) > .58 else INK)
             ax.set_xticks(range(len(WEIGHTS)), [f"{100*w:g}%" for w in WEIGHTS])
             ax.set_yticks(range(len(SEPARATIONS)), SEPARATIONS)
             ax.tick_params(length=0, labelbottom=True, labelsize=11, colors=INK, pad=5)
@@ -294,12 +312,11 @@ def plot_overview(index, blob):
             if row == 0:
                 ax.set_title(display_name(method), fontsize=14, weight="bold", color=INK, pad=10)
     bar = fig.colorbar(im, cax=fig.add_axes([.29, .075, .42, .019]), orientation="horizontal")
-    ticks = [2 ** k for k in range(low, high + 1)]
-    bar.set_ticks(ticks, labels=[f"{x}×" for x in ticks])
+    bar.set_ticks(ticks, labels=tick_labels)
     bar.ax.minorticks_off()
     bar.ax.tick_params(colors=INK, labelsize=11, length=0, pad=6)
     bar.outline.set_visible(False)
-    fig.savefig(FIGURES / f"{blob}_variance.png", dpi=150)
+    fig.savefig(FIGURES / filename, dpi=150)
     plt.close(fig)
 
 
@@ -309,7 +326,7 @@ def write_report(index, region_index, fitted):
 We fit a separate three-component Gaussian mixture by **expectation-maximization (EM)** to each set of 10,000 denoised points.
 Thirty layouts, five schedules and two step counts give 300 fits. We **fix the three means at their ground-truth positions** and estimate only the weights and variances.
 
-[Browse layouts](#layouts) · [Relative variance](#relative-variance-by-blob) · [EM parameters](../results/posterior_blobs/em_parameters.csv) · [Region counts](../results/posterior_blobs/regions.csv) · [Sample variances](../results/posterior_blobs/variances.csv) · [Reproduction](#reproduction)
+[Fitted weights](#fitted-weights-by-blob) · [Browse layouts](#layouts) · [Relative variance](#relative-variance-by-blob) · [EM parameters](../results/posterior_blobs/em_parameters.csv) · [Region counts](../results/posterior_blobs/regions.csv) · [Sample variances](../results/posterior_blobs/variances.csv) · [Reproduction](#reproduction)
 
 ## Interpreting the fits
 
@@ -318,6 +335,22 @@ Each blob has its own weight and one variance shared by its x and y axes. We ini
 
 The rare weight in each layout heading is the initial weight $w$. The fitted rare weight can differ from $w$, even with the center fixed.
 The sampled count varies around the sum of the final rare posterior probabilities. We use the same label for a point's plot color, region counts and sample variance.
+
+## Fitted weights by blob
+
+Each cell reports the **fitted EM weight as a percentage**. Read the same cell in all three figures to see how a run divides its weight among the components. The three values sum to 100% before rounding.
+
+| Initial rare weight | 0.5% | 2% | 5% | 10% | 20% |
+|:---|---:|---:|---:|---:|---:|
+| Initial weight of each common blob | 49.75% | 49% | 47.5% | 45% | 40% |
+
+The rare plot uses a logarithmic color scale so weights below 1% remain visible. The two common plots share a linear scale.
+
+![Fitted rare blob weights for all 300 runs](../figures/posterior_blobs/rare_weight.png)
+
+![Fitted left blob weights for all 300 runs](../figures/posterior_blobs/left_weight.png)
+
+![Fitted right blob weights for all 300 runs](../figures/posterior_blobs/right_weight.png)
 
 ### Rare counts at separation 2.0 and weight 0.005
 
@@ -521,6 +554,7 @@ def main():
     write_csv("regions.csv", region_index)
     for blob in BLOBS:
         plot_overview(fitted, blob)
+        plot_overview(fitted, blob, "weight")
     write_report(index, region_index, fitted)
 
 

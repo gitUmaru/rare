@@ -3,7 +3,7 @@
 We fit a separate three-component Gaussian mixture by **expectation-maximization (EM)** to each set of 10,000 denoised points.
 Thirty layouts, five schedules and two step counts give 300 fits. We **fix the three means at their ground-truth positions** and estimate only the weights and variances.
 
-[Browse layouts](#layouts) · [Relative variance](#relative-variance-by-blob) · [EM parameters](../results/posterior_blobs/em_parameters.csv) · [Region counts](../results/posterior_blobs/regions.csv) · [Sample variances](../results/posterior_blobs/variances.csv) · [Reproduction](#reproduction)
+[Fitted weights](#fitted-weights-by-blob) · [Browse layouts](#layouts) · [Relative variance](#relative-variance-by-blob) · [EM parameters](../results/posterior_blobs/em_parameters.csv) · [Region counts](../results/posterior_blobs/regions.csv) · [Sample variances](../results/posterior_blobs/variances.csv) · [Reproduction](#reproduction)
 
 ## Interpreting the fits
 
@@ -12,6 +12,22 @@ Each blob has its own weight and one variance shared by its x and y axes. We ini
 
 The rare weight in each layout heading is the initial weight $w$. The fitted rare weight can differ from $w$, even with the center fixed.
 The sampled count varies around the sum of the final rare posterior probabilities. We use the same label for a point's plot color, region counts and sample variance.
+
+## Fitted weights by blob
+
+Each cell reports the **fitted EM weight as a percentage**. Read the same cell in all three figures to see how a run divides its weight among the components. The three values sum to 100% before rounding.
+
+| Initial rare weight | 0.5% | 2% | 5% | 10% | 20% |
+|:---|---:|---:|---:|---:|---:|
+| Initial weight of each common blob | 49.75% | 49% | 47.5% | 45% | 40% |
+
+The rare plot uses a logarithmic color scale so weights below 1% remain visible. The two common plots share a linear scale.
+
+![Fitted rare blob weights for all 300 runs](../figures/posterior_blobs/rare_weight.png)
+
+![Fitted left blob weights for all 300 runs](../figures/posterior_blobs/left_weight.png)
+
+![Fitted right blob weights for all 300 runs](../figures/posterior_blobs/right_weight.png)
 
 ### Rare counts at separation 2.0 and weight 0.005
 
