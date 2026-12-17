@@ -17,7 +17,7 @@ Earlier notes established that the signed rare-rate error decomposes as
 $$\text{error}(\text{score}, N) = D(N) + \text{floor}(\text{score}),$$
 
 with the discretization curve $D(N)$ model-independent and the model-bias floor set by the
-score (`CONFOUND_TWO_AXIS.md`, `MNIST_ADDITIVITY.md`). That is a description. This note turns
+score (`1_sensitivity/CONFOUND_TWO_AXIS.md`, `2_generalization/MNIST_ADDITIVITY.md`). That is a description. This note turns
 it into two things a description alone is not: a **predictor you can use without ground truth**,
 and a **surprising failure mode it explains**.
 
@@ -55,7 +55,7 @@ Validation on the 12 held-out cases:
 
 | Predictor | Safe ($\ge$ actual) | Exact | Within one budget tier |
 |---|---|---|---|
-| Global fixed $N^\*=64$ | 8 / 12 | 3 / 12 | — |
+| Global fixed $N^\*=64$ | 8 / 12 | 3 / 12 | , |
 | **Per-case scaled (one pilot pair)** | **11 / 12** | **9 / 12** | **12 / 12** |
 
 The per-case predictor is exact in 9 of 12 and never off by more than one budget tier, using
@@ -90,7 +90,7 @@ true rare rate, are unchanged; only the sampler's score is biased.
 
 ### The result
 
-![Signed error vs steps for three rare-weight biases: the unbiased curve decays to zero and stays positive, while the under-producing curves cross zero and go negative, with the crossing budget moving earlier as the bias grows.](../figures/cancellation.png)
+![Signed error vs steps for three rare-weight biases: the unbiased curve decays to zero and stays positive, while the under-producing curves cross zero and go negative, with the crossing budget moving earlier as the bias grows.](../../figures/cancellation.png)
 
 Signed rare-rate error (pp), mean over the three overlapping `r0.02_s0.8` seeds:
 
@@ -139,7 +139,7 @@ predictor nor the trap is visible in their settings.
   under-producing network (class-imbalanced reweighting) would show the same crossing with more
   noise.
 - **Not tested.** Seeds beyond the course three, final cases, and the predictor on MNIST (the
-  additivity transfer in `MNIST_ADDITIVITY.md` is the evidence it would carry over; we did not
+  additivity transfer in `2_generalization/MNIST_ADDITIVITY.md` is the evidence it would carry over; we did not
   run the pilot-scaled predictor there).
 
 ## Reproducibility

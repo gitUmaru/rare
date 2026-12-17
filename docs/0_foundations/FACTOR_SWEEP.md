@@ -60,7 +60,7 @@ The relative error is $(q - p)/p$, which I also quote as the ratio $q / p$.
 
 ## Figure 1: where the error is large
 
-![Absolute and relative error with 8 NFE, over separation and weight](../figures/factor_sweep_heatmaps.png)
+![Absolute and relative error with 8 NFE, over separation and weight](../../figures/factor_sweep_heatmaps.png)
 
 Both panels use 8 NFE and equal spacing in $v$.
 The left panel shows $q - p$ in pp, and the right panel shows $(q - p)/p$ in percent on a log color scale.
@@ -71,7 +71,7 @@ The two panels disagree about "where it breaks", and the reason is that they use
 
 ## Figure 2: the shape in separation
 
-![Error against separation, one line per weight, at 8 and 32 NFE](../figures/factor_sweep_curves.png)
+![Error against separation, one line per weight, at 8 and 32 NFE](../../figures/factor_sweep_curves.png)
 
 The top row shows $q - p$ and the bottom row shows $q / p$ on a log axis, for 8 NFE on the left and 32 NFE on the right.
 Each line is one weight.
@@ -85,7 +85,7 @@ So the course cases at $s = 0.8$ sit near the worst point, and the cases at larg
 
 ## Figure 3: how many NFE is enough
 
-![NFE needed to be within the margin of error, for both step spacings](../figures/factor_sweep_budget.png)
+![NFE needed to be within the margin of error, for both step spacings](../../figures/factor_sweep_budget.png)
 
 For each geometry the figure shows the smallest tested budget from which $|q - p|$ stays within the 95% margin $1.96\sqrt{p(1-p)/5000}$ for every larger tested budget.
 The 5,000 is the number of starting points in the course data files, so this asks when the error is no bigger than the noise of a course-sized estimate.
@@ -116,7 +116,7 @@ Between two exact draws it is 0.009 (median over geometries), so values near tha
 
 ## Figure 4: where the steps go
 
-![Noise level at each step for every schedule, at 8 and 32 steps](../figures/factor_sweep_schedules.png)
+![Noise level at each step for every schedule, at 8 and 32 steps](../../figures/factor_sweep_schedules.png)
 
 The left panel shows 8 steps and the right shows 32, with the noise level $\sigma$ at the start of each step on a log axis.
 With 8 steps, equal spacing in $v$ takes its last step from $\sigma = 1.41$ straight to 0, and none of its steps starts below $\sigma = 1$.
@@ -125,7 +125,7 @@ Equal spacing in $\sigma$ has one such step, the powers 1.5 and 2 and the two-pi
 
 ## Figure 5: which schedule wins, and by how much
 
-![Worst error, median error and sliced Wasserstein distance against NFE for all schedules](../figures/factor_sweep_schedule_performance.png)
+![Worst error, median error and sliced Wasserstein distance against NFE for all schedules](../../figures/factor_sweep_schedule_performance.png)
 
 The left and middle panels show the worst and the median absolute error over the 60 geometries, and the right panel shows the median sliced Wasserstein distance.
 Solid lines are the two starter spacings and dashed lines are the six new ones.
@@ -146,7 +146,7 @@ So the schedules that fix the rare region do not trade it for distortion elsewhe
 
 ## Figure 6: the best schedule depends on the geometry
 
-![Schedule with the smallest error in each geometry at 8 and 32 NFE](../figures/factor_sweep_schedule_best.png)
+![Schedule with the smallest error in each geometry at 8 and 32 NFE](../../figures/factor_sweep_schedule_best.png)
 
 Each cell is colored by the schedule with the smallest absolute error in that geometry.
 No single schedule wins everywhere.

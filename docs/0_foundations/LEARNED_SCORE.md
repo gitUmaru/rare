@@ -91,7 +91,7 @@ It is never large.
 
 ## Figure 1: error against steps, exact and learned
 
-![Rare-region error against steps for exact and learned score, both schedules, four geometries](../figures/learned_score_error_vs_steps.png)
+![Rare-region error against steps for exact and learned score, both schedules, four geometries](../../figures/learned_score_error_vs_steps.png)
 
 Solid lines are the exact score and dashed lines are the learned score.
 In every panel each dashed line lies on top of its solid line.
@@ -99,11 +99,11 @@ The visible gap is between the colours (schedules), not between solid and dashed
 
 ## Figure 2: where the network is least accurate
 
-![Relative score error against noise variance, one line per geometry](../figures/learned_score_score_error.png)
+![Relative score error against noise variance, one line per geometry](../../figures/learned_score_score_error.png)
 
 The error is $\lVert \hat s - s \rVert^2 / \lVert s \rVert^2$ on noisy reference points, averaged over the 3 seeds.
 It is largest at small $v$, which is where the course README warns the denoising target is hardest.
-That is also the region Umar's Result 4 (`SENSITIVITY_DIAGNOSTIC.md`) found matters most for overlapping blobs.
+That is also the region Umar's Result 4 (`1_sensitivity/SENSITIVITY_DIAGNOSTIC.md`) found matters most for overlapping blobs.
 Even there it stays under 6%.
 
 ## Distribution quality

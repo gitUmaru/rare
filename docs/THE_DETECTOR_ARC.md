@@ -34,7 +34,7 @@ never flips. Counting flips over a few nudged copies gives a score from 0 (stabl
 This is the detector we carried through every experiment. The whole story is about *when*
 it helps and *when* it does not.
 
-## Step 1: it works, but it does not pay for itself (`SENSITIVITY_DIAGNOSTIC.md`)
+## Step 1: it works, but it does not pay for itself (`1_sensitivity/SENSITIVITY_DIAGNOSTIC.md`)
 
 We first ran it on the plain (uniform) sampler. Good news: the score really does rank fake
 rares above real ones, beating a coin flip in all 12 cases. Bad news: it costs too much.
@@ -44,7 +44,7 @@ carefully is cheaper and more accurate. Changing the step schedule beats both.
 > **Takeaway.** The sensitivity score is a real signal, but as a cost-saving gate it loses
 > to just redoing suspects, and to a better schedule. First honest setback.
 
-## Step 2: fix the schedule first, and it still loses (`SENSITIVITY_BEST_SCHEDULE.md`)
+## Step 2: fix the schedule first, and it still loses (`1_sensitivity/SENSITIVITY_BEST_SCHEDULE.md`)
 
 Maybe the detector lost only because the sampler was so bad there was too much to fix. So
 we switched to the best schedule (`two_piece`), which halves the errors on its own. Now the
@@ -57,7 +57,7 @@ tax per point, and that budget removes more error if spent on steps instead.
 > **Takeaway.** Even on the best schedule, more steps beat the detector at equal cost. The
 > detector ranks well; it just is not worth its price against the exact score.
 
-## Step 3: a real learned model does not change the verdict (`SENSITIVITY_LEARNED_SCORE.md`)
+## Step 3: a real learned model does not change the verdict (`1_sensitivity/SENSITIVITY_LEARNED_SCORE.md`)
 
 So far the sampler used a perfect score formula. A real diffusion model learns the score
 and gets it slightly wrong. We swapped in the trained M5 network to see if that changes
@@ -70,10 +70,10 @@ steps.
 > **Takeaway.** With an accurate learned model, nothing changes. We argued the detector's
 > real chance is a *worse* model, where more steps cannot rescue you. So we built one.
 
-## Step 4: a deliberately weak model, where steps cannot save you (`SENSITIVITY_WEAK_SCORE.md`)
+## Step 4: a deliberately weak model, where steps cannot save you (`1_sensitivity/SENSITIVITY_WEAK_SCORE.md`)
 
 We trained a deliberately bad network. It over-produces the rare region by 13 percentage
-points *even with unlimited steps* — a "floor" of error that no amount of sampling fixes.
+points *even with unlimited steps* , a "floor" of error that no amount of sampling fixes.
 This is exactly the regime where a detector should finally matter.
 
 Two surprises. Against the weak sampler's own careful run, the detector ranks better than
@@ -85,7 +85,7 @@ now **model bias**, and the sensitivity test cannot see it.
 > "steps are cheap, so scoring is wasted" to "the error is model bias, which neither steps
 > nor this detector can touch."
 
-## Step 5: can we make the detector model-side? (`SENSITIVITY_MODEL_SIDE.md`)
+## Step 5: can we make the detector model-side? (`1_sensitivity/SENSITIVITY_MODEL_SIDE.md`)
 
 The sensitivity test nudges the *point*. The natural fix for catching model bias is to
 nudge the *model* instead: jiggle the network's weights and see if the label flips. If a
@@ -99,7 +99,7 @@ point-nudge it was meant to beat.
 > **Takeaway.** Perturbing the weights measures variance, not bias. A model that is
 > confidently wrong looks perfectly stable, so this cannot catch it either.
 
-## Step 6: a proper bias detector, and a twist (`SENSITIVITY_RECONSTRUCTION.md`)
+## Step 6: a proper bias detector, and a twist (`1_sensitivity/SENSITIVITY_RECONSTRUCTION.md`)
 
 To catch bias you must compare the model against the data, not against a jiggled copy of
 itself. We used the published **minority score** (denoise a point, re-noise it, denoise
@@ -116,7 +116,7 @@ into the rare region?" Opposite questions.
 > **Takeaway.** A bias detector finds low-density points, which are the true rares, not the
 > fakes. It is correct and useful, but pointed at the opposite of what we needed.
 
-## Step 7: why nothing worked, in one picture (`CONFOUND_TWO_AXIS.md`)
+## Step 7: why nothing worked, in one picture (`1_sensitivity/CONFOUND_TWO_AXIS.md`)
 
 The finale ties it together. There are two separate kinds of error, and we dialed each one
 independently (step count for one, model quality for the other):
@@ -154,5 +154,5 @@ caught by different tools.
 - **The honest open door.** A detector could still win if scoring were near-free (for
   example reusing steps the sampler already took), or in a real-data setting where "just
   take more exact-score steps" is not an option. Those are the untested next steps.
-- **Where to read more.** Each step above links its full doc; `CONFOUND_TWO_AXIS.md` has the
+- **Where to read more.** Each step above links its full doc; `1_sensitivity/CONFOUND_TWO_AXIS.md` has the
   summarizing grid, and `EXPLAIN_SIMPLY.md` has the project background.

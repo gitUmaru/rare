@@ -14,7 +14,7 @@
 
 ## The question and what is new here
 
-`SENSITIVITY_MODEL_SIDE.md` showed that perturbing the weights measures the learned
+`1_sensitivity/SENSITIVITY_MODEL_SIDE.md` showed that perturbing the weights measures the learned
 score's *variance*, not its *bias*, so it cannot catch a confidently-wrong model. The
 family that does target bias compares the model to the data or to its own consistency
 across the noise axis, rather than to a perturbed copy of itself. We add two such signals:
@@ -92,7 +92,7 @@ Read the columns:
   under a position nudge, i.e. discretization ambiguity, which still correlates with the
   spurious label even when model bias dominates the magnitude of the error.
 - **Weight-side is a weaker version of the same thing** (0.51 to 0.61): variance in the
-  learned score, as `SENSITIVITY_MODEL_SIDE.md` established.
+  learned score, as `1_sensitivity/SENSITIVITY_MODEL_SIDE.md` established.
 - **3a and 3b sit below 0.5** at almost every checkpoint. 3a creeps above 0.5 only at the
   lowest noise ($v_0 = 0.1$, 0.584), where the denoiser barely moves and the bias residual
   starts to coincide with trajectory position.

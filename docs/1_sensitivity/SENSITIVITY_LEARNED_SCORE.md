@@ -11,12 +11,12 @@
 > [!WARNING]
 > Development cases only. The final cases stay locked; the code refuses to run on them
 > unless `frozen=True`. 12 development cases (4 geometries × 3 seeds), 5,000 starting
-> points each. The learned score is the M5 network from `LEARNED_SCORE.md`, one
+> points each. The learned score is the M5 network from `0_foundations/LEARNED_SCORE.md`, one
 > per case, loaded from `results/learned_score/checkpoints/`.
 
 ## The question
 
-`SENSITIVITY_BEST_SCHEDULE.md` showed that even on the best hand-made schedule the
+`1_sensitivity/SENSITIVITY_BEST_SCHEDULE.md` showed that even on the best hand-made schedule the
 early-warning detector does not pay for itself: at the gate's cost, a longer plain run
 beats it. That result used the **exact score**, so "spurious" was pure discretization
 error, which more sampling steps fix. We argued the detector's real opening is a
@@ -48,9 +48,9 @@ schedule interacts with the verdict.
 - **So the detector still does not pay for itself.** At the gate's cost of about 22
   evaluations on `two_piece`, the longer plain run leaves 65.8 disagreements, against
   116.7 for the gate and 104.6 for redoing every rare point. The ranking from
-  `SENSITIVITY_BEST_SCHEDULE.md` is unchanged.
+  `1_sensitivity/SENSITIVITY_BEST_SCHEDULE.md` is unchanged.
 - **The argument for the learned score did not pay off here, and we can say why.** M5's
-  model error is tiny (`LEARNED_SCORE.md`: 0.1 to 0.3 pp, dozens of times smaller than
+  model error is tiny (`0_foundations/LEARNED_SCORE.md`: 0.1 to 0.3 pp, dozens of times smaller than
   step error), so the floor we hoped the detector could exploit is almost not there.
   More steps still rescue the learned sampler, so steps still beat scoring.
 - **The detector is still a good ranker.** Within the rare group the cheap sensitivity
@@ -102,7 +102,7 @@ So on both schedules the learned score reproduces the exact-score verdict.
 We argued the detector should win where more steps cannot, i.e. where a biased score puts
 a floor under the error. The reason it did not: **M5 has almost no floor.**
 
-- `LEARNED_SCORE.md` measured M5's contribution at 0.1 to 0.3 pp of rare-region error,
+- `0_foundations/LEARNED_SCORE.md` measured M5's contribution at 0.1 to 0.3 pp of rare-region error,
   against 5 to 14 pp of step error at 8 steps. The model error is 40 to 130 times smaller.
 - Because the reference and the fast walk use the same network, that small bias cancels
   in the comparison, and what is left is discretization error, which the 1,024-step
@@ -150,7 +150,7 @@ still its 80-evaluation scoring cost, not its quality.
 - **Not tested: a deliberately weaker network.** This is the real next step. Shrinking the
   training set, the network, or the training budget until model error is comparable to step
   error would create the floor the detector needs. That is where a cheap detector could
-  finally win, and it is the natural `LEARNED_SCORE.md` follow-up ("a weaker network")
+  finally win, and it is the natural `0_foundations/LEARNED_SCORE.md` follow-up ("a weaker network")
   joined to this gate.
 - **Not tested: a cheaper score.** As in the exact-score note, the 80-evaluation scoring
   cost is what sinks the gate. A near-free score (reusing steps the fast walk already took)

@@ -2,7 +2,7 @@
 
 > [!NOTE]
 > Regenerate. The weak networks come from `train_weak_score.py` (see
-> `SENSITIVITY_WEAK_SCORE.md`). Then run
+> `1_sensitivity/SENSITIVITY_WEAK_SCORE.md`). Then run
 > `PYTHONPATH=src python -m experiments.sensitivity_experiment --learned --ck-dir results/learned_score_weak/checkpoints --schedule two_piece --truth-exact --out-dir results/sensitivity_weak_modelside`.
 > The weight-perturbation score appears in the AUROC table as `sens_weight`.
 > A few minutes on a laptop CPU, deterministic.
@@ -14,7 +14,7 @@
 
 ## The question
 
-`SENSITIVITY_WEAK_SCORE.md` ended on a sharp diagnosis. On a weak network with a 13 pp
+`1_sensitivity/SENSITIVITY_WEAK_SCORE.md` ended on a sharp diagnosis. On a weak network with a 13 pp
 model-error floor, the existing sensitivity score (which nudges the **point** $x$ and
 re-runs the same model) could not catch the error: against exact truth its AUROC fell to
 0.58 to 0.74. The reason is that it is a **sampler-side** tool. It detects where a
@@ -85,7 +85,7 @@ bootstrap interval clears 0.5, out of 12.
 
 The weight-side score is below the point-side score at every row. For reference, the
 point-side score reached 0.888 against the weak sampler's **own** 1,024-step run
-(`SENSITIVITY_WEAK_SCORE.md`); against the **exact** truth both scores fall, and the
+(`1_sensitivity/SENSITIVITY_WEAK_SCORE.md`); against the **exact** truth both scores fall, and the
 weight-side one falls further.
 
 ## Does more weight noise help?
@@ -121,7 +121,7 @@ the learned score, not **bias**, and the weak network's error is almost all bias
 Catching bias needs a signal that compares the model against the data or against an
 internal consistency condition, not against a perturbed version of itself. That is what
 the minority score (noise-then-denoise reconstruction gap) and the double-Tweedie metric
-from the literature review do, and it is the direction `SENSITIVITY_WEAK_SCORE.md` already
+from the literature review do, and it is the direction `1_sensitivity/SENSITIVITY_WEAK_SCORE.md` already
 flagged.
 
 ## What this does and does not show

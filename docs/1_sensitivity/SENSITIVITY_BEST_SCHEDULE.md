@@ -5,7 +5,7 @@
 > `PYTHONPATH=src python -m experiments.sensitivity_experiment --schedule two_piece --out-dir results/sensitivity_twopiece`.
 > It takes a few minutes on a laptop CPU and gives the same answer every time.
 > Output goes to `results/sensitivity_twopiece/`.
-> The original uniform-schedule run (`SENSITIVITY_DIAGNOSTIC.md`) is in `results/sensitivity/`.
+> The original uniform-schedule run (`1_sensitivity/SENSITIVITY_DIAGNOSTIC.md`) is in `results/sensitivity/`.
 
 > [!WARNING]
 > Development cases only. The final cases stay locked; the code refuses to run on them
@@ -14,17 +14,17 @@
 
 ## The question
 
-`SENSITIVITY_DIAGNOSTIC.md` ended on a negative result: the early-warning detector works
+`1_sensitivity/SENSITIVITY_DIAGNOSTIC.md` ended on a negative result: the early-warning detector works
 as a signal, but it loses to simply redoing every rare point, and both lose to a better
 step schedule. That note ran everything on the **uniform** schedule, the worst of the
-eight in `FACTOR_SWEEP.md`. Two follow-ups are natural, and we run both here.
+eight in `0_foundations/FACTOR_SWEEP.md`. Two follow-ups are natural, and we run both here.
 
-1. **Fix the schedule first.** `FACTOR_SWEEP.md` and `LEARNED_SCHEDULE.md` found
+1. **Fix the schedule first.** `0_foundations/FACTOR_SWEEP.md` and `0_foundations/LEARNED_SCHEDULE.md` found
    `two_piece` is the best hand-made schedule. On a good schedule the remaining errors
    are fewer and concentrated, so brute-force redo-everything gets relatively more
    expensive and the detector has its best chance to win. We rerun the whole comparison
    with `two_piece` as the fast walk, the refine, and the matched-cost baselines.
-2. **Make the redo cheaper.** `SENSITIVITY_DIAGNOSTIC.md` Result 4 showed the damage for
+2. **Make the redo cheaper.** `1_sensitivity/SENSITIVITY_DIAGNOSTIC.md` Result 4 showed the damage for
    overlapping blobs is made in the last stretch ($v < 0.25$). So instead of refining a
    flagged point over its whole remaining range, we refine only that tail with a short
    fine grid, which cuts the cost of each redo and could tip the gate's arithmetic.
@@ -44,7 +44,7 @@ top row (separation 0.8, blobs overlapping) and the far-apart rows (separation 2
 each at rare weight 2% and 8%. Left and down in the grid is harder: rarer and more
 overlapping.
 
-![The 18 mixture cases: two common blobs (blue) and one rare blob (red), with the rare region marked in red and the three means starred](../figures/overview_all_cases.png)
+![The 18 mixture cases: two common blobs (blue) and one rare blob (red), with the rare region marked in red and the three means starred](../../figures/overview_all_cases.png)
 
 The figure makes the two dials concrete. In the overlap row the red region is a wedge
 that eats into the blue blobs, so the rare label is ambiguous near the seam and the fast
@@ -198,7 +198,7 @@ which the plain longer run avoids entirely.
 - **Shown.** Fixing the schedule is the single biggest lever: it halves the spurious
   count and the rate error before any detection logic runs.
 - **Not tested: a learned schedule.** We used `two_piece`, the best hand-made schedule.
-  The learned shared schedule from `LEARNED_SCHEDULE.md` is a little better again and
+  The learned shared schedule from `0_foundations/LEARNED_SCHEDULE.md` is a little better again and
   would shrink the error pool further, which can only make brute-force cheaper to beat,
   not harder.
 - **Not tested: other checkpoints, nudge sizes, or tail cuts.** The tail-refine uses one

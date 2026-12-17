@@ -30,7 +30,7 @@ The autoencoder is trained with a reconstruction loss plus a class-center loss (
 latent to its class centroid, push centroids apart). Keeping 2% of the 7s leaves 125 of
 them against about 6,000 of each other digit.
 
-![The 2D latent: nine tight common digit blobs and digit 7 (red) as a large, diffuse, scattered cloud at the top.](../figures/mnist_latent_space.png)
+![The 2D latent: nine tight common digit blobs and digit 7 (red) as a large, diffuse, scattered cloud at the top.](../../figures/mnist_latent_space.png)
 
 The nine common digits form tight clusters (latent spread about 0.22 each). Digit 7 is a
 **large, diffuse blob** (spread 1.52, about seven times wider), scattered across the top of
@@ -46,7 +46,7 @@ We train the repo's `ScoreNet` on the latents by denoising score matching (no la
 sample with the probability-flow ODE at several step counts. The rare region is "closest to
 the digit-7 centroid"; truth is the model's own 512-step run (rare rate 0.32%).
 
-![Signed rare-rate error for digit 7 against step count, uniform and two_piece. The error starts near +2.2 pp at 4 steps and falls monotonically to zero by 128 steps; it is positive throughout (over-production).](../figures/mnist_error_vs_steps.png)
+![Signed rare-rate error for digit 7 against step count, uniform and two_piece. The error starts near +2.2 pp at 4 steps and falls monotonically to zero by 128 steps; it is positive throughout (over-production).](../../figures/mnist_error_vs_steps.png)
 
 | Schedule | 4 steps | 8 steps | 16 steps | 32 steps | 128 steps |
 |---|---|---|---|---|---|
@@ -71,7 +71,7 @@ is large; the gap that `two_piece` opened in the toy is small in this particular
 Decoding the latent samples back to images confirms the pipeline generates valid MNIST-like
 digits, not noise.
 
-![An 8x8 grid of decoded samples: recognizable, if blurry, handwritten digits across many classes.](../figures/mnist_decoded_samples.png)
+![An 8x8 grid of decoded samples: recognizable, if blurry, handwritten digits across many classes.](../../figures/mnist_decoded_samples.png)
 
 The images are blurry, as expected from a tiny autoencoder with a 2D bottleneck, but they
 are unmistakable digits across many classes, including occasional 7s. So the rare-rate

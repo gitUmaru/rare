@@ -1,0 +1,9 @@
+# Generalization reading order
+
+Read these files in order after the foundation and sensitivity sections.
+
+1. [`GENERALIZE_FIVE_GAUSSIAN.md`](GENERALIZE_FIVE_GAUSSIAN.md) , tests the sampler-side findings on four common Gaussians plus one rare Gaussian.
+2. [`MNIST_REPLICATION.md`](MNIST_REPLICATION.md) , reproduces the rare-rate effect on a learned MNIST latent with digit 7 as the rare class.
+3. [`MNIST_ADDITIVITY.md`](MNIST_ADDITIVITY.md) , tests whether the discretization-plus-model-bias decomposition transfers to the MNIST latent.
+
+For the project-wide route, return to [`../README.md`](../README.md).

@@ -7,13 +7,13 @@
 > Results go to `results/learned_schedule/` and the two figures to `figures/learned_schedule_*.png`.
 
 > [!WARNING]
-> This uses the exact score and explicit Euler steps, as in `FACTOR_SWEEP.md`.
+> This uses the exact score and explicit Euler steps, as in `0_foundations/FACTOR_SWEEP.md`.
 > Training uses the closed-form rare-region probability as its target, which exists only because this is a toy with a known answer.
 > No final-case data is read.
 
 ## The question
 
-`FACTOR_SWEEP.md` showed that where the steps go matters about as much as how many there are.
+`0_foundations/FACTOR_SWEEP.md` showed that where the steps go matters about as much as how many there are.
 It compared eight hand-made schedules.
 Here the computer chooses the schedule instead: can a learned schedule beat all eight at the same number of steps, and does it need to know the layout?
 
@@ -76,7 +76,7 @@ The one-time cost equals generating about 25 million samples at 8 steps.
 
 ## Figure 1: error and quality against budget
 
-![Worst and median rare-region error, and median sliced Wasserstein, for 8 hand-made and 3 learned schedules](../figures/learned_schedule_performance.png)
+![Worst and median rare-region error, and median sliced Wasserstein, for 8 hand-made and 3 learned schedules](../../figures/learned_schedule_performance.png)
 
 Dashed lines are the hand-made schedules and solid lines the learned ones.
 The network and per-layout lines lie on top of each other in the first two panels.
@@ -95,14 +95,14 @@ This table shows only mean errors. Worst and median errors, under-production, sl
 
 ## Figure 2: where the learned steps go
 
-![Noise level at each of the 8 steps for hand-made, shared and network schedules](../figures/learned_schedule_grids.png)
+![Noise level at each of the 8 steps for hand-made, shared and network schedules](../../figures/learned_schedule_grids.png)
 
 The network learned a pattern without being told it:
 - **Overlapping blobs** (separation 0.8) get most steps at low noise.
 - **Far-apart blobs with a common rare component** (separation 4.0, rare 20%) get steps spread through the noisy start, close to the quadratic schedule.
 - The shared schedule sits in between, close to `two_piece` at low noise.
 
-This matches Result 4 in `SENSITIVITY_DIAGNOSTIC.md`, from a different method: damage happens late when blobs overlap, and is spread over the early part when they are far apart.
+This matches Result 4 in `1_sensitivity/SENSITIVITY_DIAGNOSTIC.md`, from a different method: damage happens late when blobs overlap, and is spread over the early part when they are far apart.
 
 ## Course development cases
 

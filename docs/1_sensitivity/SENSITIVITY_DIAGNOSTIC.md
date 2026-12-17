@@ -379,9 +379,9 @@ What they do not support:
    training epochs and compare it with this sampling-time score.
 5. **Freeze the protocol, then run the final cases once** with `frozen=True`.
 
-This fits step 2 of the plan in `LITERATURE_REVIEW.md` (report what the rare-event
+This fits step 2 of the plan in `0_foundations/LITERATURE_REVIEW.md` (report what the rare-event
 error tracks), at the level of single points instead of whole datasets. Result 5 also
-gives a measured answer to the step-allocation question in `RESEARCH_DIRECTIONS.md`.
+gives a measured answer to the step-allocation question in `0_foundations/RESEARCH_DIRECTIONS.md`.
 
 ## Limits of this note
 

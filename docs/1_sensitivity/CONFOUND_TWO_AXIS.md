@@ -9,7 +9,7 @@
 > [!WARNING]
 > Development cases only. 12 cases (4 geometries × 3 seeds), 5,000 starting points each.
 > Every cell is graded against the exact-score 1,024-step run (exact truth). The weak and
-> mid networks are from `train_weak_score.py`; M5 is from `LEARNED_SCORE.md`.
+> mid networks are from `train_weak_score.py`; M5 is from `0_foundations/LEARNED_SCORE.md`.
 
 ## The question
 
@@ -141,7 +141,7 @@ double-Tweedie score. Exact has no minority entry (it needs a network).
 
 | Score | point-side | minority |
 |---|---|---|
-| exact | 0.793 | — |
+| exact | 0.793 | , |
 | M5 | 0.796 | 0.569 |
 | mid | 0.808 | 0.474 |
 | weak | 0.640 | 0.414 |
@@ -150,7 +150,7 @@ double-Tweedie score. Exact has no minority entry (it needs a network).
 
 | Score | point-side | minority |
 |---|---|---|
-| exact | 0.732 | — |
+| exact | 0.732 | , |
 | M5 | 0.722 | 0.477 |
 | mid | 0.786 | 0.464 |
 | weak | 0.729 | 0.398 |
@@ -163,7 +163,7 @@ double-Tweedie score. Exact has no minority entry (it needs a network).
 - **Minority ranks backwards on every learned model.** It sits at or below 0.5 because it
   measures low-density-ness, which is high for the true rares and low for the spurious
   fakes (displaced common-blob points). It is a correct bias detector pointed at the wrong
-  axis, as `SENSITIVITY_RECONSTRUCTION.md` showed; the confound grid confirms it holds at
+  axis, as `1_sensitivity/SENSITIVITY_RECONSTRUCTION.md` showed; the confound grid confirms it holds at
   every model strength and step count, not just the weak net.
 
 ## What this does and does not show

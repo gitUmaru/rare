@@ -12,11 +12,11 @@
 > [!WARNING]
 > Development cases only; the final cases stay locked. 12 cases (4 geometries × 3 seeds),
 > 5,000 starting points each. The weak network is defined in `train_weak_score.py`; the
-> M5 ("regular") network is from `LEARNED_SCORE.md`.
+> M5 ("regular") network is from `0_foundations/LEARNED_SCORE.md`.
 
 ## The question
 
-`SENSITIVITY_LEARNED_SCORE.md` found that the accurate M5 network reproduces the
+`1_sensitivity/SENSITIVITY_LEARNED_SCORE.md` found that the accurate M5 network reproduces the
 exact-score verdict almost exactly: the detector still does not pay for itself, because
 M5's model error (0.1 to 0.3 pp) is too small to be a floor that more steps cannot fix.
 We argued the detector's opening needs a model error large enough to be such a floor. So
@@ -114,7 +114,7 @@ $\tau = 0.25$. "Longer plain run" is the no-detector baseline at the gate's cost
 
 Read the rows:
 
-- **Exact and M5 self-truth are twins.** As `SENSITIVITY_LEARNED_SCORE.md` already showed,
+- **Exact and M5 self-truth are twins.** As `1_sensitivity/SENSITIVITY_LEARNED_SCORE.md` already showed,
   an accurate network behaves like the exact score. The longer plain run wins (67, 66).
 - **Weak self-truth has smaller numbers but the same ordering.** Because the weak sampler
   agrees with its own careful run, there are few discretization mistakes to begin with

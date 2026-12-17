@@ -13,7 +13,7 @@
 
 ## Why this matters
 
-The headline result of the toy (`CONFOUND_TWO_AXIS.md`) is that the rare-rate error splits
+The headline result of the toy (`1_sensitivity/CONFOUND_TWO_AXIS.md`) is that the rare-rate error splits
 into two orthogonal, additive parts:
 
 $$\text{signed error}(\text{score}, \text{steps}) \approx \text{discretization}(\text{steps}) + \text{model-bias floor}(\text{score}).$$
@@ -48,7 +48,7 @@ floor; the strong and mid nets have essentially none.
 
 ## The result: the curves collapse after subtracting the floor
 
-![Left: raw signed error, the weak score offset up by its 5.84 pp floor. Right: after subtracting each score's floor, all three curves collapse onto one discretization curve.](../figures/mnist_additivity.png)
+![Left: raw signed error, the weak score offset up by its 5.84 pp floor. Right: after subtracting each score's floor, all three curves collapse onto one discretization curve.](../../figures/mnist_additivity.png)
 
 Signed rare-rate error for digit 7 (pp), by score and step count:
 
