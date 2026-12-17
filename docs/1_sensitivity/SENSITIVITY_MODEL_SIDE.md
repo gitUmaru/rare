@@ -14,8 +14,7 @@
 
 ## The question
 
-`1_sensitivity/SENSITIVITY_WEAK_SCORE.md` ended on a sharp diagnosis. On a weak network with a 13 pp
-model-error floor, the existing sensitivity score (which nudges the **point** $x$ and
+`1_sensitivity/SENSITIVITY_WEAK_SCORE.md` ended on a sharp diagnosis. On a weak network with a 13 pp model-error floor, the existing sensitivity score (which nudges the **point** $x$ and
 re-runs the same model) could not catch the error: against exact truth its AUROC fell to
 0.58 to 0.74. The reason is that it is a **sampler-side** tool. It detects where a
 trajectory is unstable under a nudge, which is discretization ambiguity, not where the

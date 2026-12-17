@@ -142,7 +142,8 @@ comparison has to wait until we train the small network.
 - **Fast sampler.** 8 equal steps. **Fine sampler.** The same starting points through
   1,024 equal steps.
 - **Cheap sensitivity score.** $K = 4$ nudged copies, each finished with 16 steps. That
-  is $5 \times 16 = 80$ score evaluations per point scored. **Expensive version.**
+  is $5 \times 16 = 80$ score evaluations per point scored. 
+- **Expensive version.**
   $K = 8$ copies, 128-step finishes.
 - **Other scores to compare against:**
   - *Entropy* of the cluster shares. For a point $x$, let $p_k$ be how much of $x$

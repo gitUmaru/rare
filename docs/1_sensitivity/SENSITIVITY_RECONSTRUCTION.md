@@ -20,8 +20,8 @@ family that does target bias compares the model to the data or to its own consis
 across the noise axis, rather than to a perturbed copy of itself. We add two such signals:
 
 - **3a, bias residual (toy-only yardstick).** The distance between the learned denoiser
-  and the exact denoiser at the same point, $\lVert \hat x_0^{\theta} - \hat x_0^{\star}
-  \rVert$. This is the ground-truth local model bias. It needs the exact score, so it is
+  and the exact denoiser at the same point, $$ \lVert \hat x_0^{\theta} - \hat x_0^{\star}
+  \rVert $$. This is the ground-truth local model bias. It needs the exact score, so it is
   not deployable; it is the yardstick that tells us what the bias actually is.
 - **3b, minority score (double-Tweedie).** The published Um & Ye (ECCV 2024) metric:
   denoise to $\hat x_0$, re-noise to a lighter level, denoise again, measure the drift. It

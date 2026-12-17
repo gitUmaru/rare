@@ -221,3 +221,6 @@ __marimo__/
 
 # Downloaded MNIST (re-downloadable via torchvision)
 data_mnist/
+
+
+.obsidian/
