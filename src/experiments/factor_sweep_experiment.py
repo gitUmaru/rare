@@ -432,27 +432,35 @@ class FactorSweepExperiment(Experiment):
         plt.close(fig)
         return path
 
-    def _comparison_panels(self, records, metric, budgets=None):
-        schedules = ["uniform", *self.learned_schedules]
+    def _comparison_panels(self, records, metric, budgets=None, schedules=None):
+        if schedules is None:
+            schedules = ["uniform", *self.learned_schedules]
         index = self._index(records)
         budgets = self.comparison_budgets if budgets is None else budgets
         # Each array is indexed by separation, weight, schedule.
         values = np.stack([self._array(index, b, metric, schedules).numpy() for b in budgets])
         return schedules, budgets, values
 
-    def figure_heatmaps(self, records, relative=False):
+    def figure_heatmaps(self, records, relative=False, hand_designed=False):
+        schedules = self.schedules + self.extra_schedules if hand_designed else None
         budgets = [b for b in (8, 32) if b in self.comparison_budgets]
+        if hand_designed and self.extra_schedules:
+            budgets = [b for b in budgets if b in self.extra_budgets]
         if not budgets:
             return None
+
+        def error(q, p):
+            signed = 100.0 * (q - p)
+            return signed / p if relative else signed
+
+        schedules, _, values = self._comparison_panels(records, error, budgets, schedules)
+        filename = "factor_sweep_heatmaps_hand" if hand_designed else "factor_sweep_heatmaps"
         if relative:
-            schedules, _, values = self._comparison_panels(records, lambda q, p: 100.0 * (q - p) / p, budgets)
             title, units = "Relative error (q − p) / p", "percent"
-            filename = "factor_sweep_heatmaps_relative.png"
+            filename += "_relative"
             precision = 1
         else:
-            schedules, _, values = self._comparison_panels(records, lambda q, p: 100.0 * (q - p), budgets)
             title, units = "Signed rare-region error q − p", "percentage points"
-            filename = "factor_sweep_heatmaps.png"
             precision = 2
         limit = max(float(np.abs(values).max()), 1.0)
         norm = (SymLogNorm(linthresh=1, vmin=-limit, vmax=limit) if relative
@@ -461,6 +469,7 @@ class FactorSweepExperiment(Experiment):
                                  figsize=(5.25 * len(budgets) + 0.9, 1.9 * len(schedules) + 0.6),
                                  constrained_layout=True)
         for row, schedule in enumerate(schedules):
+            label = schedule if hand_designed else SCHEDULE_LABELS[schedule]
             for col, budget in enumerate(budgets):
                 ax = axes[row, col]
                 grid = values[col, :, :, row].T
@@ -473,13 +482,15 @@ class FactorSweepExperiment(Experiment):
                             color="white" if brightness < 0.5 else "black")
                 self._axes(ax)
                 ax.set_xlabel("separation s" if row == len(schedules) - 1 else "")
-                ax.set_ylabel(f"{SCHEDULE_LABELS[schedule]}\nrare weight w" if col == 0 else "")
+                ax.set_ylabel(f"{label}\nrare weight w" if col == 0 else "")
                 ax.tick_params(labelsize=8)
                 if row == 0:
                     ax.set_title(f"N = {budget}")
+                    if hand_designed:
+                        ax.tick_params(top=True, labeltop=True)
         fig.suptitle(title)
         fig.colorbar(im, ax=axes, label=units, shrink=0.85)
-        return self._save_figure(fig, filename)
+        return self._save_figure(fig, filename + ".png")
 
     def figure_curves(self, records, ratio=False):
         if ratio:
@@ -657,6 +668,8 @@ class FactorSweepExperiment(Experiment):
         analysis = self.analyze(records)
         sched = self.analyze_schedules(records)
         figures = (self.figure_heatmaps(records), self.figure_heatmaps(records, relative=True),
+                   self.figure_heatmaps(records, hand_designed=True),
+                   self.figure_heatmaps(records, relative=True, hand_designed=True),
                    self.figure_curves(records), self.figure_curves(records, ratio=True), self.figure_budget(analysis),
                    self.figure_schedule_placement(), self.figure_schedule_performance(sched),
                    self.figure_schedule_best(sched))
