@@ -24,9 +24,10 @@ Evaluation set ($N = 8$ steps) & \texttt{quadratic} & \texttt{two\_piece} & \bri
 6 final cases, exact score & 3.08 & 2.84 & 2.49 & 2.26 & -- \\
 6 final cases, learned score & 2.98 & 2.89 & 2.58 & 2.30 & -- \\
 12 five-component cases, exact score & 2.33 & 1.47 & 1.32 & 1.60 & 1.18 \\
+MNIST latent, 3 seeds, learned score & 0.47 & 1.03 & 0.52 & 0.46 & -- \\
 \hline
 \end{tabularx}
-\caption{Mean absolute rare-region error (percentage points) at 8 steps. ``Upper bound'' is a schedule tuned directly on each layout: the per-layout schedules for the sweep layouts, and schedules tuned on five-component data for the last row. It is not available for course cases, whose layouts were never used for tuning.}
+\caption{Mean absolute rare-region error (percentage points) at 8 steps. ``Upper bound'' is a schedule tuned directly on each layout: the per-layout schedules for the sweep layouts, and schedules tuned on five-component data for the five-component row. It is not available for the course cases or MNIST, whose layouts were never used for tuning. On MNIST the reference is the learned model's own 512-step run.}
 \label{tab:bric}
 \end{table}
 
@@ -77,6 +78,11 @@ This matches the sensitivity analysis, which found by a different method that da
 Used unchanged on five-component data, the shared schedule has the lowest error of all schedules not tuned on that data at 4, 8 and 32 steps (1.32 against 1.47 pp for \texttt{two\_piece} at 8 steps; significantly better in 7 of 12 cases, worse in none) and ties \texttt{two\_piece} at 16 steps.
 The network does not transfer: at 8 steps it is significantly worse than \texttt{two\_piece} in 8 of 12 cases.
 Its inputs (separation, rare weight) describe a different geometry in the five-component layout, so it is given misleading information, whereas the shared schedule takes no input.
+
+\textbf{Transfer to the MNIST latent.}
+On the 2D MNIST latent (ten digit blobs with 7 rare, a learned score and start variance 64), we stretch the learned schedules to $\sigma_{\max} = 8$ and rerun the hand-made ones on the same starting points (3 seeds; seed 0 reproduces the earlier MNIST run exactly).
+Both \bric\ schedules beat \texttt{two\_piece} and \texttt{uniform} in all 3 seeds at every budget (8 steps: shared $+0.52$, network $+0.46$, \texttt{two\_piece} $+1.03$ pp), but they only tie \texttt{quadratic} ($+0.47$ pp), which is better than the shared schedule at 4 steps.
+The best hand-made schedule changes between datasets (\texttt{two\_piece} on the Gaussian data, \texttt{quadratic} here), while the shared schedule stays close to the best one in each, and at 8 steps it also has the lowest sliced Wasserstein distance of the five schedules (0.245 against 0.333 for \texttt{quadratic}).
 
 \textbf{Limits.}
 The network needs the layout as input, which real data does not provide, and training needs the true $p$, which here comes from a closed form.

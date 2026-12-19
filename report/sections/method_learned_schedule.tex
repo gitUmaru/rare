@@ -47,7 +47,9 @@ Afterwards a learned schedule costs $N$ score evaluations per sample, the same a
 We compare against the eight hand-made schedules of the factor sweep at equal $N$, on:
 (i) the 60 factor-sweep layouts with 100{,}000 fresh starting points each;
 (ii) the 12 development cases and (iii) the 6 held-out final cases, with their supplied starting points, with both the exact and the learned (M5) score;
-and (iv) 12 five-component cases (four common blobs and one rare), using the schedules trained on three-component layouts without retraining.
-None of (ii)--(iv) was used to train any schedule.
+(iv) 12 five-component cases (four common blobs and one rare), using the schedules trained on three-component layouts without retraining;
+and (v) the 2D MNIST latent % TODO: add \ref{} to the MNIST setup subsection once it exists
+(ten digit blobs, 7 rare, learned score, start variance 64), with each learned schedule stretched to $\sigma_{\max} = 8$ and the network given a best-guess layout (rare weight 0.5\%, the smallest it saw in training; separation 1.92 from the 7 centroid's nearest neighbour).
+None of (ii)--(v) was used to train any schedule.
 For (iv) the upper bound is a schedule tuned directly on each five-component layout, with $p$ estimated from $2\times10^{6}$ clean draws.
 Differences on course cases are paired over shared starting points, with 95\% intervals.
