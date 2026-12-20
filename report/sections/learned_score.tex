@@ -1,0 +1,11 @@
+% Learned score network, M5 (Anas).
+\subsection{Learned score network}
+\label{sec:m5}
+
+The previous results were obtained using the exact score, which cannot be used in real applications.
+In order to study the effect of the model error, we choose for each development case a single noise conditioned network (which was trained only on the 6,000 training points) trained by denoising score matching and apply this network for all experiments (Appendix~\ref{app:m5}).
+We integrate the initial condition with the exact and learned score using the Euler sampler in order to isolate these two errors.
+The difference in the probability in the rare region for 1,024 \texttt{quadratic} steps between the learned score and the exact score (thus only because of model error) lies in the interval $-0.11$ to $+0.13$ percentage points.
+For both scores the discretization error for 8 \texttt{uniform} steps is 5.6 to 13.5 points, and the maximum difference between the two scores for any number of steps is 0.31 points.
+Moreover, the relative quality of the schedules is preserved for the learned score (the \texttt{quadratic} schedule gives a better result than the \texttt{uniform} schedule for all cases and seeds from 4 to 128 steps).
+Thus in this case the error in the rare region is almost entirely due to the discretization error, and the conclusions drawn with the exact score are valid also for the learned score.

@@ -1,0 +1,23 @@
+% Introduction (Anas).
+Diffusion models generate data from noise by solving a reverse time equation with the score (the gradient of the log density of the noised data) as drift \cite{ho2020denoising,song2021score}.
+To reduce the computational cost (one score network evaluation per step), the number of function evaluations (NFE) is reduced to tens or even fewer \cite{karras2022elucidating,lu2022dpm}.
+These few step methods are analysed in terms of global properties like FID \cite{heusel2017gans}, and their convergence bounds control total variation \cite{chen2022sampling}.
+But they do not give insight into the correctness of the generation rates of low probability events, which is an important aspect, e.g.,\ for rare medical cases or under-represented classes \cite{um2024minority}.
+
+The goal of this paper is to address the question raised by the project: if we use fewer steps, will we get over- or under-representation of low weight components, and what might be the causes of this (the rarity of the component, its distance to the others, or the placement of the steps)?
+Due to the difficulty of studying this on real data (unknown real rate of the rare event, mixing of score learning error and solver error), we consider two dimensional Gaussian mixtures where the score can be calculated analytically and the probability of the rare region (points closest to the rare mean) can be calculated exactly.
+(Note that this probability is different from the weight of the rare component, since in the case of overlapping blobs there are common points in the rare region, and thus it can be several times bigger.)
+
+We follow four steps:
+i) Using a factor sweep over different parameters (number of steps, position of steps, rarity, separation etc.) and the analytical score, we are able to separate the discretization error of the probability-flow Euler sampler.
+ii) We investigate the effect of model error on the result and measure both types of errors independently using a learnt score network (using only given training points).
+iii) Two potential improvements for a fixed number of steps are investigated: a per sample sensitivity score which identifies samples that may be misclassified as rare, and the \bric\ method, which finds a step schedule by gradient descent through the sampler.
+iv) We check our results on held-out final cases (claims frozen before using those cases), a five component mixture and a two dimensional MNIST latent space with rare digit 7.
+
+Summary of results: The rare region is over-produced by fast sampling.
+Blob separation and rarity determine the size of the absolute error and the error relative to the true rate, respectively.
+Location of steps is as important as the number of steps.
+Error due to a learnt score network affects the rare rate by at most 0.31 percentage points, and discretization error is in several points.
+The two errors are additive.
+The sensitivity score provides a better ranking of errors than random selection but is more expensive than just re-running all samples classified as rare.
+\bric\ outperforms all eight hand made schedules with the same NFE.

@@ -1,0 +1,139 @@
+% Supplementary material for Anas's parts: baseline, learned score, learned schedules, transfer.
+
+\subsection{Baseline reproduction}
+\label{app:m0}
+
+Table~\ref{tab:m0} shows again the results of the experiments for the 12 development cases with the starter's exact score and using the Euler sampler.
+For all cases up to a budget of 64 steps the rare region is over-produced.
+The error decreases with increasing number of steps.
+The \texttt{quadratic} schedule converges better than \texttt{uniform}.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{l c c c c c c c c c}
+\hline
+ & & \multicolumn{4}{c}{\texttt{uniform}, steps} & \multicolumn{4}{c}{\texttt{quadratic}, steps} \\
+Layout & True & 4 & 8 & 32 & 1024 & 4 & 8 & 32 & 1024 \\
+\hline
+rare 2\%, sep 0.8 & 6.8 & 22.5 & 20.3 & 14.4 & 7.1 & 18.6 & 14.0 & 8.9 & 6.8 \\
+rare 2\%, sep 2.0 & 2.0 & 13.4 & 8.7 & 3.6 & 1.9 & 8.0 & 4.7 & 2.4 & 1.9 \\
+rare 8\%, sep 0.8 & 11.9 & 24.0 & 22.6 & 18.1 & 12.2 & 21.3 & 17.8 & 13.7 & 11.9 \\
+rare 8\%, sep 2.0 & 8.0 & 17.3 & 14.0 & 9.9 & 8.4 & 13.8 & 11.2 & 9.0 & 8.4 \\
+\hline
+\end{tabular}
+\caption{Share of generated points in the rare region (\%), mean over seeds 940, 941 and 942, against the share of the 50,000 reference points (``True'').}
+\label{tab:m0}
+\end{table}
+
+\FloatBarrier
+\subsection{Learned score network}
+\label{app:m5}
+
+Table~\ref{tab:m5-settings} contains the parameters for training and network.
+During sampling if the variance of noise was smaller than $10^{-3}$ then it is increased to $10^{-3}$.
+This will affect the score of noisy data by less than 1\% because the score of noisy data is dependent on $0.1225 + v$.
+No overfitting occurred as there was no rise in loss for 10\% holdout from training data for all 12 cases.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabularx}{\linewidth}{l X}
+\hline
+Architecture & MLP, 3 hidden layers of 128 units, SiLU activations \\
+Input & $x/\sqrt{\hat\sigma^2_{\text{data}} + v}$, $\log v$, and sine and cosine features of $\log v$ \\
+Output & predicted noise $\hat\varepsilon$; score $= -\hat\varepsilon/\sqrt{v}$ \\
+Training noise & $v$ log-uniform on $[10^{-3}, 16]$, $x = x_0 + \sqrt{v}\,\varepsilon$ with $x_0$ a training point \\
+Loss & $\lVert\hat\varepsilon - \varepsilon\rVert^2$, denoising score matching with weight $\lambda(v) = v$ \cite{song2021score} \\
+Optimisation & Adam, learning rate $2\times10^{-3}$ with cosine decay, batch 512, 20,000 steps, weight EMA 0.999 \\
+Data & 6,000 training points per case; 10\% held out only to monitor the loss \\
+Checkpoint & one per case, reused for every comparison \\
+\hline
+\end{tabularx}
+\caption{Learned score network and training settings.}
+\label{tab:m5-settings}
+\end{table}
+
+In Table~\ref{tab:m5} both errors are presented individually.
+Figure~\ref{fig:m5-steps} shows both errors for each budget.
+Figure~\ref{fig:m5-probe} shows the noise level at which the network does worst.
+The relative squared error to the exact score is under $0.003$ for noise variances of at least $0.1$ and approximately $0.05$ for variance $10^{-3}$ which is the low noise side where according to the sensitivity analysis most of the damage occurs for overlapping blobs.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{l c c c c}
+\hline
+ & \multicolumn{2}{c}{1,024 steps, \texttt{quadratic}} & \multicolumn{2}{c}{8 steps, \texttt{uniform}} \\
+Layout & Exact score & Learned score & Exact score & Learned score \\
+\hline
+rare 2\%, sep 0.8 & $-0.00$ & $+0.10$ & $+13.51$ & $+13.83$ \\
+rare 2\%, sep 2.0 & $-0.13$ & $-0.06$ & $+6.75$ & $+6.77$ \\
+rare 8\%, sep 0.8 & $-0.05$ & $-0.16$ & $+10.69$ & $+10.70$ \\
+rare 8\%, sep 2.0 & $+0.38$ & $+0.51$ & $+5.98$ & $+6.06$ \\
+\hline
+\end{tabular}
+\caption{Rare-region error (percentage points, generated minus reference share), mean over three seeds. Each row is one layout; each pair of columns compares the two scores at a careful and at a rushed budget. With 5,000 starting points the error of a single estimate is about 0.2 to 0.4 points.}
+\label{tab:m5}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{../figures/learned_score_error_vs_steps.png}
+\caption{Rare-region error against steps for the exact score (solid) and the learned score (dashed), with the \texttt{uniform} and \texttt{quadratic} schedules, one panel per development layout.}
+\label{fig:m5-steps}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.55\linewidth]{../figures/learned_score_score_error.png}
+\caption{Relative squared error of the learned score against the exact score on noisy reference points, by noise variance $v$.}
+\label{fig:m5-probe}
+\end{figure}
+
+\FloatBarrier
+\subsection{Learned schedules at every budget}
+\label{app:bric}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{c c c c c}
+\hline
+Steps & Best hand-made (\texttt{two\_piece}) & Shared & Network & Upper bound (per layout) \\
+\hline
+4 & 5.46 & 5.22 & 4.78 & 4.76 \\
+8 & 2.91 & 2.67 & 2.43 & 2.42 \\
+16 & 1.49 & 1.39 & 1.20 & 1.19 \\
+32 & 0.75 & 0.68 & 0.60 & 0.60 \\
+\hline
+\end{tabular}
+\caption{Mean absolute rare-region error (percentage points) over the 60 sweep layouts, 100,000 fresh starting points per layout, exact score.}
+\label{tab:bric-budgets}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{../figures/learned_schedule_performance.png}
+\caption{Worst and median rare-region error over the 60 sweep layouts, and median sliced Wasserstein distance, for the eight hand-made schedules (dashed) and the three learned ones (solid).}
+\label{fig:bric-perf}
+\end{figure}
+
+\FloatBarrier
+\subsection{Transfer to five components and MNIST}
+\label{app:transfer}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{../figures/learned_schedule_five.png}
+\caption{Five-component data (four common blobs and one rare): signed rare-region error against steps for three hand-made schedules (dashed), the two schedules learned on three-component data (solid) and a schedule tuned on each five-component layout (dotted). Mean over three seeds.}
+\label{fig:five}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.6\linewidth]{../figures/learned_schedule_mnist.png}
+\caption{MNIST latent (ten digit blobs, 7 rare, learned score): signed error for the digit-7 region against steps, with the learned schedules stretched to the starting noise variance 64. The reference is the model's own 512-step run.}
+\label{fig:mnist}
+\end{figure}
+\FloatBarrier

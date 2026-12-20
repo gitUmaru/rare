@@ -5,6 +5,7 @@
 \usepackage{amsmath,amssymb,graphicx,array,tabularx}
 \usepackage[hidelinks]{hyperref}
 \usepackage{titlesec}
+\usepackage{placeins}
 \titleformat{\section}{\normalfont\fontsize{14}{16}\selectfont\bfseries}{\thesection}{0.6em}{}
 \titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.6em}{}
 \titlespacing*{\section}{0pt}{12pt}{6pt}
@@ -12,6 +13,7 @@
 \setlength{\parskip}{6pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\prompt}[1]{{\interlinepenalty=10000\textit{[#1]}\par}}
+\providecommand{\bric}{BRIC} % TODO: spell out what BRIC stands for at first use
 \hypersetup{pdftitle={STAT 940 Final Project},pdfauthor={}}
 
 \begin{document}
@@ -32,7 +34,7 @@ Anas Abushaikha, Ahmed Hossain, and Umar Ali
 \prompt{Briefly summarize the question, approach and main finding. Replace this prompt with your abstract.}
 
 \section{Introduction}
-\prompt{State the project question and briefly describe your approach. For a listed project, you need not repeat its description or motivation.}
+\input{sections/introduction}
 
 \section{Related Work}
 \prompt{Discuss the closest relevant work. Explain what you adopted, what was already known, and how your approach or investigation differs.}
@@ -40,23 +42,36 @@ Anas Abushaikha, Ahmed Hossain, and Umar Ali
 \section{Method \& Analysis}
 \prompt{Explain your approach and the reasoning behind it. Include definitions, assumptions, algorithms, mathematical arguments or other technical details as relevant. Clearly distinguish established results from your own work.}
 
+\input{sections/learned_score} % Anas
+
+\input{sections/learned_schedule} % Anas: method and results together, as Ahmed is doing for his parts
+
 \section{Results}
 \prompt{Present and explain the evidence supporting your claims. Include experimental results, theoretical results, worked examples or a combination, as appropriate. For experiments, describe the data, settings, measures and comparisons. Include the benchmark comparisons and computational checks required by your chosen project.}
 
 \section{Discussion and Conclusion}
 \prompt{Explain what your findings establish and answer your project question. Discuss a meaningful limitation, failure case or condition under which your explanation does not apply. A carefully supported negative result is valid.}
 
+\input{sections/discussion_learned_schedule} % Anas
+
 \section{AI Use Statement}
 \prompt{This section is mandatory and ungraded. Identify the AI tools used, the tasks and parts of the project they assisted with, and how you checked their outputs. If none were used, state: ``No generative AI tools were used in preparing this project.''}
 
 \begin{thebibliography}{99}
 % Replace these placeholders with the works cited in your report.
-\bibitem{reference1} [Author(s). Year. Title. Venue. DOI or URL.]
-\bibitem{reference2} [Author(s). Year. Title. Venue. DOI or URL.]
+\bibitem{chen2022sampling} Chen, S., Chewi, S., Li, J., Li, Y., Salim, A., and Zhang, A.~R. (2022). Sampling is as easy as learning the score: theory for diffusion models with minimal data assumptions. arXiv:2209.11215.
+\bibitem{heusel2017gans} Heusel, M., Ramsauer, H., Unterthiner, T., Nessler, B., and Hochreiter, S. (2017). GANs trained by a two time-scale update rule converge to a local Nash equilibrium. NeurIPS 2017. arXiv:1706.08500.
+\bibitem{ho2020denoising} Ho, J., Jain, A., and Abbeel, P. (2020). Denoising diffusion probabilistic models. NeurIPS 2020. arXiv:2006.11239.
+\bibitem{karras2022elucidating} Karras, T., Aittala, M., Aila, T., and Laine, S. (2022). Elucidating the design space of diffusion-based generative models. NeurIPS 2022. arXiv:2206.00364.
+\bibitem{lu2022dpm} Lu, C., Zhou, Y., Bao, F., Chen, J., Li, C., and Zhu, J. (2022). DPM-Solver: a fast ODE solver for diffusion probabilistic model sampling in around 10 steps. NeurIPS 2022. arXiv:2206.00927.
+\bibitem{song2021score} Song, Y., Sohl-Dickstein, J., Kingma, D.~P., Kumar, A., Ermon, S., and Poole, B. (2021). Score-based generative modeling through stochastic differential equations. ICLR 2021. arXiv:2011.13456.
+\bibitem{um2024minority} Um, S., Lee, S., and Ye, J.~C. (2024). Don't play favorites: minority guidance for diffusion models. ICLR 2024. arXiv:2301.12334.
 \end{thebibliography}
 
 \appendix
 \section{Supplementary material}
 \prompt{Optional. Include longer proofs, additional results or implementation details here. Keep the central reasoning and decisive evidence in the main text. Remove this appendix if it is not needed.}
+
+\input{sections/appendix_anas} % Anas
 
 \end{document}
