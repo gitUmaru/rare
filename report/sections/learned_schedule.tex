@@ -10,7 +10,7 @@ Since the hard label for the rare region is not differentiable, a soft label is 
 The hard label is used for all reported results.
 The loss function is $(\tilde q_\theta - p)^2$, the square difference between the smooth fraction of samples falling into the rare region and the closed-form rare-region probability.
 
-For each number of steps $N \in \{4, 8, 16, 32\}$ there are two types of schedules studied.
+For each number of steps $N \in \{4, 8, 16, 32\}$ there are two types of schedules studied (results at every budget are in Appendix~\ref{app:bric}).
 The \emph{shared} schedule is obtained by learning a $\theta$ on random configurations (random separation between 0.4 and 4 and rare weight between 0.005 and 0.2) without knowledge of the configuration.
 The \emph{network} is an MLP which takes (separation, rare weight) as input and outputs $\theta$ and is trained similarly.
 The upper bound is obtained by optimising a $\theta$ for each of the 60 layouts in the sweep.
@@ -50,6 +50,6 @@ A visualisation of what the network has learnt is presented in Figure~\ref{fig:b
 \end{figure}
 
 Only the shared schedule generalises without further training; the network does not.
-Of the untuned schedules, the shared schedule performs best at 4, 8 and 32 steps on five component data and at 8 steps is significantly better than \texttt{two\_piece} in 7 of 12 cases and never worse, whereas the network lags behind \texttt{two\_piece} in 8 of 12 cases at 8 steps due to getting information about another geometry than it was trained on.
+Of the untuned schedules (Appendix~\ref{app:transfer}, Figures~\ref{fig:five} and~\ref{fig:mnist}), the shared schedule performs best at 4, 8 and 32 steps on five component data and at 8 steps is significantly better than \texttt{two\_piece} in 7 of 12 cases and never worse, whereas the network lags behind \texttt{two\_piece} in 8 of 12 cases at 8 steps due to getting information about another geometry than it was trained on.
 On the MNIST latent space, when extended to bigger initial noises, both are significantly better than \texttt{two\_piece} in all 3 seeds at all budgets but only equal \texttt{quadratic}, which is better than the shared schedule at 4 steps.
 It should be noted that different manual schedules were best for different datasets, but that the shared schedule is close to them.

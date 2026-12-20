@@ -5,6 +5,7 @@
 \usepackage{amsmath,amssymb,graphicx,array,tabularx}
 \usepackage[hidelinks]{hyperref}
 \usepackage{titlesec}
+\usepackage{placeins}
 \titleformat{\section}{\normalfont\fontsize{14}{16}\selectfont\bfseries}{\thesection}{0.6em}{}
 \titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.6em}{}
 \titlespacing*{\section}{0pt}{12pt}{6pt}
@@ -41,6 +42,8 @@ Anas Abushaikha, Ahmed Hossain, and Umar Ali
 \section{Method \& Analysis}
 \prompt{Explain your approach and the reasoning behind it. Include definitions, assumptions, algorithms, mathematical arguments or other technical details as relevant. Clearly distinguish established results from your own work.}
 
+\input{sections/learned_score} % Anas
+
 \input{sections/learned_schedule} % Anas: method and results together, as Ahmed is doing for his parts
 
 \section{Results}
@@ -68,5 +71,7 @@ Anas Abushaikha, Ahmed Hossain, and Umar Ali
 \appendix
 \section{Supplementary material}
 \prompt{Optional. Include longer proofs, additional results or implementation details here. Keep the central reasoning and decisive evidence in the main text. Remove this appendix if it is not needed.}
+
+\input{sections/appendix_anas} % Anas
 
 \end{document}
