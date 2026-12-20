@@ -5,6 +5,14 @@
 \usepackage{amsmath,amssymb,graphicx,array,tabularx}
 \usepackage[hidelinks]{hyperref}
 \usepackage{titlesec}
+\usepackage{graphicx}
+\usepackage{svg}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{float}
+
+\DeclareMathAlphabet{\mathcal}{OMS}{cmsy}{m}{n}
 \titleformat{\section}{\normalfont\fontsize{14}{16}\selectfont\bfseries}{\thesection}{0.6em}{}
 \titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.6em}{}
 \titlespacing*{\section}{0pt}{12pt}{6pt}
@@ -22,9 +30,9 @@
 \pagestyle{plain}
 \setcounter{page}{1}
 {\fontsize{16}{18}\selectfont\bfseries [Project title]}\par
-STAT 940 \quad | \quad Fall 2026 \quad | \quad 06
+STAT 940 \quad | \quad Fall 2026 \quad | \quad [Group number]
 
-Anas Abushaikha, Ahmed Hossain, and Umar Ali
+[Author names]
 
 \prompt{Template instructions: Replace all bracketed prompts with your own content and remove unused member rows. Retain the common headings; add subsections as useful. Maximum eight pages of main text, including figures and tables. Exclude the cover sheet, references, AI Use Statement and supplementary appendices. Keep the central reasoning and decisive evidence in the main report. Section lengths are flexible. Submit two separate files to two separate Learn dropboxes: Group\textless{}number\textgreater{}.pdf to the final-project report dropbox, and Group\textless{}number\textgreater{}.zip to the final-project code dropbox. Use the registered group number, with no spaces or leading zeros; for example, Group5.pdf and Group5.zip. Include the completed cover sheet once, as the first page of the PDF. The ZIP contains project code and a README with run commands. Word and LaTeX are authoring templates; submit the report as a PDF. Both files are due Monday, December 21, 2026, at 11:59 p.m. Toronto time.}
 
@@ -37,10 +45,75 @@ Anas Abushaikha, Ahmed Hossain, and Umar Ali
 \section{Related Work}
 \prompt{Discuss the closest relevant work. Explain what you adopted, what was already known, and how your approach or investigation differs.}
 
-\section{Method \& Analysis}
+\section{Method or Analysis}
+\label{sec:method_and_analysis}
 \prompt{Explain your approach and the reasoning behind it. Include definitions, assumptions, algorithms, mathematical arguments or other technical details as relevant. Clearly distinguish established results from your own work.}
 
-\section{Results}
+\begin{figure*}[!tp]
+    \centering
+    \includegraphics[width=\textwidth]{Figures/factor-sweep-signed-error}
+    \caption{Signed percentage error of rare region representation}
+    \label{fig:signed_percentage_error}
+\end{figure*}
+
+\section{Experiments and Results}
+\subsection{Factor Sweep}
+In this experiment, we generate samples for a Gaussian mixture of one rare and two common regions using its probability flow ODE and explicit Euler discretization. Each mixture component has a base variance of 4. To generate noisy samples, we add noise, $z\sim \mathcal{N}(0, 16)$ to each point of the mixture. We run the experiment on a range of layouts combining separtions of $0.4, 0.6, 0.8, 1.0, 1.2, 1.6, 2.0, 2.4, 3.2, 4.0$ and rare weight of $0.005, 0.01, 0.02, 0.05, 0.1, 0.2$. We discretize with 4, 8, 16, 32, 64 and 128 steps of all hand-designed and learned schedules mentioned in ~\ref{sec:method_and_analysis}. The purpose of this experiment is to confirm which factors influence the rare region over representation in the generated samples. In Figure ~\ref{fig:signed_percentage_error}, we can see the signed percentage error on different layouts, schedules and NFEs. Here $p$ is the expected percentage of the rare region representation calculated analytically.
+\[
+    p=(1-w)\Phi(a)\Phi(-a)+w\Phi(a)^2
+\]
+where $a=\frac{s}{\sqrt{2}\sigma}$, $\Phi$ is the standard normal CDF and $w$ is the weight of the rare region. We are diving the plane according to the nearest-mean i.e. points closest to the rare mean constitutes the rare region. 
+
+Observing the curves in Figure ~\ref{fig:signed_percentage_error}, we see that each curve corresponding to a rare weight in bell-shape. The error starts rising intially until reaching its peak near separation $1$ and then going forward in a downward slope. We also observe that higher weight curves mostly lies below lesses weight curves. Also noticeable is that the curves are flattening out as the number of function evaluations increases which is expected as in diffusion-based generations gets closer to the actual distribution as NFE is increased. We also notice that the learned neural network schedule in performing quite better that the hand-designed uniform and quadratic schedules. These observation lead us to hypothesize the following:
+\begin{itemize}
+    \item Rare region over representation depends on the rarity of the rare region i.e. the weight
+    \item Separation is an important factor for rare region density
+    \item Good schedules help mitigate rare region over representation
+\end{itemize}
+
+In the following experiments, we try to figure out exactly how fewer steps is resulting in higher rare region error and why separation is a deciding factor and why the best schedule can almost one-shot any layout.
+
+\begin{figure*}[!tp]
+    \centering
+    \includegraphics[width=\textwidth]{Figures/left_variance.png}
+    \includegraphics[width=\textwidth]{Figures/right_variance.png}
+    \caption{Variance heatmap of the generated samples using 4 and 32 NFE}
+    \label{fig:common_variances}
+\end{figure*}
+
+\subsection{Decomposing the mixtures}
+For each generated distribution sample in the factor sweep experiment, we decompose it into two common and one rare region using EM(Estimation-Maximization) algorithm. The means are used according to the ground truth separations but the variance is decided by the EM algorithm. Figure ~\ref{fig:common_variances} shows the heatmap of variances of the two common regions for all layouts using 4(lowest) and 32(highest) NFE. For 4 step generation, the variances are significantly higher than that of 32 NFE. With more variance on the common components, more sample points infiltrate to the rare regions, resulting in higher rare region percentage. This phenomenon is visualized in Figure ~\ref{fig:infiltrating_into_the_rare_with_s2.0_w0.02}. For 4 NFE, the variance of the common components are much higher than that of 32 NFE, resulting in higher infiltration into the rare region. This also explains why increasing separation decreasing the over-representation error. With more separation, the samples from the common components have less scope to enter the rare region. Figure ~\ref{fig:infiltrating_into_the_rare_with_s4.0_w0.02} gives the illustration of this fact as we increase the separation to $4.0$.
+
+\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=\textwidth]{Figures/s2.0_w0.02.png}
+    \caption{Decomposed generated sample distribution for Separation 2.0 and Rare weight 20\%}
+    \label{fig:infiltrating_into_the_rare_with_s2.0_w0.02}
+\end{figure*}
+
+\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=\textwidth]{Figures/s4.0_w0.02.png}
+    \caption{Decomposed generated sample distribution for Separation 4.0 and Rare weight 20\%}
+    \label{fig:infiltrating_into_the_rare_with_s4.0_w0.02}
+\end{figure*}
+
+\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=\textwidth]{Figures/factor_sweep_schedule_performance.png}
+    \caption{Performance of difference schedules with varying NFE}
+    \label{fig:factor_sweep_schedule_performance}
+\end{figure*}
+
+\subsection{How much schedules matter}
+The factor sweep experiment establishes the importance of good schedules, especially when the NFE is low. In Figure ~\ref{fig:signed_percentage_error}, we can see that, uniform schedule performs worst across all layouts and the learned schedule trained on a Neural Network is performing significantly well than hand-designed uniform and quadratic schedules. The differences are most visible in lower NFEs. In this experiment, we try to figure out to which degree does the scheduling matter. In fact, we will empirically show that there exists an optimal schedule that is approximately optimal for all layouts. 
+
+Firstly, we observe in Figure ~\ref{fig:infiltrating_into_the_rare_with_s2.0_w0.02} and Figure ~\ref{fig:infiltrating_into_the_rare_with_s4.0_w0.02}, for the hand-designed uniform, quadratic and tow-piece schedules, the noise variances of the generated common components are very close to each other across all layouts. One subtle difference between these hand-designed and learned network and per-layout schedules is that, the learned schedules are adaptive to the layout whereas these hand-designed schedules remains constant across all layouts. This leads us to hypothesize that, if the schedule is fixed then the variance of the common components of the generated samples is approximately constant i.e. has a very low variance. The statement can be more rigorously rephrased as the following - the distribution of the variances of the common components of the generated samples across all layouts is a random function of the schedule with a very low variance.
+
+To further verify our claim, we randomly sample $100$ four step schedules and calculate the variance of variances of the common components across all layouts. We find that 99\% of the variances of the layout variances stay within $0.05$. This establishes our claim that, if you fix the schedule, you also approximately fix the variance of the common components.
+
+What follows is what we see in retrospective to the previous experiments. Previously, through EM decomposition, we showed that high variance of the samples common components can be posed as the culprit behind rare region over-representation. Thus if we have a good enough schedule that has low variance across all layouts, it will have less rare region over-representation across all layouts compared to any bad schedule. This phenomena can also be observed in the factor-sweep experiment where we compare the statistical performance of all schedules as depicted in Figure ~\ref{fig:factor_sweep_schedule_performance}. The shared schedule which is the learned schedule across all layouts, performs closely to the optimal Neural Network and Per-layout schedules. This establishes that, an optimal schedule that performs reasonably well enough across all layouts. 
+
 \prompt{Present and explain the evidence supporting your claims. Include experimental results, theoretical results, worked examples or a combination, as appropriate. For experiments, describe the data, settings, measures and comparisons. Include the benchmark comparisons and computational checks required by your chosen project.}
 
 \section{Discussion and Conclusion}
