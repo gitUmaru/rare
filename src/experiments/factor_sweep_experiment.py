@@ -11,7 +11,7 @@ import matplotlib.colors
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.colors import BoundaryNorm, SymLogNorm, TwoSlopeNorm
-from matplotlib.ticker import ScalarFormatter
+from matplotlib.ticker import LogLocator, NullFormatter, ScalarFormatter
 
 from models import GaussianMixture, ROOT, quadratic_grid, rare_region, uniform_grid
 from models.learned_schedule import SIGMA, TERMINAL_VARIANCE
@@ -616,18 +616,22 @@ class FactorSweepExperiment(Experiment):
 
     def figure_schedule_performance(self, sched):
         names = sched["schedules"]
-        budgets = sorted({int(b) for summary in sched["summary"].values() for b in summary})
-        fig, axes = plt.subplots(1, 3, figsize=(15, 4.7))
+        budgets = sorted({int(b) for summary in sched["summary"].values() for b in summary if int(b) <= 32})
+        if not budgets:
+            return None
+        fig, axes = plt.subplots(2, 2, figsize=(12, 8.5))
         panels = [("worst_pp", "Worst absolute error (pp)"),
                   ("median_pp", "Median absolute error (pp)"),
+                  ("mean_pp", "Mean absolute error (pp)"),
                   ("median_sw", "Median sliced Wasserstein distance")]
         cmap = plt.get_cmap("tab10")
-        for ax, (key, title) in zip(axes, panels):
+        for ax, (key, title) in zip(axes.flat, panels):
             for k, name in enumerate(names):
                 summary = sched["summary"][name]
                 tested = [b for b in budgets if str(b) in summary]
                 if name in self.learned_schedules:
-                    style = dict(LEARNED_STYLES[name], lw=2.1)
+                    # The network and per-layout curves nearly coincide.
+                    style = dict(LEARNED_STYLES[name], lw=2.1, ls="--" if name == "per_layout" else "-")
                 else:
                     style = {"color": cmap(k), "ls": "-" if name in self.schedules else "--",
                              "marker": ".", "lw": 1.2, "alpha": 0.8}
@@ -635,17 +639,21 @@ class FactorSweepExperiment(Experiment):
                         label=SCHEDULE_LABELS[name], **style)
             ax.set_xscale("log", base=2)
             ax.set_yscale("log")
+            ax.yaxis.set_major_locator(LogLocator(subs=(1, 2, 5)))
+            ax.yaxis.set_major_formatter("{x:g}")
+            ax.yaxis.set_minor_formatter(NullFormatter())
             ax.set_xticks(budgets, labels=[str(b) for b in budgets])
             ax.set_xlabel("NFE")
             ax.set_title(title)
             ax.grid(True, which="both", alpha=0.25)
         floor = sched["sw_floor_median"]
-        axes[2].axhline(floor, color="gray", linestyle=":")
-        axes[2].annotate("clean-sample floor", xy=(budgets[0], floor), xytext=(0, 4),
-                         textcoords="offset points", color="gray", fontsize=8)
-        handles, labels = axes[0].get_legend_handles_labels()
+        sw_ax = axes[1, 1]
+        sw_ax.axhline(floor, color="gray", linestyle=":")
+        sw_ax.annotate("clean-sample floor", xy=(budgets[0], floor), xytext=(0, 4),
+                       textcoords="offset points", color="gray", fontsize=8)
+        handles, labels = axes[0, 0].get_legend_handles_labels()
         fig.legend(handles, labels, loc="lower center", ncol=4, frameon=False, fontsize=9)
-        fig.tight_layout(rect=(0, 0.16, 1, 1))
+        fig.tight_layout(rect=(0, 0.09, 1, 1))
         return self._save_figure(fig, "factor_sweep_schedule_performance.png")
 
     def figure_schedule_best(self, sched):

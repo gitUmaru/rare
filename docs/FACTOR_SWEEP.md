@@ -158,13 +158,12 @@ The shared schedule starts four of its eight steps below $\sigma=1$. At $s=0.8$,
 
 ## Figure 5. Error and distribution quality by budget
 
-![Worst error, median error and sliced Wasserstein distance against NFE for all schedules](../figures/factor_sweep_schedule_performance.png)
+![Worst, median and mean absolute errors and median sliced Wasserstein distance for all schedules from 4 to 32 NFE](../figures/factor_sweep_schedule_performance.png)
 
-The left and middle panels show the worst and median absolute errors over the 60 geometries. The right panel shows the median sliced Wasserstein distance.
-The learned curves end at 32 NFE, and the hand-designed curves extend through 128 NFE.
+All 11 schedules are shown at 4, 8, 16 and 32 NFE. The top row shows the worst and median absolute rare-region errors across the 60 geometries. The bottom row shows the mean absolute error (left) and median sliced Wasserstein distance (right).
 With 8 NFE the worst error falls from 15.1 pp for equal spacing in $v$ to 7.7 pp for equal spacing in $\sigma$, and to between 5.4 and 6.3 pp for `two_piece`, `geometric`, `power_1.5` and `power_2`.
 With 32 NFE the worst error is 8.2 pp for equal spacing in $v$, 2.2 pp for equal spacing in $\sigma$, and 1.4 to 1.7 pp for `two_piece`, `geometric`, `power_2` and `power_1.5`.
-At 128 NFE seven of the eight hand-designed schedules have all geometries within 1 pp. The remaining schedule is `uniform`.
+At 32 NFE the lowest mean absolute error among the hand-designed schedules is 0.72 pp for `two_piece`. The shared schedule reaches 0.65 pp, and the network and per-layout schedules both reach 0.57 pp.
 The two that do worst of the new ones are `power_4` and `edm_7`, at 8.0 and 8.8 pp at 8 NFE, which is no better than equal spacing in $\sigma$ (7.7 pp).
 These are also the two with the most steps at small $\sigma$, so more low-noise steps help up to a point, and past it the remaining steps are too coarse.
 That is my reading and I did not test it directly.
