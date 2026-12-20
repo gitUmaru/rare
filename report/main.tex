@@ -4,6 +4,7 @@
 \usepackage{mathptmx}
 \usepackage{amsmath,amssymb,graphicx,array,tabularx}
 \usepackage[hidelinks]{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
 \usepackage{titlesec}
 \usepackage{placeins}
 \titleformat{\section}{\normalfont\fontsize{14}{16}\selectfont\bfseries}{\thesection}{0.6em}{}
@@ -57,16 +58,25 @@ Anas Abushaikha, Ahmed Hossain, and Umar Ali
 \section{AI Use Statement}
 \prompt{This section is mandatory and ungraded. Identify the AI tools used, the tasks and parts of the project they assisted with, and how you checked their outputs. If none were used, state: ``No generative AI tools were used in preparing this project.''}
 
-\begin{thebibliography}{99}
-% Replace these placeholders with the works cited in your report.
-\bibitem{chen2022sampling} Chen, S., Chewi, S., Li, J., Li, Y., Salim, A., and Zhang, A.~R. (2022). Sampling is as easy as learning the score: theory for diffusion models with minimal data assumptions. arXiv:2209.11215.
-\bibitem{heusel2017gans} Heusel, M., Ramsauer, H., Unterthiner, T., Nessler, B., and Hochreiter, S. (2017). GANs trained by a two time-scale update rule converge to a local Nash equilibrium. NeurIPS 2017. arXiv:1706.08500.
-\bibitem{ho2020denoising} Ho, J., Jain, A., and Abbeel, P. (2020). Denoising diffusion probabilistic models. NeurIPS 2020. arXiv:2006.11239.
-\bibitem{karras2022elucidating} Karras, T., Aittala, M., Aila, T., and Laine, S. (2022). Elucidating the design space of diffusion-based generative models. NeurIPS 2022. arXiv:2206.00364.
-\bibitem{lu2022dpm} Lu, C., Zhou, Y., Bao, F., Chen, J., Li, C., and Zhu, J. (2022). DPM-Solver: a fast ODE solver for diffusion probabilistic model sampling in around 10 steps. NeurIPS 2022. arXiv:2206.00927.
-\bibitem{song2021score} Song, Y., Sohl-Dickstein, J., Kingma, D.~P., Kumar, A., Ermon, S., and Poole, B. (2021). Score-based generative modeling through stochastic differential equations. ICLR 2021. arXiv:2011.13456.
-\bibitem{um2024minority} Um, S., Lee, S., and Ye, J.~C. (2024). Don't play favorites: minority guidance for diffusion models. ICLR 2024. arXiv:2301.12334.
-\end{thebibliography}
+
+\section*{Bibliography}
+\begingroup
+\renewcommand{\section}[2]{}%
+{\small\bibliographystyle{plainnat}
+\bibliography{report/references}}
+
+\endgroup
+
+% \begin{thebibliography}{99}
+% % Replace these placeholders with the works cited in your report.
+% \bibitem{chen2022sampling} Chen, S., Chewi, S., Li, J., Li, Y., Salim, A., and Zhang, A.~R. (2022). Sampling is as easy as learning the score: theory for diffusion models with minimal data assumptions. arXiv:2209.11215.
+% \bibitem{heusel2017gans} Heusel, M., Ramsauer, H., Unterthiner, T., Nessler, B., and Hochreiter, S. (2017). GANs trained by a two time-scale update rule converge to a local Nash equilibrium. NeurIPS 2017. arXiv:1706.08500.
+% \bibitem{ho2020denoising} Ho, J., Jain, A., and Abbeel, P. (2020). Denoising diffusion probabilistic models. NeurIPS 2020. arXiv:2006.11239.
+% \bibitem{karras2022elucidating} Karras, T., Aittala, M., Aila, T., and Laine, S. (2022). Elucidating the design space of diffusion-based generative models. NeurIPS 2022. arXiv:2206.00364.
+% \bibitem{lu2022dpm} Lu, C., Zhou, Y., Bao, F., Chen, J., Li, C., and Zhu, J. (2022). DPM-Solver: a fast ODE solver for diffusion probabilistic model sampling in around 10 steps. NeurIPS 2022. arXiv:2206.00927.
+% \bibitem{song2021score} Song, Y., Sohl-Dickstein, J., Kingma, D.~P., Kumar, A., Ermon, S., and Poole, B. (2021). Score-based generative modeling through stochastic differential equations. ICLR 2021. arXiv:2011.13456.
+% \bibitem{um2024minority} Um, S., Lee, S., and Ye, J.~C. (2024). Don't play favorites: minority guidance for diffusion models. ICLR 2024. arXiv:2301.12334.
+% \end{thebibliography}
 
 \appendix
 \section{Supplementary material}
