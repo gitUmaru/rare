@@ -1,0 +1,7 @@
+% Discussion paragraph on learned schedules (Anas).
+\textbf{Learned schedules.}
+It is better than all manually constructed schedules of the same NFE to learn the schedule.
+The learned schedule is consistent with the sensitivity analysis in the sense that the step budget should be spent in the regions where the sampler assigns samples to components.
+The shared schedule is useful since it needs no description of the data and works also for five component and MNIST data, while the network gets misled by inputs relevant only for three blobs.
+Disadvantages are that the real probability of the rare region has to be given in training (in practice this would need to be estimated from data with extra costs) and that focusing on the rare part of the distribution might lead to suboptimal results overall (for example the schedule trained on five component data gives twice the sliced Wasserstein distance).
+Even with the best placement there is some error for small budgets: for 8 steps there is still 4.9 percentage points error in the worst case, a limit of explicit Euler steps.
