@@ -30,6 +30,8 @@ METHODS = ("uniform", "quadratic", "two_piece", "network", "per_layout")
 BLOBS = ("left", "right", "rare")
 COLORS = ("#2862b8", "#008573", "#ee491c")
 INK = "#172d44"
+# Covers the full range of denoised coordinates across all 300 runs.
+AXIS_LIMITS = (-10, 10)
 N = 10_000
 SEED = 940
 RESULTS = ROOT / "results" / "posterior_blobs"
@@ -170,24 +172,14 @@ def region_statistics(arrays, s, w):
                        outside_count=outside, outside_fraction=outside / n if n else np.nan)
 
 
-def layout_limits(arrays, budgets=BUDGETS):
-    # Give all panels the same scale and include even the widest sampler's tails.
-    points = np.concatenate([arrays[f"{m}_{b}"] for b, m in product(budgets, METHODS)])
-    xmax = np.abs(points[:, 0]).max()
-    ymin, ymax = points[:, 1].min(), points[:, 1].max()
-    span = max(2 * xmax, ymax - ymin) * 1.055
-    center = (ymin + ymax) / 2
-    return (-span / 2, span / 2), (center - span / 2, center + span / 2)
-
-
-def draw_regions(ax, limits, fixed_means):
-    xlim, ylim = limits
-    ax.set(xlim=xlim, ylim=ylim, aspect="equal", axisbelow=True)
+def draw_regions(ax, fixed_means):
+    lo, hi = AXIS_LIMITS
+    ax.set(xlim=AXIS_LIMITS, ylim=AXIS_LIMITS, aspect="equal", axisbelow=True)
     # The three means have equal norm. Only these rays of the bisectors
     # separate nearest-mean regions. The upper wedge belongs to the rare mean.
     for color, width in [("white", 2.5), (INK, 1.15)]:
-        ax.plot([xlim[0], 0, xlim[1]], [-xlim[0], 0, xlim[1]], color=color, lw=width, zorder=2)
-        ax.plot([0, 0], [ylim[0], 0], color=color, lw=width, zorder=2)
+        ax.plot([lo, 0, hi], [-lo, 0, hi], color=color, lw=width, zorder=2)
+        ax.plot([0, 0], [lo, 0], color=color, lw=width, zorder=2)
     for color, width in [("white", 2.8), (INK, 1.35)]:
         ax.plot(*fixed_means.T, "+", color=color, ms=6.5, mew=width, zorder=3)
     ax.locator_params(axis="both", nbins=5)
@@ -204,9 +196,8 @@ def scatter_blob(ax, xy, labels, i):
 
 
 def plot_separate(arrays, region_index, s, w, steps):
-    limits = layout_limits(arrays, (steps,))
     fig, axes = plt.subplots(3, 5, figsize=(15, 11.7), sharex=True, sharey=True)
-    fig.subplots_adjust(left=.069, right=.99, top=.90, bottom=.092, wspace=.09, hspace=.32)
+    fig.subplots_adjust(left=.069, right=.99, top=.90, bottom=.092, wspace=.14, hspace=.32)
     fig.text(.025, .954, f"{steps} steps    /    Separation {s:.1f}    /    Rare weight {w:.1%}",
              fontsize=17, color=INK, weight="bold")
     handles = [Line2D([], [], color=INK, lw=1.4),
@@ -221,7 +212,7 @@ def plot_separate(arrays, region_index, s, w, steps):
         for i, (blob, color) in enumerate(zip(BLOBS, COLORS)):
             ax = axes[i, col]
             scatter_blob(ax, xy, labels, i)
-            draw_regions(ax, limits, arrays[key + "_em_means"])
+            draw_regions(ax, arrays[key + "_em_means"])
             if col == 0:
                 ax.set_ylabel(f"{blob.capitalize()} blob", color=color, fontsize=15, weight="bold", labelpad=8)
             stats = region_index[s, w, steps, method, blob]
@@ -233,14 +224,13 @@ def plot_separate(arrays, region_index, s, w, steps):
                     fontsize=12, color=INK, weight="bold")
             ax.text(.5, -.145 - offset, destinations, transform=ax.transAxes, ha="center", va="top",
                     fontsize=11, color=INK)
-    fig.savefig(FIGURES / f"{layout_name(s, w)}_regions_{steps}.png", dpi=145)
+    fig.savefig(FIGURES / f"{layout_name(s, w)}_regions_{steps}.png", dpi=150)
     plt.close(fig)
 
 
 def plot_layout(arrays, s, w):
-    limits = layout_limits(arrays)
     fig, axes = plt.subplots(2, 5, figsize=(15, 7), sharex=True, sharey=True)
-    fig.subplots_adjust(left=.066, right=.99, top=.835, bottom=.075, wspace=.085, hspace=.1)
+    fig.subplots_adjust(left=.069, right=.99, top=.835, bottom=.075, wspace=.14, hspace=.1)
     fig.text(.03, .94, f"Separation {s:.1f}    /    Rare weight {w:.1%}",
              fontsize=17, color=INK, weight="bold")
     for row, steps in enumerate(BUDGETS):
@@ -250,7 +240,7 @@ def plot_layout(arrays, s, w):
             xy, labels = arrays[key], arrays[key + "_labels"]
             for i in range(len(BLOBS)):
                 scatter_blob(ax, xy, labels, i)
-            draw_regions(ax, limits, arrays[key + "_em_means"])
+            draw_regions(ax, arrays[key + "_em_means"])
             if row == 0:
                 ax.set_title(display_name(method), fontsize=14, weight="bold", color=INK, pad=10)
             if col == 0:
@@ -460,8 +450,9 @@ At separation **5.0** the network extrapolates beyond its training range of 0.4 
 
 ## Layouts
 
-Select a rare weight in the row for the desired separation. Crosses mark the fixed ground-truth means. The weight in the heading identifies the original layout. Axes match within each figure.
-The separate figures use a scale fitted to each step count to reveal overlap. The combined figure uses one scale for both budgets and colors all 10,000 points by sampled blob (blue left, teal right, orange rare).
+Select a rare weight in the row for the desired separation. Crosses mark the fixed ground-truth means. The weight in the heading identifies the original layout.
+All scatter plots use the same scale from −10 to 10 on both axes across all layouts, schedules and step counts.
+The combined figure colors all 10,000 points by sampled blob (blue left, teal right, orange rare).
 
 | Separation | 0.5% | 2% | 5% | 10% | 20% |
 |---:|---:|---:|---:|---:|---:|""")

@@ -142,8 +142,9 @@ At separation **5.0** the network extrapolates beyond its training range of 0.4 
 
 ## Layouts
 
-Select a rare weight in the row for the desired separation. Crosses mark the fixed ground-truth means. The weight in the heading identifies the original layout. Axes match within each figure.
-The separate figures use a scale fitted to each step count to reveal overlap. The combined figure uses one scale for both budgets and colors all 10,000 points by sampled blob (blue left, teal right, orange rare).
+Select a rare weight in the row for the desired separation. Crosses mark the fixed ground-truth means. The weight in the heading identifies the original layout.
+All scatter plots use the same scale from −10 to 10 on both axes across all layouts, schedules and step counts.
+The combined figure colors all 10,000 points by sampled blob (blue left, teal right, orange rare).
 
 | Separation | 0.5% | 2% | 5% | 10% | 20% |
 |---:|---:|---:|---:|---:|---:|
