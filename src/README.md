@@ -17,9 +17,9 @@
   each denoised output with `models/blob_em.py`. EM starts from the ground-truth mixture,
   keeps the means fixed and estimates weights and variances for posterior label draws.
   Saves fitted parameters, points, counts and variances to
-  `results/posterior_blobs/` and plots all 300 runs in [the report](../docs/POSTERIOR_BLOBS.md).
+  `results/posterior_blobs/` and plots all 500 runs in [the report](../docs/POSTERIOR_BLOBS.md).
 - `experiments/schedule_variance_experiment.py` — applies 100 sampled four-step schedules
-  to the same 30 layouts. The [report](../docs/SCHEDULE_VARIANCE.md) compares the variance
+  to its original 30 layouts. The [report](../docs/SCHEDULE_VARIANCE.md) compares the variance
   of each blob's EM variance across layouts and links to the per-schedule heatmaps.
 - `models/score_net.py` — small noise-conditioned MLP trained by denoising score matching on the
   training points only, plus `LearnedScore`, a drop-in replacement for `GaussianMixture`.

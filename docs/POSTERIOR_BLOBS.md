@@ -1,7 +1,7 @@
 # Blob membership and spread after denoising
 
 We fit a separate three-component Gaussian mixture by **expectation-maximization (EM)** to each set of 10,000 denoised points.
-Thirty layouts, five schedules and two step counts give 300 fits. We **fix the three means at their ground-truth positions** and estimate only the weights and variances.
+Ten separations and five rare weights give 50 layouts. With five schedules and two step counts, we fit 500 mixtures. We **fix the three means at their ground-truth positions** and estimate only the weights and variances.
 
 [Fitted weights](#fitted-weights-by-blob) · [Browse layouts](#layouts) · [Relative variance](#relative-variance-by-blob) · [EM parameters](../results/posterior_blobs/em_parameters.csv) · [Region counts](../results/posterior_blobs/regions.csv) · [Sample variances](../results/posterior_blobs/variances.csv) · [Reproduction](#reproduction)
 
@@ -23,11 +23,11 @@ Each cell reports the **fitted EM weight as a percentage**. Read the same cell i
 
 The rare plot uses a logarithmic color scale so weights below 1% remain visible. The two common plots share a linear scale.
 
-![Fitted rare blob weights for all 300 runs](../figures/posterior_blobs/rare_weight.png)
+![Fitted rare blob weights for all 500 runs](../figures/posterior_blobs/rare_weight.png)
 
-![Fitted left blob weights for all 300 runs](../figures/posterior_blobs/left_weight.png)
+![Fitted left blob weights for all 500 runs](../figures/posterior_blobs/left_weight.png)
 
-![Fitted right blob weights for all 300 runs](../figures/posterior_blobs/right_weight.png)
+![Fitted right blob weights for all 500 runs](../figures/posterior_blobs/right_weight.png)
 
 ### Rare counts at separation 2.0 and weight 0.005
 
@@ -69,38 +69,38 @@ The rare mean stays at (0, 0.4). Its fitted weight is 0.121% and its fitted vari
 
 ## Median EM variance
 
-Each cell reports the median fitted variance over 30 layouts and its ratio to the clean variance **0.1225**.
+Each cell reports the median fitted variance over 50 layouts and its ratio to the clean variance **0.1225**.
 The clean variance serves as a benchmark here. Each fitted component has its own estimated variance per axis.
 EM uses posterior probabilities and squared distances from the fixed center. The sample variances use randomly drawn labels and deviations from each group's sample mean. Both quantities appear in the layout tables.
 
 | Steps | Schedule | Left variance | Right variance | Rare variance |
 |---:|:---|---:|---:|---:|
-| 4 | Uniform | 1.4153 (11.55×) | 1.4197 (11.59×) | 1.4404 (11.76×) |
-| 4 | Quadratic | 0.6986 (5.70×) | 0.7089 (5.79×) | 0.8519 (6.95×) |
-| 4 | Two-piece | 0.5530 (4.51×) | 0.5547 (4.53×) | 0.6581 (5.37×) |
-| 4 | Network | 0.7288 (5.95×) | 0.7226 (5.90×) | 0.9767 (7.97×) |
-| 4 | Per-layout | 0.6913 (5.64×) | 0.6913 (5.64×) | 0.9652 (7.88×) |
-| 32 | Uniform | 0.2798 (2.28×) | 0.2828 (2.31×) | 0.3547 (2.90×) |
-| 32 | Quadratic | 0.1592 (1.30×) | 0.1606 (1.31×) | 0.1744 (1.42×) |
-| 32 | Two-piece | 0.1533 (1.25×) | 0.1539 (1.26×) | 0.1641 (1.34×) |
-| 32 | Network | 0.1701 (1.39×) | 0.1689 (1.38×) | 0.2045 (1.67×) |
-| 32 | Per-layout | 0.1611 (1.32×) | 0.1626 (1.33×) | 0.1929 (1.57×) |
+| 4 | Uniform | 1.3178 (10.76×) | 1.3125 (10.71×) | 1.1697 (9.55×) |
+| 4 | Quadratic | 0.6679 (5.45×) | 0.6632 (5.41×) | 0.7198 (5.88×) |
+| 4 | Two-piece | 0.5242 (4.28×) | 0.5188 (4.23×) | 0.6280 (5.13×) |
+| 4 | Network | 0.5788 (4.72×) | 0.5725 (4.67×) | 0.8653 (7.06×) |
+| 4 | Per-layout | 0.5906 (4.82×) | 0.5742 (4.69×) | 0.8448 (6.90×) |
+| 32 | Uniform | 0.2844 (2.32×) | 0.2860 (2.33×) | 0.3098 (2.53×) |
+| 32 | Quadratic | 0.1591 (1.30×) | 0.1589 (1.30×) | 0.1730 (1.41×) |
+| 32 | Two-piece | 0.1513 (1.24×) | 0.1510 (1.23×) | 0.1616 (1.32×) |
+| 32 | Network | 0.1500 (1.22×) | 0.1517 (1.24×) | 0.1713 (1.40×) |
+| 32 | Per-layout | 0.1525 (1.25×) | 0.1536 (1.25×) | 0.1773 (1.45×) |
 
 ## Relative variance by blob
 
-Each heatmap shows all 300 runs on the same logarithmic color scale. Each cell divides the fitted variance by 0.1225. A value of 1.00× matches the clean variance.
+Each heatmap shows all 500 runs on the same logarithmic color scale. Each cell divides the fitted variance by 0.1225. A value of 1.00× matches the clean variance.
 
 ### Left common blob
 
-![Left common blob relative variance for all 300 runs](../figures/posterior_blobs/left_variance.png)
+![Left common blob relative variance for all 500 runs](../figures/posterior_blobs/left_variance.png)
 
 ### Right common blob
 
-![Right common blob relative variance for all 300 runs](../figures/posterior_blobs/right_variance.png)
+![Right common blob relative variance for all 500 runs](../figures/posterior_blobs/right_variance.png)
 
 ### Rare blob
 
-![Rare blob relative variance for all 300 runs](../figures/posterior_blobs/rare_variance.png)
+![Rare blob relative variance for all 500 runs](../figures/posterior_blobs/rare_variance.png)
 
 ## How a point gets its color
 
@@ -135,8 +135,7 @@ The [factor sweep](FACTOR_SWEEP.md) defines the schedules. Uniform spaces steps 
 Network predicts the grid from the layout. Per-layout fits one grid for each layout and step count.
 Both learned methods trained against a smoothed nearest-mean region objective. The labels here come from the fitted EM posterior.
 
-We reused the saved networks and 40 matching per-layout grids. For separations 3.0 and 5.0 we fitted [20 additional grids](../results/posterior_blobs/extra_schedules.json) on independent draws with the original optimizer and settings (300 iterations of 8,192 points each).
-At separation **5.0** the network extrapolates beyond its training range of 0.4 to 4.0.
+We reused the saved networks and [100 per-layout grids](../results/learned_schedule/schedules.json) from the factor sweep, one grid for each layout and step count.
 
 <a name="layouts"></a>
 
@@ -149,11 +148,15 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 | Separation | 0.5% | 2% | 5% | 10% | 20% |
 |---:|---:|---:|---:|---:|---:|
 | 0.4 | [0.005](#separation-04-and-weight-0005) | [0.02](#separation-04-and-weight-002) | [0.05](#separation-04-and-weight-005) | [0.1](#separation-04-and-weight-01) | [0.2](#separation-04-and-weight-02) |
+| 0.6 | [0.005](#separation-06-and-weight-0005) | [0.02](#separation-06-and-weight-002) | [0.05](#separation-06-and-weight-005) | [0.1](#separation-06-and-weight-01) | [0.2](#separation-06-and-weight-02) |
+| 0.8 | [0.005](#separation-08-and-weight-0005) | [0.02](#separation-08-and-weight-002) | [0.05](#separation-08-and-weight-005) | [0.1](#separation-08-and-weight-01) | [0.2](#separation-08-and-weight-02) |
 | 1.0 | [0.005](#separation-10-and-weight-0005) | [0.02](#separation-10-and-weight-002) | [0.05](#separation-10-and-weight-005) | [0.1](#separation-10-and-weight-01) | [0.2](#separation-10-and-weight-02) |
+| 1.2 | [0.005](#separation-12-and-weight-0005) | [0.02](#separation-12-and-weight-002) | [0.05](#separation-12-and-weight-005) | [0.1](#separation-12-and-weight-01) | [0.2](#separation-12-and-weight-02) |
+| 1.6 | [0.005](#separation-16-and-weight-0005) | [0.02](#separation-16-and-weight-002) | [0.05](#separation-16-and-weight-005) | [0.1](#separation-16-and-weight-01) | [0.2](#separation-16-and-weight-02) |
 | 2.0 | [0.005](#separation-20-and-weight-0005) | [0.02](#separation-20-and-weight-002) | [0.05](#separation-20-and-weight-005) | [0.1](#separation-20-and-weight-01) | [0.2](#separation-20-and-weight-02) |
-| 3.0 | [0.005](#separation-30-and-weight-0005) | [0.02](#separation-30-and-weight-002) | [0.05](#separation-30-and-weight-005) | [0.1](#separation-30-and-weight-01) | [0.2](#separation-30-and-weight-02) |
+| 2.4 | [0.005](#separation-24-and-weight-0005) | [0.02](#separation-24-and-weight-002) | [0.05](#separation-24-and-weight-005) | [0.1](#separation-24-and-weight-01) | [0.2](#separation-24-and-weight-02) |
+| 3.2 | [0.005](#separation-32-and-weight-0005) | [0.02](#separation-32-and-weight-002) | [0.05](#separation-32-and-weight-005) | [0.1](#separation-32-and-weight-01) | [0.2](#separation-32-and-weight-02) |
 | 4.0 | [0.005](#separation-40-and-weight-0005) | [0.02](#separation-40-and-weight-002) | [0.05](#separation-40-and-weight-005) | [0.1](#separation-40-and-weight-01) | [0.2](#separation-40-and-weight-02) |
-| 5.0 | [0.005](#separation-50-and-weight-0005) | [0.02](#separation-50-and-weight-002) | [0.05](#separation-50-and-weight-005) | [0.1](#separation-50-and-weight-01) | [0.2](#separation-50-and-weight-02) |
 
 <a name="separation-04-and-weight-0005"></a>
 
@@ -405,6 +408,506 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 
 [Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s0.4_w0.2.npz)
 
+<a name="separation-06-and-weight-0005"></a>
+
+### Separation 0.6 and weight 0.005
+
+[Back to layout table](#layouts)
+
+**4 steps by blob**
+
+![Separate blobs and nearest-mean boundaries at 4 steps, s=0.6, w=0.005](../figures/posterior_blobs/s0.6_w0.005_regions_4.png)
+
+**32 steps by blob**
+
+![Separate blobs and nearest-mean boundaries at 32 steps, s=0.6, w=0.005](../figures/posterior_blobs/s0.6_w0.005_regions_32.png)
+
+**All blobs together**
+
+![Posterior draws for s=0.6, w=0.005](../figures/posterior_blobs/s0.6_w0.005.png)
+
+**EM estimates** · Weight and variance (multiple of target) at the fixed means.
+
+| Steps | Schedule | Left | Right | Rare |
+|---:|:---|:---|:---|:---|
+| 4 | Uniform | 47.773% · 1.2850 (10.49×) | 48.124% · 1.2834 (10.48×) | 4.103% · 1.0981 (8.96×) |
+| 4 | Quadratic | 49.482% · 0.6557 (5.35×) | 49.691% · 0.6571 (5.36×) | 0.828% · 0.6505 (5.31×) |
+| 4 | Two-piece | 49.912% · 0.5532 (4.52×) | 50.046% · 0.5551 (4.53×) | 0.042% · 0.8960 (7.31×) |
+| 4 | Network | 49.919% · 0.6116 (4.99×) | 50.047% · 0.6137 (5.01×) | 0.034% · 1.0442 (8.52×) |
+| 4 | Per-layout | 49.920% · 0.6044 (4.93×) | 50.047% · 0.6065 (4.95×) | 0.034% · 1.0330 (8.43×) |
+| 32 | Uniform | 49.004% · 0.2695 (2.20×) | 49.066% · 0.2700 (2.20×) | 1.930% · 0.1283 (1.05×) |
+| 32 | Quadratic | 49.822% · 0.1576 (1.29×) | 49.690% · 0.1576 (1.29×) | 0.488% · 0.1042 (0.85×) |
+| 32 | Two-piece | 49.920% · 0.1510 (1.23×) | 49.759% · 0.1509 (1.23×) | 0.322% · 0.1353 (1.10×) |
+| 32 | Network | 49.969% · 0.1509 (1.23×) | 49.801% · 0.1509 (1.23×) | 0.231% · 0.1656 (1.35×) |
+| 32 | Per-layout | 49.967% · 0.1508 (1.23×) | 49.799% · 0.1507 (1.23×) | 0.234% · 0.1636 (1.34×) |
+
+**Sampled labels** · Count and average of the x and y sample variances with denominator $n-1$.
+
+| Steps | Schedule | Left n | Left variance | Right n | Right variance | Rare n | Rare variance |
+|---:|:---|---:|---:|---:|---:|---:|---:|
+| 4 | Uniform | 4,714 | 1.2814 (10.46×) | 4,894 | 1.2954 (10.57×) | 392 | 1.0906 (8.90×) |
+| 4 | Quadratic | 4,918 | 0.6558 (5.35×) | 5,006 | 0.6593 (5.38×) | 76 | 0.5981 (4.88×) |
+| 4 | Two-piece | 4,930 | 0.5520 (4.51×) | 5,065 | 0.5570 (4.55×) | 5 | 0.5986 (4.89×) |
+| 4 | Network | 4,932 | 0.6097 (4.98×) | 5,063 | 0.6139 (5.01×) | 5 | 0.6543 (5.34×) |
+| 4 | Per-layout | 4,933 | 0.6018 (4.91×) | 5,063 | 0.6059 (4.95×) | 4 | 0.8445 (6.89×) |
+| 32 | Uniform | 4,857 | 0.2702 (2.21×) | 4,980 | 0.2723 (2.22×) | 163 | 0.1317 (1.07×) |
+| 32 | Quadratic | 4,974 | 0.1594 (1.30×) | 4,988 | 0.1584 (1.29×) | 38 | 0.1210 (0.99×) |
+| 32 | Two-piece | 4,985 | 0.1528 (1.25×) | 4,990 | 0.1518 (1.24×) | 25 | 0.1572 (1.28×) |
+| 32 | Network | 4,995 | 0.1527 (1.25×) | 4,988 | 0.1515 (1.24×) | 17 | 0.1727 (1.41×) |
+| 32 | Per-layout | 4,995 | 0.1525 (1.24×) | 4,988 | 0.1514 (1.24×) | 17 | 0.1725 (1.41×) |
+
+[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s0.6_w0.005.npz)
+
+<a name="separation-06-and-weight-002"></a>
+
+### Separation 0.6 and weight 0.02
+
+[Back to layout table](#layouts)
+
+**4 steps by blob**
+
+![Separate blobs and nearest-mean boundaries at 4 steps, s=0.6, w=0.02](../figures/posterior_blobs/s0.6_w0.02_regions_4.png)
+
+**32 steps by blob**
+
+![Separate blobs and nearest-mean boundaries at 32 steps, s=0.6, w=0.02](../figures/posterior_blobs/s0.6_w0.02_regions_32.png)
+
+**All blobs together**
+
+![Posterior draws for s=0.6, w=0.02](../figures/posterior_blobs/s0.6_w0.02.png)
+
+**EM estimates** · Weight and variance (multiple of target) at the fixed means.
+
+| Steps | Schedule | Left | Right | Rare |
+|---:|:---|:---|:---|:---|
+| 4 | Uniform | 45.956% · 1.2760 (10.42×) | 47.492% · 1.2696 (10.36×) | 6.552% · 1.3706 (11.19×) |
+| 4 | Quadratic | 47.816% · 0.6530 (5.33×) | 49.033% · 0.6542 (5.34×) | 3.151% · 0.8138 (6.64×) |
+| 4 | Two-piece | 48.235% · 0.5511 (4.50×) | 49.390% · 0.5540 (4.52×) | 2.375% · 0.9212 (7.52×) |
+| 4 | Network | 48.239% · 0.6069 (4.95×) | 49.422% · 0.6099 (4.98×) | 2.339% · 1.0354 (8.45×) |
+| 4 | Per-layout | 48.261% · 0.5966 (4.87×) | 49.437% · 0.5996 (4.89×) | 2.301% · 1.0214 (8.34×) |
+| 32 | Uniform | 47.608% · 0.2695 (2.20×) | 48.573% · 0.2708 (2.21×) | 3.819% · 0.1957 (1.60×) |
+| 32 | Quadratic | 48.261% · 0.1569 (1.28×) | 49.026% · 0.1576 (1.29×) | 2.713% · 0.1762 (1.44×) |
+| 32 | Two-piece | 48.359% · 0.1501 (1.23×) | 49.078% · 0.1507 (1.23×) | 2.563% · 0.1844 (1.51×) |
+| 32 | Network | 48.405% · 0.1498 (1.22×) | 49.110% · 0.1504 (1.23×) | 2.486% · 0.1940 (1.58×) |
+| 32 | Per-layout | 48.404% · 0.1499 (1.22×) | 49.110% · 0.1505 (1.23×) | 2.486% · 0.1944 (1.59×) |
+
+**Sampled labels** · Count and average of the x and y sample variances with denominator $n-1$.
+
+| Steps | Schedule | Left n | Left variance | Right n | Right variance | Rare n | Rare variance |
+|---:|:---|---:|---:|---:|---:|---:|---:|
+| 4 | Uniform | 4,631 | 1.2746 (10.40×) | 4,707 | 1.2581 (10.27×) | 662 | 1.3812 (11.27×) |
+| 4 | Quadratic | 4,798 | 0.6591 (5.38×) | 4,877 | 0.6415 (5.24×) | 325 | 0.8473 (6.92×) |
+| 4 | Two-piece | 4,846 | 0.5582 (4.56×) | 4,916 | 0.5452 (4.45×) | 238 | 0.9575 (7.82×) |
+| 4 | Network | 4,850 | 0.6160 (5.03×) | 4,917 | 0.5990 (4.89×) | 233 | 1.0901 (8.90×) |
+| 4 | Per-layout | 4,853 | 0.6038 (4.93×) | 4,916 | 0.5884 (4.80×) | 231 | 1.0835 (8.85×) |
+| 32 | Uniform | 4,770 | 0.2724 (2.22×) | 4,835 | 0.2726 (2.23×) | 395 | 0.2015 (1.64×) |
+| 32 | Quadratic | 4,814 | 0.1577 (1.29×) | 4,919 | 0.1574 (1.28×) | 267 | 0.1854 (1.51×) |
+| 32 | Two-piece | 4,822 | 0.1511 (1.23×) | 4,931 | 0.1509 (1.23×) | 247 | 0.1928 (1.57×) |
+| 32 | Network | 4,823 | 0.1505 (1.23×) | 4,936 | 0.1507 (1.23×) | 241 | 0.2023 (1.65×) |
+| 32 | Per-layout | 4,823 | 0.1505 (1.23×) | 4,936 | 0.1508 (1.23×) | 241 | 0.2024 (1.65×) |
+
+[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s0.6_w0.02.npz)
+
+<a name="separation-06-and-weight-005"></a>
+
+### Separation 0.6 and weight 0.05
+
+[Back to layout table](#layouts)
+
+**4 steps by blob**
+
+![Separate blobs and nearest-mean boundaries at 4 steps, s=0.6, w=0.05](../figures/posterior_blobs/s0.6_w0.05_regions_4.png)
+
+**32 steps by blob**
+
+![Separate blobs and nearest-mean boundaries at 32 steps, s=0.6, w=0.05](../figures/posterior_blobs/s0.6_w0.05_regions_32.png)
+
+**All blobs together**
+
+![Posterior draws for s=0.6, w=0.05](../figures/posterior_blobs/s0.6_w0.05.png)
+
+**EM estimates** · Weight and variance (multiple of target) at the fixed means.
+
+| Steps | Schedule | Left | Right | Rare |
+|---:|:---|:---|:---|:---|
+| 4 | Uniform | 48.044% · 1.2639 (10.32×) | 45.742% · 1.2840 (10.48×) | 6.214% · 1.3090 (10.69×) |
+| 4 | Quadratic | 48.662% · 0.6532 (5.33×) | 46.844% · 0.6555 (5.35×) | 4.493% · 0.7513 (6.13×) |
+| 4 | Two-piece | 48.652% · 0.5564 (4.54×) | 46.998% · 0.5536 (4.52×) | 4.349% · 0.8182 (6.68×) |
+| 4 | Network | 48.744% · 0.6261 (5.11×) | 47.078% · 0.6227 (5.08×) | 4.178% · 0.9447 (7.71×) |
+| 4 | Per-layout | 48.735% · 0.6221 (5.08×) | 47.071% · 0.6186 (5.05×) | 4.194% · 0.9388 (7.66×) |
+| 32 | Uniform | 47.528% · 0.2687 (2.19×) | 46.295% · 0.2676 (2.18×) | 6.177% · 0.2342 (1.91×) |
+| 32 | Quadratic | 47.549% · 0.1564 (1.28×) | 46.741% · 0.1550 (1.27×) | 5.710% · 0.1631 (1.33×) |
+| 32 | Two-piece | 47.580% · 0.1497 (1.22×) | 46.810% · 0.1482 (1.21×) | 5.610% · 0.1637 (1.34×) |
+| 32 | Network | 47.607% · 0.1500 (1.22×) | 46.843% · 0.1484 (1.21×) | 5.549% · 0.1695 (1.38×) |
+| 32 | Per-layout | 47.605% · 0.1495 (1.22×) | 46.843% · 0.1480 (1.21×) | 5.552% · 0.1685 (1.38×) |
+
+**Sampled labels** · Count and average of the x and y sample variances with denominator $n-1$.
+
+| Steps | Schedule | Left n | Left variance | Right n | Right variance | Rare n | Rare variance |
+|---:|:---|---:|---:|---:|---:|---:|---:|
+| 4 | Uniform | 4,853 | 1.2659 (10.33×) | 4,557 | 1.2839 (10.48×) | 590 | 1.3082 (10.68×) |
+| 4 | Quadratic | 4,930 | 0.6627 (5.41×) | 4,648 | 0.6435 (5.25×) | 422 | 0.7584 (6.19×) |
+| 4 | Two-piece | 4,907 | 0.5582 (4.56×) | 4,675 | 0.5388 (4.40×) | 418 | 0.8304 (6.78×) |
+| 4 | Network | 4,911 | 0.6290 (5.13×) | 4,684 | 0.6054 (4.94×) | 405 | 0.9600 (7.84×) |
+| 4 | Per-layout | 4,913 | 0.6240 (5.09×) | 4,680 | 0.6009 (4.91×) | 407 | 0.9542 (7.79×) |
+| 32 | Uniform | 4,783 | 0.2705 (2.21×) | 4,634 | 0.2675 (2.18×) | 583 | 0.2451 (2.00×) |
+| 32 | Quadratic | 4,751 | 0.1572 (1.28×) | 4,711 | 0.1566 (1.28×) | 538 | 0.1692 (1.38×) |
+| 32 | Two-piece | 4,757 | 0.1505 (1.23×) | 4,716 | 0.1492 (1.22×) | 527 | 0.1680 (1.37×) |
+| 32 | Network | 4,757 | 0.1506 (1.23×) | 4,721 | 0.1497 (1.22×) | 522 | 0.1741 (1.42×) |
+| 32 | Per-layout | 4,757 | 0.1503 (1.23×) | 4,722 | 0.1493 (1.22×) | 521 | 0.1730 (1.41×) |
+
+[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s0.6_w0.05.npz)
+
+<a name="separation-06-and-weight-01"></a>
+
+### Separation 0.6 and weight 0.1
+
+[Back to layout table](#layouts)
+
+**4 steps by blob**
+
+![Separate blobs and nearest-mean boundaries at 4 steps, s=0.6, w=0.1](../figures/posterior_blobs/s0.6_w0.1_regions_4.png)
+
+**32 steps by blob**
+
+![Separate blobs and nearest-mean boundaries at 32 steps, s=0.6, w=0.1](../figures/posterior_blobs/s0.6_w0.1_regions_32.png)
+
+**All blobs together**
+
+![Posterior draws for s=0.6, w=0.1](../figures/posterior_blobs/s0.6_w0.1.png)
+
+**EM estimates** · Weight and variance (multiple of target) at the fixed means.
+
+| Steps | Schedule | Left | Right | Rare |
+|---:|:---|:---|:---|:---|
+| 4 | Uniform | 46.461% · 1.2876 (10.51×) | 43.751% · 1.2550 (10.24×) | 9.789% · 1.1348 (9.26×) |
+| 4 | Quadratic | 46.783% · 0.6570 (5.36×) | 44.905% · 0.6388 (5.21×) | 8.313% · 0.6918 (5.65×) |
+| 4 | Two-piece | 46.834% · 0.5586 (4.56×) | 45.202% · 0.5418 (4.42×) | 7.964% · 0.7352 (6.00×) |
+| 4 | Network | 47.092% · 0.6519 (5.32×) | 45.344% · 0.6318 (5.16×) | 7.564% · 0.8840 (7.22×) |
+| 4 | Per-layout | 47.088% · 0.6324 (5.16×) | 45.366% · 0.6129 (5.00×) | 7.545% · 0.8591 (7.01×) |
+| 32 | Uniform | 45.669% · 0.2696 (2.20×) | 44.495% · 0.2627 (2.14×) | 9.836% · 0.2382 (1.94×) |
+| 32 | Quadratic | 45.584% · 0.1569 (1.28×) | 44.801% · 0.1532 (1.25×) | 9.615% · 0.1599 (1.31×) |
+| 32 | Two-piece | 45.604% · 0.1501 (1.23×) | 44.859% · 0.1466 (1.20×) | 9.537% · 0.1584 (1.29×) |
+| 32 | Network | 45.631% · 0.1514 (1.24×) | 44.894% · 0.1478 (1.21×) | 9.475% · 0.1644 (1.34×) |
+| 32 | Per-layout | 45.633% · 0.1514 (1.24×) | 44.896% · 0.1478 (1.21×) | 9.471% · 0.1644 (1.34×) |
+
+**Sampled labels** · Count and average of the x and y sample variances with denominator $n-1$.
+
+| Steps | Schedule | Left n | Left variance | Right n | Right variance | Rare n | Rare variance |
+|---:|:---|---:|---:|---:|---:|---:|---:|
+| 4 | Uniform | 4,625 | 1.2656 (10.33×) | 4,421 | 1.2701 (10.37×) | 954 | 1.1208 (9.15×) |
+| 4 | Quadratic | 4,696 | 0.6492 (5.30×) | 4,503 | 0.6373 (5.20×) | 801 | 0.7062 (5.76×) |
+| 4 | Two-piece | 4,705 | 0.5516 (4.50×) | 4,553 | 0.5431 (4.43×) | 742 | 0.7275 (5.94×) |
+| 4 | Network | 4,725 | 0.6415 (5.24×) | 4,568 | 0.6347 (5.18×) | 707 | 0.8686 (7.09×) |
+| 4 | Per-layout | 4,727 | 0.6224 (5.08×) | 4,569 | 0.6139 (5.01×) | 704 | 0.8460 (6.91×) |
+| 32 | Uniform | 4,592 | 0.2709 (2.21×) | 4,437 | 0.2660 (2.17×) | 971 | 0.2366 (1.93×) |
+| 32 | Quadratic | 4,571 | 0.1560 (1.27×) | 4,486 | 0.1535 (1.25×) | 943 | 0.1587 (1.30×) |
+| 32 | Two-piece | 4,571 | 0.1492 (1.22×) | 4,493 | 0.1482 (1.21×) | 936 | 0.1568 (1.28×) |
+| 32 | Network | 4,575 | 0.1508 (1.23×) | 4,492 | 0.1489 (1.22×) | 933 | 0.1627 (1.33×) |
+| 32 | Per-layout | 4,575 | 0.1507 (1.23×) | 4,492 | 0.1489 (1.22×) | 933 | 0.1627 (1.33×) |
+
+[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s0.6_w0.1.npz)
+
+<a name="separation-06-and-weight-02"></a>
+
+### Separation 0.6 and weight 0.2
+
+[Back to layout table](#layouts)
+
+**4 steps by blob**
+
+![Separate blobs and nearest-mean boundaries at 4 steps, s=0.6, w=0.2](../figures/posterior_blobs/s0.6_w0.2_regions_4.png)
+
+**32 steps by blob**
+
+![Separate blobs and nearest-mean boundaries at 32 steps, s=0.6, w=0.2](../figures/posterior_blobs/s0.6_w0.2_regions_32.png)
+
+**All blobs together**
+
+![Posterior draws for s=0.6, w=0.2](../figures/posterior_blobs/s0.6_w0.2.png)
+
+**EM estimates** · Weight and variance (multiple of target) at the fixed means.
+
+| Steps | Schedule | Left | Right | Rare |
+|---:|:---|:---|:---|:---|
+| 4 | Uniform | 39.512% · 1.1850 (9.67×) | 41.905% · 1.2633 (10.31×) | 18.583% · 1.4688 (11.99×) |
+| 4 | Quadratic | 40.037% · 0.6246 (5.10×) | 42.019% · 0.6588 (5.38×) | 17.944% · 0.7464 (6.09×) |
+| 4 | Two-piece | 40.349% · 0.5373 (4.39×) | 42.292% · 0.5660 (4.62×) | 17.359% · 0.7022 (5.73×) |
+| 4 | Network | 40.715% · 0.6691 (5.46×) | 42.759% · 0.7033 (5.74×) | 16.527% · 0.8929 (7.29×) |
+| 4 | Per-layout | 40.759% · 0.7710 (6.29×) | 42.880% · 0.8096 (6.61×) | 16.360% · 1.0212 (8.34×) |
+| 32 | Uniform | 39.461% · 0.2592 (2.12×) | 41.096% · 0.2731 (2.23×) | 19.443% · 0.2642 (2.16×) |
+| 32 | Quadratic | 39.668% · 0.1522 (1.24×) | 40.991% · 0.1604 (1.31×) | 19.341% · 0.1602 (1.31×) |
+| 32 | Two-piece | 39.741% · 0.1459 (1.19×) | 41.017% · 0.1538 (1.26×) | 19.242% · 0.1559 (1.27×) |
+| 32 | Network | 39.809% · 0.1492 (1.22×) | 41.079% · 0.1574 (1.28×) | 19.113% · 0.1630 (1.33×) |
+| 32 | Per-layout | 40.003% · 0.2181 (1.78×) | 41.442% · 0.2306 (1.88×) | 18.554% · 0.2783 (2.27×) |
+
+**Sampled labels** · Count and average of the x and y sample variances with denominator $n-1$.
+
+| Steps | Schedule | Left n | Left variance | Right n | Right variance | Rare n | Rare variance |
+|---:|:---|---:|---:|---:|---:|---:|---:|
+| 4 | Uniform | 3,981 | 1.2122 (9.90×) | 4,205 | 1.2481 (10.19×) | 1,814 | 1.4539 (11.87×) |
+| 4 | Quadratic | 4,026 | 0.6389 (5.22×) | 4,235 | 0.6547 (5.34×) | 1,739 | 0.7296 (5.96×) |
+| 4 | Two-piece | 4,039 | 0.5479 (4.47×) | 4,280 | 0.5600 (4.57×) | 1,681 | 0.6986 (5.70×) |
+| 4 | Network | 4,063 | 0.6812 (5.56×) | 4,336 | 0.6987 (5.70×) | 1,601 | 0.8820 (7.20×) |
+| 4 | Per-layout | 4,065 | 0.7858 (6.41×) | 4,355 | 0.8001 (6.53×) | 1,580 | 1.0089 (8.24×) |
+| 32 | Uniform | 3,935 | 0.2610 (2.13×) | 4,160 | 0.2785 (2.27×) | 1,905 | 0.2579 (2.11×) |
+| 32 | Quadratic | 3,989 | 0.1550 (1.27×) | 4,102 | 0.1619 (1.32×) | 1,909 | 0.1605 (1.31×) |
+| 32 | Two-piece | 3,996 | 0.1477 (1.21×) | 4,096 | 0.1536 (1.25×) | 1,908 | 0.1572 (1.28×) |
+| 32 | Network | 4,001 | 0.1508 (1.23×) | 4,100 | 0.1570 (1.28×) | 1,899 | 0.1635 (1.33×) |
+| 32 | Per-layout | 4,030 | 0.2215 (1.81×) | 4,144 | 0.2320 (1.89×) | 1,826 | 0.2690 (2.20×) |
+
+[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s0.6_w0.2.npz)
+
+<a name="separation-08-and-weight-0005"></a>
+
+### Separation 0.8 and weight 0.005
+
+[Back to layout table](#layouts)
+
+**4 steps by blob**
+
+![Separate blobs and nearest-mean boundaries at 4 steps, s=0.8, w=0.005](../figures/posterior_blobs/s0.8_w0.005_regions_4.png)
+
+**32 steps by blob**
+
+![Separate blobs and nearest-mean boundaries at 32 steps, s=0.8, w=0.005](../figures/posterior_blobs/s0.8_w0.005_regions_32.png)
+
+**All blobs together**
+
+![Posterior draws for s=0.8, w=0.005](../figures/posterior_blobs/s0.8_w0.005.png)
+
+**EM estimates** · Weight and variance (multiple of target) at the fixed means.
+
+| Steps | Schedule | Left | Right | Rare |
+|---:|:---|:---|:---|:---|
+| 4 | Uniform | 50.227% · 1.3207 (10.78×) | 48.274% · 1.2430 (10.15×) | 1.499% · 0.2138 (1.75×) |
+| 4 | Quadratic | 50.646% · 0.6708 (5.48×) | 49.318% · 0.6364 (5.20×) | 0.036% · 0.8275 (6.76×) |
+| 4 | Two-piece | 50.231% · 0.5424 (4.43×) | 49.112% · 0.5158 (4.21×) | 0.657% · 1.1404 (9.31×) |
+| 4 | Network | 50.125% · 0.5722 (4.67×) | 48.995% · 0.5442 (4.44×) | 0.880% · 1.2616 (10.30×) |
+| 4 | Per-layout | 50.140% · 0.5659 (4.62×) | 49.017% · 0.5383 (4.39×) | 0.843% · 1.2489 (10.19×) |
+| 32 | Uniform | 50.122% · 0.2873 (2.35×) | 49.187% · 0.2751 (2.25×) | 0.690% · 0.0788 (0.64×) |
+| 32 | Quadratic | 50.263% · 0.1636 (1.34×) | 49.306% · 0.1564 (1.28×) | 0.432% · 0.1634 (1.33×) |
+| 32 | Two-piece | 50.265% · 0.1544 (1.26×) | 49.297% · 0.1476 (1.21×) | 0.438% · 0.1752 (1.43×) |
+| 32 | Network | 50.264% · 0.1528 (1.25×) | 49.295% · 0.1461 (1.19×) | 0.441% · 0.1845 (1.51×) |
+| 32 | Per-layout | 50.267% · 0.1526 (1.25×) | 49.297% · 0.1460 (1.19×) | 0.435% · 0.1837 (1.50×) |
+
+**Sampled labels** · Count and average of the x and y sample variances with denominator $n-1$.
+
+| Steps | Schedule | Left n | Left variance | Right n | Right variance | Rare n | Rare variance |
+|---:|:---|---:|---:|---:|---:|---:|---:|
+| 4 | Uniform | 5,010 | 1.3175 (10.76×) | 4,834 | 1.2689 (10.36×) | 156 | 0.1838 (1.50×) |
+| 4 | Quadratic | 5,098 | 0.6742 (5.50×) | 4,901 | 0.6501 (5.31×) | 1 | Undefined (n < 2) |
+| 4 | Two-piece | 5,007 | 0.5431 (4.43×) | 4,927 | 0.5220 (4.26×) | 66 | 1.1159 (9.11×) |
+| 4 | Network | 4,995 | 0.5704 (4.66×) | 4,917 | 0.5474 (4.47×) | 88 | 1.2746 (10.40×) |
+| 4 | Per-layout | 5,000 | 0.5651 (4.61×) | 4,915 | 0.5399 (4.41×) | 85 | 1.2597 (10.28×) |
+| 32 | Uniform | 4,999 | 0.2849 (2.33×) | 4,936 | 0.2762 (2.25×) | 65 | 0.0750 (0.61×) |
+| 32 | Quadratic | 5,016 | 0.1641 (1.34×) | 4,944 | 0.1577 (1.29×) | 40 | 0.1617 (1.32×) |
+| 32 | Two-piece | 5,016 | 0.1546 (1.26×) | 4,942 | 0.1485 (1.21×) | 42 | 0.1631 (1.33×) |
+| 32 | Network | 5,018 | 0.1530 (1.25×) | 4,941 | 0.1469 (1.20×) | 41 | 0.1739 (1.42×) |
+| 32 | Per-layout | 5,018 | 0.1529 (1.25×) | 4,941 | 0.1467 (1.20×) | 41 | 0.1737 (1.42×) |
+
+[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s0.8_w0.005.npz)
+
+<a name="separation-08-and-weight-002"></a>
+
+### Separation 0.8 and weight 0.02
+
+[Back to layout table](#layouts)
+
+**4 steps by blob**
+
+![Separate blobs and nearest-mean boundaries at 4 steps, s=0.8, w=0.02](../figures/posterior_blobs/s0.8_w0.02_regions_4.png)
+
+**32 steps by blob**
+
+![Separate blobs and nearest-mean boundaries at 32 steps, s=0.8, w=0.02](../figures/posterior_blobs/s0.8_w0.02_regions_32.png)
+
+**All blobs together**
+
+![Posterior draws for s=0.8, w=0.02](../figures/posterior_blobs/s0.8_w0.02.png)
+
+**EM estimates** · Weight and variance (multiple of target) at the fixed means.
+
+| Steps | Schedule | Left | Right | Rare |
+|---:|:---|:---|:---|:---|
+| 4 | Uniform | 46.810% · 1.2057 (9.84×) | 49.561% · 1.2429 (10.15×) | 3.629% · 1.5731 (12.84×) |
+| 4 | Quadratic | 47.904% · 0.6225 (5.08×) | 50.175% · 0.6411 (5.23×) | 1.920% · 0.9739 (7.95×) |
+| 4 | Two-piece | 47.196% · 0.4999 (4.08×) | 49.406% · 0.5184 (4.23×) | 3.397% · 1.0160 (8.29×) |
+| 4 | Network | 47.065% · 0.5166 (4.22×) | 49.293% · 0.5364 (4.38×) | 3.642% · 1.1008 (8.99×) |
+| 4 | Per-layout | 47.105% · 0.5125 (4.18×) | 49.324% · 0.5320 (4.34×) | 3.571% · 1.0921 (8.91×) |
+| 32 | Uniform | 47.901% · 0.2685 (2.19×) | 49.833% · 0.2765 (2.26×) | 2.266% · 0.2404 (1.96×) |
+| 32 | Quadratic | 48.035% · 0.1522 (1.24×) | 49.730% · 0.1568 (1.28×) | 2.235% · 0.1806 (1.47×) |
+| 32 | Two-piece | 48.047% · 0.1436 (1.17×) | 49.707% · 0.1479 (1.21×) | 2.246% · 0.1827 (1.49×) |
+| 32 | Network | 48.060% · 0.1416 (1.16×) | 49.707% · 0.1459 (1.19×) | 2.232% · 0.1847 (1.51×) |
+| 32 | Per-layout | 48.057% · 0.1418 (1.16×) | 49.704% · 0.1460 (1.19×) | 2.238% · 0.1856 (1.51×) |
+
+**Sampled labels** · Count and average of the x and y sample variances with denominator $n-1$.
+
+| Steps | Schedule | Left n | Left variance | Right n | Right variance | Rare n | Rare variance |
+|---:|:---|---:|---:|---:|---:|---:|---:|
+| 4 | Uniform | 4,645 | 1.1923 (9.73×) | 4,998 | 1.2633 (10.31×) | 357 | 1.5172 (12.39×) |
+| 4 | Quadratic | 4,777 | 0.6243 (5.10×) | 5,034 | 0.6441 (5.26×) | 189 | 0.8395 (6.85×) |
+| 4 | Two-piece | 4,687 | 0.4928 (4.02×) | 4,984 | 0.5200 (4.25×) | 329 | 0.9910 (8.09×) |
+| 4 | Network | 4,672 | 0.5079 (4.15×) | 4,970 | 0.5350 (4.37×) | 358 | 1.0929 (8.92×) |
+| 4 | Per-layout | 4,679 | 0.5038 (4.11×) | 4,968 | 0.5280 (4.31×) | 353 | 1.0910 (8.91×) |
+| 32 | Uniform | 4,767 | 0.2684 (2.19×) | 5,001 | 0.2753 (2.25×) | 232 | 0.2383 (1.95×) |
+| 32 | Quadratic | 4,796 | 0.1527 (1.25×) | 4,966 | 0.1560 (1.27×) | 238 | 0.1741 (1.42×) |
+| 32 | Two-piece | 4,799 | 0.1442 (1.18×) | 4,961 | 0.1471 (1.20×) | 240 | 0.1727 (1.41×) |
+| 32 | Network | 4,791 | 0.1412 (1.15×) | 4,971 | 0.1457 (1.19×) | 238 | 0.1758 (1.43×) |
+| 32 | Per-layout | 4,792 | 0.1414 (1.15×) | 4,970 | 0.1457 (1.19×) | 238 | 0.1761 (1.44×) |
+
+[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s0.8_w0.02.npz)
+
+<a name="separation-08-and-weight-005"></a>
+
+### Separation 0.8 and weight 0.05
+
+[Back to layout table](#layouts)
+
+**4 steps by blob**
+
+![Separate blobs and nearest-mean boundaries at 4 steps, s=0.8, w=0.05](../figures/posterior_blobs/s0.8_w0.05_regions_4.png)
+
+**32 steps by blob**
+
+![Separate blobs and nearest-mean boundaries at 32 steps, s=0.8, w=0.05](../figures/posterior_blobs/s0.8_w0.05_regions_32.png)
+
+**All blobs together**
+
+![Posterior draws for s=0.8, w=0.05](../figures/posterior_blobs/s0.8_w0.05.png)
+
+**EM estimates** · Weight and variance (multiple of target) at the fixed means.
+
+| Steps | Schedule | Left | Right | Rare |
+|---:|:---|:---|:---|:---|
+| 4 | Uniform | 44.240% · 1.2437 (10.15×) | 46.063% · 1.2698 (10.37×) | 9.697% · 1.3607 (11.11×) |
+| 4 | Quadratic | 45.759% · 0.6390 (5.22×) | 47.136% · 0.6504 (5.31×) | 7.105% · 0.8186 (6.68×) |
+| 4 | Two-piece | 45.203% · 0.5185 (4.23×) | 46.335% · 0.5285 (4.31×) | 8.462% · 0.8449 (6.90×) |
+| 4 | Network | 45.147% · 0.5392 (4.40×) | 46.261% · 0.5498 (4.49×) | 8.592% · 0.9232 (7.54×) |
+| 4 | Per-layout | 45.149% · 0.5376 (4.39×) | 46.262% · 0.5482 (4.47×) | 8.589% · 0.9198 (7.51×) |
+| 32 | Uniform | 46.243% · 0.2753 (2.25×) | 47.165% · 0.2786 (2.27×) | 6.592% · 0.2553 (2.08×) |
+| 32 | Quadratic | 46.485% · 0.1558 (1.27×) | 47.102% · 0.1571 (1.28×) | 6.413% · 0.1734 (1.42×) |
+| 32 | Two-piece | 46.500% · 0.1470 (1.20×) | 47.095% · 0.1482 (1.21×) | 6.406% · 0.1711 (1.40×) |
+| 32 | Network | 46.520% · 0.1450 (1.18×) | 47.109% · 0.1463 (1.19×) | 6.371% · 0.1715 (1.40×) |
+| 32 | Per-layout | 46.518% · 0.1450 (1.18×) | 47.108% · 0.1462 (1.19×) | 6.374% · 0.1715 (1.40×) |
+
+**Sampled labels** · Count and average of the x and y sample variances with denominator $n-1$.
+
+| Steps | Schedule | Left n | Left variance | Right n | Right variance | Rare n | Rare variance |
+|---:|:---|---:|---:|---:|---:|---:|---:|
+| 4 | Uniform | 4,500 | 1.2210 (9.97×) | 4,494 | 1.2545 (10.24×) | 1,006 | 1.3355 (10.90×) |
+| 4 | Quadratic | 4,612 | 0.6282 (5.13×) | 4,655 | 0.6553 (5.35×) | 733 | 0.8033 (6.56×) |
+| 4 | Two-piece | 4,526 | 0.5051 (4.12×) | 4,577 | 0.5260 (4.29×) | 897 | 0.8308 (6.78×) |
+| 4 | Network | 4,525 | 0.5242 (4.28×) | 4,562 | 0.5425 (4.43×) | 913 | 0.9113 (7.44×) |
+| 4 | Per-layout | 4,523 | 0.5218 (4.26×) | 4,565 | 0.5425 (4.43×) | 912 | 0.9084 (7.42×) |
+| 32 | Uniform | 4,630 | 0.2728 (2.23×) | 4,682 | 0.2786 (2.27×) | 688 | 0.2564 (2.09×) |
+| 32 | Quadratic | 4,648 | 0.1561 (1.27×) | 4,702 | 0.1563 (1.28×) | 650 | 0.1829 (1.49×) |
+| 32 | Two-piece | 4,650 | 0.1476 (1.21×) | 4,693 | 0.1470 (1.20×) | 657 | 0.1808 (1.48×) |
+| 32 | Network | 4,658 | 0.1462 (1.19×) | 4,691 | 0.1449 (1.18×) | 651 | 0.1809 (1.48×) |
+| 32 | Per-layout | 4,658 | 0.1461 (1.19×) | 4,690 | 0.1448 (1.18×) | 652 | 0.1806 (1.47×) |
+
+[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s0.8_w0.05.npz)
+
+<a name="separation-08-and-weight-01"></a>
+
+### Separation 0.8 and weight 0.1
+
+[Back to layout table](#layouts)
+
+**4 steps by blob**
+
+![Separate blobs and nearest-mean boundaries at 4 steps, s=0.8, w=0.1](../figures/posterior_blobs/s0.8_w0.1_regions_4.png)
+
+**32 steps by blob**
+
+![Separate blobs and nearest-mean boundaries at 32 steps, s=0.8, w=0.1](../figures/posterior_blobs/s0.8_w0.1_regions_32.png)
+
+**All blobs together**
+
+![Posterior draws for s=0.8, w=0.1](../figures/posterior_blobs/s0.8_w0.1.png)
+
+**EM estimates** · Weight and variance (multiple of target) at the fixed means.
+
+| Steps | Schedule | Left | Right | Rare |
+|---:|:---|:---|:---|:---|
+| 4 | Uniform | 42.433% · 1.2859 (10.50×) | 43.462% · 1.2070 (9.85×) | 14.106% · 1.3131 (10.72×) |
+| 4 | Quadratic | 43.662% · 0.6554 (5.35×) | 44.445% · 0.6214 (5.07×) | 11.893% · 0.7675 (6.26×) |
+| 4 | Two-piece | 43.185% · 0.5360 (4.38×) | 43.818% · 0.5081 (4.15×) | 12.997% · 0.7593 (6.20×) |
+| 4 | Network | 43.173% · 0.5683 (4.64×) | 43.800% · 0.5390 (4.40×) | 13.027% · 0.8466 (6.91×) |
+| 4 | Per-layout | 43.155% · 0.5696 (4.65×) | 43.780% · 0.5401 (4.41×) | 13.065% · 0.8483 (6.92×) |
+| 32 | Uniform | 44.024% · 0.2797 (2.28×) | 44.651% · 0.2667 (2.18×) | 11.325% · 0.2813 (2.30×) |
+| 32 | Quadratic | 44.041% · 0.1585 (1.29×) | 44.784% · 0.1517 (1.24×) | 11.175% · 0.1770 (1.44×) |
+| 32 | Two-piece | 44.024% · 0.1495 (1.22×) | 44.820% · 0.1433 (1.17×) | 11.156% · 0.1712 (1.40×) |
+| 32 | Network | 44.033% · 0.1478 (1.21×) | 44.847% · 0.1418 (1.16×) | 11.120% · 0.1711 (1.40×) |
+| 32 | Per-layout | 44.031% · 0.1477 (1.21×) | 44.845% · 0.1417 (1.16×) | 11.124% · 0.1709 (1.40×) |
+
+**Sampled labels** · Count and average of the x and y sample variances with denominator $n-1$.
+
+| Steps | Schedule | Left n | Left variance | Right n | Right variance | Rare n | Rare variance |
+|---:|:---|---:|---:|---:|---:|---:|---:|
+| 4 | Uniform | 4,198 | 1.2737 (10.40×) | 4,398 | 1.1887 (9.70×) | 1,404 | 1.3419 (10.95×) |
+| 4 | Quadratic | 4,372 | 0.6516 (5.32×) | 4,456 | 0.6207 (5.07×) | 1,172 | 0.7727 (6.31×) |
+| 4 | Two-piece | 4,327 | 0.5245 (4.28×) | 4,386 | 0.4960 (4.05×) | 1,287 | 0.7665 (6.26×) |
+| 4 | Network | 4,323 | 0.5546 (4.53×) | 4,391 | 0.5280 (4.31×) | 1,286 | 0.8494 (6.93×) |
+| 4 | Per-layout | 4,321 | 0.5555 (4.53×) | 4,391 | 0.5280 (4.31×) | 1,288 | 0.8513 (6.95×) |
+| 32 | Uniform | 4,392 | 0.2751 (2.25×) | 4,514 | 0.2650 (2.16×) | 1,094 | 0.2934 (2.40×) |
+| 32 | Quadratic | 4,398 | 0.1580 (1.29×) | 4,491 | 0.1511 (1.23×) | 1,111 | 0.1792 (1.46×) |
+| 32 | Two-piece | 4,395 | 0.1486 (1.21×) | 4,489 | 0.1431 (1.17×) | 1,116 | 0.1743 (1.42×) |
+| 32 | Network | 4,395 | 0.1464 (1.20×) | 4,494 | 0.1416 (1.16×) | 1,111 | 0.1729 (1.41×) |
+| 32 | Per-layout | 4,395 | 0.1463 (1.19×) | 4,494 | 0.1415 (1.16×) | 1,111 | 0.1728 (1.41×) |
+
+[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s0.8_w0.1.npz)
+
+<a name="separation-08-and-weight-02"></a>
+
+### Separation 0.8 and weight 0.2
+
+[Back to layout table](#layouts)
+
+**4 steps by blob**
+
+![Separate blobs and nearest-mean boundaries at 4 steps, s=0.8, w=0.2](../figures/posterior_blobs/s0.8_w0.2_regions_4.png)
+
+**32 steps by blob**
+
+![Separate blobs and nearest-mean boundaries at 32 steps, s=0.8, w=0.2](../figures/posterior_blobs/s0.8_w0.2_regions_32.png)
+
+**All blobs together**
+
+![Posterior draws for s=0.8, w=0.2](../figures/posterior_blobs/s0.8_w0.2.png)
+
+**EM estimates** · Weight and variance (multiple of target) at the fixed means.
+
+| Steps | Schedule | Left | Right | Rare |
+|---:|:---|:---|:---|:---|
+| 4 | Uniform | 39.605% · 1.2846 (10.49×) | 38.530% · 1.2914 (10.54×) | 21.866% · 1.1629 (9.49×) |
+| 4 | Quadratic | 40.233% · 0.6592 (5.38×) | 39.301% · 0.6572 (5.36×) | 20.466% · 0.6623 (5.41×) |
+| 4 | Two-piece | 40.180% · 0.5454 (4.45×) | 39.180% · 0.5401 (4.41×) | 20.640% · 0.6390 (5.22×) |
+| 4 | Network | 40.365% · 0.6035 (4.93×) | 39.331% · 0.5971 (4.87×) | 20.304% · 0.7483 (6.11×) |
+| 4 | Per-layout | 40.368% · 0.6658 (5.43×) | 39.308% · 0.6587 (5.38×) | 20.325% · 0.8414 (6.87×) |
+| 32 | Uniform | 40.089% · 0.2784 (2.27×) | 39.167% · 0.2759 (2.25×) | 20.744% · 0.2525 (2.06×) |
+| 32 | Quadratic | 40.171% · 0.1586 (1.29×) | 39.258% · 0.1558 (1.27×) | 20.571% · 0.1492 (1.22×) |
+| 32 | Two-piece | 40.211% · 0.1501 (1.23×) | 39.306% · 0.1472 (1.20×) | 20.483% · 0.1421 (1.16×) |
+| 32 | Network | 40.249% · 0.1493 (1.22×) | 39.346% · 0.1465 (1.20×) | 20.405% · 0.1419 (1.16×) |
+| 32 | Per-layout | 40.278% · 0.1767 (1.44×) | 39.374% · 0.1733 (1.41×) | 20.348% · 0.1743 (1.42×) |
+
+**Sampled labels** · Count and average of the x and y sample variances with denominator $n-1$.
+
+| Steps | Schedule | Left n | Left variance | Right n | Right variance | Rare n | Rare variance |
+|---:|:---|---:|---:|---:|---:|---:|---:|
+| 4 | Uniform | 3,977 | 1.2804 (10.45×) | 3,845 | 1.2884 (10.52×) | 2,178 | 1.1607 (9.47×) |
+| 4 | Quadratic | 4,003 | 0.6591 (5.38×) | 3,960 | 0.6614 (5.40×) | 2,037 | 0.6363 (5.19×) |
+| 4 | Two-piece | 4,014 | 0.5446 (4.45×) | 3,941 | 0.5389 (4.40×) | 2,045 | 0.6192 (5.05×) |
+| 4 | Network | 4,027 | 0.5973 (4.88×) | 3,958 | 0.5867 (4.79×) | 2,015 | 0.7445 (6.08×) |
+| 4 | Per-layout | 4,019 | 0.6590 (5.38×) | 3,962 | 0.6472 (5.28×) | 2,019 | 0.8504 (6.94×) |
+| 32 | Uniform | 4,020 | 0.2788 (2.28×) | 3,901 | 0.2742 (2.24×) | 2,079 | 0.2479 (2.02×) |
+| 32 | Quadratic | 4,012 | 0.1567 (1.28×) | 3,919 | 0.1550 (1.27×) | 2,069 | 0.1478 (1.21×) |
+| 32 | Two-piece | 4,016 | 0.1485 (1.21×) | 3,936 | 0.1476 (1.20×) | 2,048 | 0.1400 (1.14×) |
+| 32 | Network | 4,024 | 0.1486 (1.21×) | 3,938 | 0.1470 (1.20×) | 2,038 | 0.1402 (1.14×) |
+| 32 | Per-layout | 4,020 | 0.1726 (1.41×) | 3,940 | 0.1710 (1.40×) | 2,040 | 0.1676 (1.37×) |
+
+[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s0.8_w0.2.npz)
+
 <a name="separation-10-and-weight-0005"></a>
 
 ### Separation 1.0 and weight 0.005
@@ -654,6 +1157,506 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 | 32 | Per-layout | 4,066 | 0.1531 (1.25×) | 3,988 | 0.1484 (1.21×) | 1,946 | 0.1432 (1.17×) |
 
 [Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s1.0_w0.2.npz)
+
+<a name="separation-12-and-weight-0005"></a>
+
+### Separation 1.2 and weight 0.005
+
+[Back to layout table](#layouts)
+
+**4 steps by blob**
+
+![Separate blobs and nearest-mean boundaries at 4 steps, s=1.2, w=0.005](../figures/posterior_blobs/s1.2_w0.005_regions_4.png)
+
+**32 steps by blob**
+
+![Separate blobs and nearest-mean boundaries at 32 steps, s=1.2, w=0.005](../figures/posterior_blobs/s1.2_w0.005_regions_32.png)
+
+**All blobs together**
+
+![Posterior draws for s=1.2, w=0.005](../figures/posterior_blobs/s1.2_w0.005.png)
+
+**EM estimates** · Weight and variance (multiple of target) at the fixed means.
+
+| Steps | Schedule | Left | Right | Rare |
+|---:|:---|:---|:---|:---|
+| 4 | Uniform | 47.881% · 1.2900 (10.53×) | 49.260% · 1.2542 (10.24×) | 2.859% · 0.6808 (5.56×) |
+| 4 | Quadratic | 49.138% · 0.6543 (5.34×) | 49.850% · 0.6356 (5.19×) | 1.012% · 0.5043 (4.12×) |
+| 4 | Two-piece | 48.084% · 0.4892 (3.99×) | 48.962% · 0.4776 (3.90×) | 2.954% · 0.7111 (5.81×) |
+| 4 | Network | 48.063% · 0.4817 (3.93×) | 48.970% · 0.4713 (3.85×) | 2.967% · 0.7577 (6.19×) |
+| 4 | Per-layout | 48.109% · 0.4798 (3.92×) | 49.008% · 0.4693 (3.83×) | 2.883% · 0.7478 (6.10×) |
+| 32 | Uniform | 49.425% · 0.2996 (2.45×) | 50.003% · 0.2893 (2.36×) | 0.573% · 0.1350 (1.10×) |
+| 32 | Quadratic | 49.185% · 0.1614 (1.32×) | 50.070% · 0.1575 (1.29×) | 0.745% · 0.1203 (0.98×) |
+| 32 | Two-piece | 49.171% · 0.1507 (1.23×) | 50.080% · 0.1472 (1.20×) | 0.750% · 0.1227 (1.00×) |
+| 32 | Network | 49.181% · 0.1476 (1.21×) | 50.089% · 0.1442 (1.18×) | 0.730% · 0.1230 (1.00×) |
+| 32 | Per-layout | 49.184% · 0.1476 (1.20×) | 50.091% · 0.1442 (1.18×) | 0.724% · 0.1232 (1.01×) |
+
+**Sampled labels** · Count and average of the x and y sample variances with denominator $n-1$.
+
+| Steps | Schedule | Left n | Left variance | Right n | Right variance | Rare n | Rare variance |
+|---:|:---|---:|---:|---:|---:|---:|---:|
+| 4 | Uniform | 4,806 | 1.2643 (10.32×) | 4,938 | 1.2647 (10.32×) | 256 | 0.7113 (5.81×) |
+| 4 | Quadratic | 4,934 | 0.6580 (5.37×) | 4,978 | 0.6390 (5.22×) | 88 | 0.4403 (3.59×) |
+| 4 | Two-piece | 4,809 | 0.4840 (3.95×) | 4,912 | 0.4749 (3.88×) | 279 | 0.6388 (5.21×) |
+| 4 | Network | 4,816 | 0.4751 (3.88×) | 4,904 | 0.4649 (3.79×) | 280 | 0.6931 (5.66×) |
+| 4 | Per-layout | 4,814 | 0.4732 (3.86×) | 4,914 | 0.4657 (3.80×) | 272 | 0.6590 (5.38×) |
+| 32 | Uniform | 4,937 | 0.2963 (2.42×) | 5,000 | 0.2882 (2.35×) | 63 | 0.1314 (1.07×) |
+| 32 | Quadratic | 4,922 | 0.1618 (1.32×) | 5,002 | 0.1568 (1.28×) | 76 | 0.1226 (1.00×) |
+| 32 | Two-piece | 4,918 | 0.1508 (1.23×) | 5,004 | 0.1468 (1.20×) | 78 | 0.1240 (1.01×) |
+| 32 | Network | 4,921 | 0.1481 (1.21×) | 5,005 | 0.1438 (1.17×) | 74 | 0.1246 (1.02×) |
+| 32 | Per-layout | 4,922 | 0.1482 (1.21×) | 5,005 | 0.1437 (1.17×) | 73 | 0.1258 (1.03×) |
+
+[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s1.2_w0.005.npz)
+
+<a name="separation-12-and-weight-002"></a>
+
+### Separation 1.2 and weight 0.02
+
+[Back to layout table](#layouts)
+
+**4 steps by blob**
+
+![Separate blobs and nearest-mean boundaries at 4 steps, s=1.2, w=0.02](../figures/posterior_blobs/s1.2_w0.02_regions_4.png)
+
+**32 steps by blob**
+
+![Separate blobs and nearest-mean boundaries at 32 steps, s=1.2, w=0.02](../figures/posterior_blobs/s1.2_w0.02_regions_32.png)
+
+**All blobs together**
+
+![Posterior draws for s=1.2, w=0.02](../figures/posterior_blobs/s1.2_w0.02.png)
+
+**EM estimates** · Weight and variance (multiple of target) at the fixed means.
+
+| Steps | Schedule | Left | Right | Rare |
+|---:|:---|:---|:---|:---|
+| 4 | Uniform | 47.679% · 1.2768 (10.42×) | 47.920% · 1.2723 (10.39×) | 4.401% · 0.9959 (8.13×) |
+| 4 | Quadratic | 48.240% · 0.6495 (5.30×) | 48.547% · 0.6454 (5.27×) | 3.213% · 0.7629 (6.23×) |
+| 4 | Two-piece | 46.957% · 0.4881 (3.98×) | 47.013% · 0.4832 (3.94×) | 6.030% · 0.6384 (5.21×) |
+| 4 | Network | 47.138% · 0.4747 (3.88×) | 47.199% · 0.4700 (3.84×) | 5.663% · 0.6453 (5.27×) |
+| 4 | Per-layout | 47.117% · 0.4752 (3.88×) | 47.174% · 0.4704 (3.84×) | 5.710% · 0.6456 (5.27×) |
+| 32 | Uniform | 48.764% · 0.2986 (2.44×) | 48.974% · 0.2962 (2.42×) | 2.261% · 0.2965 (2.42×) |
+| 32 | Quadratic | 48.592% · 0.1605 (1.31×) | 48.695% · 0.1586 (1.29×) | 2.713% · 0.1727 (1.41×) |
+| 32 | Two-piece | 48.606% · 0.1499 (1.22×) | 48.701% · 0.1480 (1.21×) | 2.693% · 0.1591 (1.30×) |
+| 32 | Network | 48.641% · 0.1466 (1.20×) | 48.732% · 0.1448 (1.18×) | 2.627% · 0.1574 (1.28×) |
+| 32 | Per-layout | 48.639% · 0.1467 (1.20×) | 48.731% · 0.1448 (1.18×) | 2.630% · 0.1569 (1.28×) |
+
+**Sampled labels** · Count and average of the x and y sample variances with denominator $n-1$.
+
+| Steps | Schedule | Left n | Left variance | Right n | Right variance | Rare n | Rare variance |
+|---:|:---|---:|---:|---:|---:|---:|---:|
+| 4 | Uniform | 4,688 | 1.2524 (10.22×) | 4,863 | 1.2626 (10.31×) | 449 | 0.9856 (8.05×) |
+| 4 | Quadratic | 4,839 | 0.6482 (5.29×) | 4,832 | 0.6387 (5.21×) | 329 | 0.7085 (5.78×) |
+| 4 | Two-piece | 4,713 | 0.4842 (3.95×) | 4,663 | 0.4680 (3.82×) | 624 | 0.5867 (4.79×) |
+| 4 | Network | 4,719 | 0.4686 (3.83×) | 4,696 | 0.4579 (3.74×) | 585 | 0.5883 (4.80×) |
+| 4 | Per-layout | 4,718 | 0.4693 (3.83×) | 4,690 | 0.4563 (3.73×) | 592 | 0.5915 (4.83×) |
+| 32 | Uniform | 4,875 | 0.2984 (2.44×) | 4,883 | 0.2925 (2.39×) | 242 | 0.2858 (2.33×) |
+| 32 | Quadratic | 4,860 | 0.1607 (1.31×) | 4,859 | 0.1575 (1.29×) | 281 | 0.1726 (1.41×) |
+| 32 | Two-piece | 4,860 | 0.1500 (1.22×) | 4,861 | 0.1469 (1.20×) | 279 | 0.1643 (1.34×) |
+| 32 | Network | 4,862 | 0.1464 (1.19×) | 4,869 | 0.1444 (1.18×) | 269 | 0.1607 (1.31×) |
+| 32 | Per-layout | 4,862 | 0.1464 (1.20×) | 4,869 | 0.1444 (1.18×) | 269 | 0.1603 (1.31×) |
+
+[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s1.2_w0.02.npz)
+
+<a name="separation-12-and-weight-005"></a>
+
+### Separation 1.2 and weight 0.05
+
+[Back to layout table](#layouts)
+
+**4 steps by blob**
+
+![Separate blobs and nearest-mean boundaries at 4 steps, s=1.2, w=0.05](../figures/posterior_blobs/s1.2_w0.05_regions_4.png)
+
+**32 steps by blob**
+
+![Separate blobs and nearest-mean boundaries at 32 steps, s=1.2, w=0.05](../figures/posterior_blobs/s1.2_w0.05_regions_32.png)
+
+**All blobs together**
+
+![Posterior draws for s=1.2, w=0.05](../figures/posterior_blobs/s1.2_w0.05.png)
+
+**EM estimates** · Weight and variance (multiple of target) at the fixed means.
+
+| Steps | Schedule | Left | Right | Rare |
+|---:|:---|:---|:---|:---|
+| 4 | Uniform | 45.664% · 1.2770 (10.42×) | 47.321% · 1.3033 (10.64×) | 7.014% · 0.8389 (6.85×) |
+| 4 | Quadratic | 46.131% · 0.6475 (5.29×) | 47.473% · 0.6592 (5.38×) | 6.396% · 0.6360 (5.19×) |
+| 4 | Two-piece | 44.690% · 0.4870 (3.98×) | 45.828% · 0.4939 (4.03×) | 9.481% · 0.5394 (4.40×) |
+| 4 | Network | 44.959% · 0.4742 (3.87×) | 46.082% · 0.4805 (3.92×) | 8.960% · 0.5416 (4.42×) |
+| 4 | Per-layout | 44.938% · 0.4728 (3.86×) | 46.060% · 0.4791 (3.91×) | 9.003% · 0.5375 (4.39×) |
+| 32 | Uniform | 46.889% · 0.2997 (2.45×) | 47.943% · 0.3019 (2.46×) | 5.168% · 0.2821 (2.30×) |
+| 32 | Quadratic | 46.515% · 0.1600 (1.31×) | 47.608% · 0.1612 (1.32×) | 5.877% · 0.1621 (1.32×) |
+| 32 | Two-piece | 46.520% · 0.1493 (1.22×) | 47.597% · 0.1502 (1.23×) | 5.884% · 0.1477 (1.21×) |
+| 32 | Network | 46.577% · 0.1462 (1.19×) | 47.640% · 0.1469 (1.20×) | 5.783% · 0.1465 (1.20×) |
+| 32 | Per-layout | 46.575% · 0.1462 (1.19×) | 47.637% · 0.1469 (1.20×) | 5.787% · 0.1461 (1.19×) |
+
+**Sampled labels** · Count and average of the x and y sample variances with denominator $n-1$.
+
+| Steps | Schedule | Left n | Left variance | Right n | Right variance | Rare n | Rare variance |
+|---:|:---|---:|---:|---:|---:|---:|---:|
+| 4 | Uniform | 4,541 | 1.2946 (10.57×) | 4,735 | 1.2996 (10.61×) | 724 | 0.8855 (7.23×) |
+| 4 | Quadratic | 4,593 | 0.6516 (5.32×) | 4,750 | 0.6624 (5.41×) | 657 | 0.6754 (5.51×) |
+| 4 | Two-piece | 4,436 | 0.4809 (3.93×) | 4,593 | 0.4973 (4.06×) | 971 | 0.5597 (4.57×) |
+| 4 | Network | 4,466 | 0.4690 (3.83×) | 4,630 | 0.4864 (3.97×) | 904 | 0.5501 (4.49×) |
+| 4 | Per-layout | 4,466 | 0.4678 (3.82×) | 4,627 | 0.4841 (3.95×) | 907 | 0.5439 (4.44×) |
+| 32 | Uniform | 4,692 | 0.3008 (2.46×) | 4,795 | 0.3022 (2.47×) | 513 | 0.2846 (2.32×) |
+| 32 | Quadratic | 4,652 | 0.1603 (1.31×) | 4,772 | 0.1626 (1.33×) | 576 | 0.1637 (1.34×) |
+| 32 | Two-piece | 4,655 | 0.1498 (1.22×) | 4,768 | 0.1508 (1.23×) | 577 | 0.1469 (1.20×) |
+| 32 | Network | 4,660 | 0.1467 (1.20×) | 4,772 | 0.1475 (1.20×) | 568 | 0.1446 (1.18×) |
+| 32 | Per-layout | 4,659 | 0.1466 (1.20×) | 4,773 | 0.1477 (1.21×) | 568 | 0.1443 (1.18×) |
+
+[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s1.2_w0.05.npz)
+
+<a name="separation-12-and-weight-01"></a>
+
+### Separation 1.2 and weight 0.1
+
+[Back to layout table](#layouts)
+
+**4 steps by blob**
+
+![Separate blobs and nearest-mean boundaries at 4 steps, s=1.2, w=0.1](../figures/posterior_blobs/s1.2_w0.1_regions_4.png)
+
+**32 steps by blob**
+
+![Separate blobs and nearest-mean boundaries at 32 steps, s=1.2, w=0.1](../figures/posterior_blobs/s1.2_w0.1_regions_32.png)
+
+**All blobs together**
+
+![Posterior draws for s=1.2, w=0.1](../figures/posterior_blobs/s1.2_w0.1.png)
+
+**EM estimates** · Weight and variance (multiple of target) at the fixed means.
+
+| Steps | Schedule | Left | Right | Rare |
+|---:|:---|:---|:---|:---|
+| 4 | Uniform | 44.322% · 1.2811 (10.46×) | 44.998% · 1.2994 (10.61×) | 10.680% · 1.0486 (8.56×) |
+| 4 | Quadratic | 44.428% · 0.6530 (5.33×) | 44.630% · 0.6595 (5.38×) | 10.942% · 0.6403 (5.23×) |
+| 4 | Two-piece | 43.350% · 0.4926 (4.02×) | 43.127% · 0.4944 (4.04×) | 13.523% · 0.5126 (4.18×) |
+| 4 | Network | 43.585% · 0.4826 (3.94×) | 43.339% · 0.4842 (3.95×) | 13.076% · 0.5194 (4.24×) |
+| 4 | Per-layout | 43.589% · 0.4806 (3.92×) | 43.342% · 0.4821 (3.94×) | 13.069% · 0.5147 (4.20×) |
+| 32 | Uniform | 45.211% · 0.3026 (2.47×) | 44.707% · 0.2973 (2.43×) | 10.083% · 0.2806 (2.29×) |
+| 32 | Quadratic | 44.983% · 0.1628 (1.33×) | 44.326% · 0.1585 (1.29×) | 10.691% · 0.1549 (1.26×) |
+| 32 | Two-piece | 44.980% · 0.1515 (1.24×) | 44.313% · 0.1476 (1.21×) | 10.708% · 0.1416 (1.16×) |
+| 32 | Network | 45.035% · 0.1485 (1.21×) | 44.359% · 0.1446 (1.18×) | 10.606% · 0.1400 (1.14×) |
+| 32 | Per-layout | 45.034% · 0.1484 (1.21×) | 44.358% · 0.1446 (1.18×) | 10.608% · 0.1399 (1.14×) |
+
+**Sampled labels** · Count and average of the x and y sample variances with denominator $n-1$.
+
+| Steps | Schedule | Left n | Left variance | Right n | Right variance | Rare n | Rare variance |
+|---:|:---|---:|---:|---:|---:|---:|---:|
+| 4 | Uniform | 4,447 | 1.2721 (10.38×) | 4,485 | 1.2886 (10.52×) | 1,068 | 1.0667 (8.71×) |
+| 4 | Quadratic | 4,455 | 0.6467 (5.28×) | 4,448 | 0.6534 (5.33×) | 1,097 | 0.6490 (5.30×) |
+| 4 | Two-piece | 4,364 | 0.4873 (3.98×) | 4,285 | 0.4741 (3.87×) | 1,351 | 0.5015 (4.09×) |
+| 4 | Network | 4,383 | 0.4761 (3.89×) | 4,308 | 0.4654 (3.80×) | 1,309 | 0.5058 (4.13×) |
+| 4 | Per-layout | 4,383 | 0.4744 (3.87×) | 4,310 | 0.4656 (3.80×) | 1,307 | 0.4983 (4.07×) |
+| 32 | Uniform | 4,526 | 0.3002 (2.45×) | 4,469 | 0.2952 (2.41×) | 1,005 | 0.2765 (2.26×) |
+| 32 | Quadratic | 4,502 | 0.1634 (1.33×) | 4,430 | 0.1581 (1.29×) | 1,068 | 0.1531 (1.25×) |
+| 32 | Two-piece | 4,495 | 0.1509 (1.23×) | 4,432 | 0.1472 (1.20×) | 1,073 | 0.1397 (1.14×) |
+| 32 | Network | 4,500 | 0.1477 (1.21×) | 4,433 | 0.1439 (1.17×) | 1,067 | 0.1391 (1.14×) |
+| 32 | Per-layout | 4,500 | 0.1477 (1.21×) | 4,433 | 0.1439 (1.17×) | 1,067 | 0.1390 (1.13×) |
+
+[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s1.2_w0.1.npz)
+
+<a name="separation-12-and-weight-02"></a>
+
+### Separation 1.2 and weight 0.2
+
+[Back to layout table](#layouts)
+
+**4 steps by blob**
+
+![Separate blobs and nearest-mean boundaries at 4 steps, s=1.2, w=0.2](../figures/posterior_blobs/s1.2_w0.2_regions_4.png)
+
+**32 steps by blob**
+
+![Separate blobs and nearest-mean boundaries at 32 steps, s=1.2, w=0.2](../figures/posterior_blobs/s1.2_w0.2_regions_32.png)
+
+**All blobs together**
+
+![Posterior draws for s=1.2, w=0.2](../figures/posterior_blobs/s1.2_w0.2.png)
+
+**EM estimates** · Weight and variance (multiple of target) at the fixed means.
+
+| Steps | Schedule | Left | Right | Rare |
+|---:|:---|:---|:---|:---|
+| 4 | Uniform | 39.359% · 1.2501 (10.20×) | 39.933% · 1.2919 (10.55×) | 20.708% · 1.1392 (9.30×) |
+| 4 | Quadratic | 39.558% · 0.6398 (5.22×) | 39.816% · 0.6588 (5.38×) | 20.626% · 0.6493 (5.30×) |
+| 4 | Two-piece | 39.104% · 0.4815 (3.93×) | 39.204% · 0.4963 (4.05×) | 21.692% · 0.5021 (4.10×) |
+| 4 | Network | 39.296% · 0.4787 (3.91×) | 39.381% · 0.4933 (4.03×) | 21.323% · 0.5121 (4.18×) |
+| 4 | Per-layout | 39.221% · 0.4925 (4.02×) | 39.312% · 0.5080 (4.15×) | 21.467% · 0.5358 (4.37×) |
+| 32 | Uniform | 39.703% · 0.2940 (2.40×) | 39.679% · 0.2996 (2.45×) | 20.618% · 0.3020 (2.47×) |
+| 32 | Quadratic | 39.662% · 0.1570 (1.28×) | 39.661% · 0.1610 (1.31×) | 20.677% · 0.1618 (1.32×) |
+| 32 | Two-piece | 39.712% · 0.1461 (1.19×) | 39.696% · 0.1498 (1.22×) | 20.592% · 0.1479 (1.21×) |
+| 32 | Network | 39.758% · 0.1432 (1.17×) | 39.740% · 0.1469 (1.20×) | 20.502% · 0.1457 (1.19×) |
+| 32 | Per-layout | 39.759% · 0.1436 (1.17×) | 39.741% · 0.1473 (1.20×) | 20.500% · 0.1459 (1.19×) |
+
+**Sampled labels** · Count and average of the x and y sample variances with denominator $n-1$.
+
+| Steps | Schedule | Left n | Left variance | Right n | Right variance | Rare n | Rare variance |
+|---:|:---|---:|---:|---:|---:|---:|---:|
+| 4 | Uniform | 3,953 | 1.2411 (10.13×) | 3,949 | 1.3065 (10.67×) | 2,098 | 1.1478 (9.37×) |
+| 4 | Quadratic | 3,961 | 0.6289 (5.13×) | 3,972 | 0.6701 (5.47×) | 2,067 | 0.6402 (5.23×) |
+| 4 | Two-piece | 3,943 | 0.4797 (3.92×) | 3,877 | 0.4832 (3.94×) | 2,180 | 0.4936 (4.03×) |
+| 4 | Network | 3,957 | 0.4758 (3.88×) | 3,914 | 0.4839 (3.95×) | 2,129 | 0.5020 (4.10×) |
+| 4 | Per-layout | 3,953 | 0.4870 (3.98×) | 3,909 | 0.4953 (4.04×) | 2,138 | 0.5190 (4.24×) |
+| 32 | Uniform | 4,000 | 0.2953 (2.41×) | 3,932 | 0.2977 (2.43×) | 2,068 | 0.3001 (2.45×) |
+| 32 | Quadratic | 3,962 | 0.1555 (1.27×) | 3,959 | 0.1602 (1.31×) | 2,079 | 0.1605 (1.31×) |
+| 32 | Two-piece | 3,962 | 0.1448 (1.18×) | 3,967 | 0.1498 (1.22×) | 2,071 | 0.1477 (1.21×) |
+| 32 | Network | 3,964 | 0.1417 (1.16×) | 3,972 | 0.1470 (1.20×) | 2,064 | 0.1458 (1.19×) |
+| 32 | Per-layout | 3,964 | 0.1421 (1.16×) | 3,972 | 0.1474 (1.20×) | 2,064 | 0.1458 (1.19×) |
+
+[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s1.2_w0.2.npz)
+
+<a name="separation-16-and-weight-0005"></a>
+
+### Separation 1.6 and weight 0.005
+
+[Back to layout table](#layouts)
+
+**4 steps by blob**
+
+![Separate blobs and nearest-mean boundaries at 4 steps, s=1.6, w=0.005](../figures/posterior_blobs/s1.6_w0.005_regions_4.png)
+
+**32 steps by blob**
+
+![Separate blobs and nearest-mean boundaries at 32 steps, s=1.6, w=0.005](../figures/posterior_blobs/s1.6_w0.005_regions_32.png)
+
+**All blobs together**
+
+![Posterior draws for s=1.6, w=0.005](../figures/posterior_blobs/s1.6_w0.005.png)
+
+**EM estimates** · Weight and variance (multiple of target) at the fixed means.
+
+| Steps | Schedule | Left | Right | Rare |
+|---:|:---|:---|:---|:---|
+| 4 | Uniform | 48.082% · 1.3326 (10.88×) | 49.357% · 1.3122 (10.71×) | 2.561% · 0.4675 (3.82×) |
+| 4 | Quadratic | 48.625% · 0.6689 (5.46×) | 49.813% · 0.6585 (5.38×) | 1.561% · 0.6203 (5.06×) |
+| 4 | Two-piece | 47.612% · 0.4861 (3.97×) | 48.724% · 0.4774 (3.90×) | 3.664% · 0.4888 (3.99×) |
+| 4 | Network | 47.838% · 0.4695 (3.83×) | 48.995% · 0.4620 (3.77×) | 3.166% · 0.5102 (4.16×) |
+| 4 | Per-layout | 47.824% · 0.4684 (3.82×) | 48.977% · 0.4608 (3.76×) | 3.199% · 0.5049 (4.12×) |
+| 32 | Uniform | 49.003% · 0.3025 (2.47×) | 50.212% · 0.2971 (2.43×) | 0.785% · 0.3859 (3.15×) |
+| 32 | Quadratic | 48.908% · 0.1608 (1.31×) | 50.194% · 0.1588 (1.30×) | 0.899% · 0.2219 (1.81×) |
+| 32 | Two-piece | 48.906% · 0.1510 (1.23×) | 50.205% · 0.1492 (1.22×) | 0.889% · 0.1799 (1.47×) |
+| 32 | Network | 48.942% · 0.1473 (1.20×) | 50.232% · 0.1455 (1.19×) | 0.826% · 0.1829 (1.49×) |
+| 32 | Per-layout | 48.948% · 0.1474 (1.20×) | 50.237% · 0.1456 (1.19×) | 0.815% · 0.1841 (1.50×) |
+
+**Sampled labels** · Count and average of the x and y sample variances with denominator $n-1$.
+
+| Steps | Schedule | Left n | Left variance | Right n | Right variance | Rare n | Rare variance |
+|---:|:---|---:|---:|---:|---:|---:|---:|
+| 4 | Uniform | 4,844 | 1.3309 (10.86×) | 4,892 | 1.2965 (10.58×) | 264 | 0.4745 (3.87×) |
+| 4 | Quadratic | 4,841 | 0.6645 (5.42×) | 4,988 | 0.6560 (5.36×) | 171 | 0.5704 (4.66×) |
+| 4 | Two-piece | 4,746 | 0.4826 (3.94×) | 4,906 | 0.4834 (3.95×) | 348 | 0.4483 (3.66×) |
+| 4 | Network | 4,768 | 0.4645 (3.79×) | 4,928 | 0.4666 (3.81×) | 304 | 0.4777 (3.90×) |
+| 4 | Per-layout | 4,770 | 0.4640 (3.79×) | 4,925 | 0.4652 (3.80×) | 305 | 0.4697 (3.83×) |
+| 32 | Uniform | 4,889 | 0.3000 (2.45×) | 5,030 | 0.2991 (2.44×) | 81 | 0.3819 (3.12×) |
+| 32 | Quadratic | 4,893 | 0.1610 (1.31×) | 5,017 | 0.1584 (1.29×) | 90 | 0.2053 (1.68×) |
+| 32 | Two-piece | 4,892 | 0.1511 (1.23×) | 5,020 | 0.1492 (1.22×) | 88 | 0.1770 (1.44×) |
+| 32 | Network | 4,893 | 0.1471 (1.20×) | 5,022 | 0.1453 (1.19×) | 85 | 0.1896 (1.55×) |
+| 32 | Per-layout | 4,894 | 0.1472 (1.20×) | 5,023 | 0.1455 (1.19×) | 83 | 0.1877 (1.53×) |
+
+[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s1.6_w0.005.npz)
+
+<a name="separation-16-and-weight-002"></a>
+
+### Separation 1.6 and weight 0.02
+
+[Back to layout table](#layouts)
+
+**4 steps by blob**
+
+![Separate blobs and nearest-mean boundaries at 4 steps, s=1.6, w=0.02](../figures/posterior_blobs/s1.6_w0.02_regions_4.png)
+
+**32 steps by blob**
+
+![Separate blobs and nearest-mean boundaries at 32 steps, s=1.6, w=0.02](../figures/posterior_blobs/s1.6_w0.02_regions_32.png)
+
+**All blobs together**
+
+![Posterior draws for s=1.6, w=0.02](../figures/posterior_blobs/s1.6_w0.02.png)
+
+**EM estimates** · Weight and variance (multiple of target) at the fixed means.
+
+| Steps | Schedule | Left | Right | Rare |
+|---:|:---|:---|:---|:---|
+| 4 | Uniform | 48.920% · 1.3019 (10.63×) | 48.713% · 1.3725 (11.20×) | 2.367% · 0.8699 (7.10×) |
+| 4 | Quadratic | 48.484% · 0.6532 (5.33×) | 48.594% · 0.6927 (5.65×) | 2.922% · 0.6457 (5.27×) |
+| 4 | Two-piece | 46.939% · 0.4709 (3.84×) | 47.299% · 0.5079 (4.15×) | 5.761% · 0.4369 (3.57×) |
+| 4 | Network | 47.450% · 0.4646 (3.79×) | 47.757% · 0.4980 (4.07×) | 4.793% · 0.4690 (3.83×) |
+| 4 | Per-layout | 47.413% · 0.4624 (3.77×) | 47.725% · 0.4959 (4.05×) | 4.861% · 0.4650 (3.80×) |
+| 32 | Uniform | 48.934% · 0.2967 (2.42×) | 48.948% · 0.3153 (2.57×) | 2.118% · 0.3493 (2.85×) |
+| 32 | Quadratic | 48.976% · 0.1594 (1.30×) | 48.687% · 0.1650 (1.35×) | 2.337% · 0.1740 (1.42×) |
+| 32 | Two-piece | 48.947% · 0.1491 (1.22×) | 48.682% · 0.1547 (1.26×) | 2.371% · 0.1476 (1.20×) |
+| 32 | Network | 49.012% · 0.1461 (1.19×) | 48.718% · 0.1513 (1.23×) | 2.270% · 0.1511 (1.23×) |
+| 32 | Per-layout | 49.016% · 0.1465 (1.20×) | 48.719% · 0.1517 (1.24×) | 2.265% · 0.1524 (1.24×) |
+
+**Sampled labels** · Count and average of the x and y sample variances with denominator $n-1$.
+
+| Steps | Schedule | Left n | Left variance | Right n | Right variance | Rare n | Rare variance |
+|---:|:---|---:|---:|---:|---:|---:|---:|
+| 4 | Uniform | 4,893 | 1.2979 (10.60×) | 4,874 | 1.3593 (11.10×) | 233 | 0.9515 (7.77×) |
+| 4 | Quadratic | 4,854 | 0.6555 (5.35×) | 4,878 | 0.6970 (5.69×) | 268 | 0.6633 (5.41×) |
+| 4 | Two-piece | 4,688 | 0.4677 (3.82×) | 4,742 | 0.5106 (4.17×) | 570 | 0.4206 (3.43×) |
+| 4 | Network | 4,742 | 0.4622 (3.77×) | 4,786 | 0.5008 (4.09×) | 472 | 0.4597 (3.75×) |
+| 4 | Per-layout | 4,739 | 0.4603 (3.76×) | 4,780 | 0.4969 (4.06×) | 481 | 0.4556 (3.72×) |
+| 32 | Uniform | 4,890 | 0.2960 (2.42×) | 4,900 | 0.3158 (2.58×) | 210 | 0.3210 (2.62×) |
+| 32 | Quadratic | 4,900 | 0.1600 (1.31×) | 4,872 | 0.1656 (1.35×) | 228 | 0.1610 (1.31×) |
+| 32 | Two-piece | 4,894 | 0.1489 (1.22×) | 4,869 | 0.1548 (1.26×) | 237 | 0.1475 (1.20×) |
+| 32 | Network | 4,902 | 0.1462 (1.19×) | 4,872 | 0.1512 (1.23×) | 226 | 0.1503 (1.23×) |
+| 32 | Per-layout | 4,903 | 0.1467 (1.20×) | 4,872 | 0.1516 (1.24×) | 225 | 0.1482 (1.21×) |
+
+[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s1.6_w0.02.npz)
+
+<a name="separation-16-and-weight-005"></a>
+
+### Separation 1.6 and weight 0.05
+
+[Back to layout table](#layouts)
+
+**4 steps by blob**
+
+![Separate blobs and nearest-mean boundaries at 4 steps, s=1.6, w=0.05](../figures/posterior_blobs/s1.6_w0.05_regions_4.png)
+
+**32 steps by blob**
+
+![Separate blobs and nearest-mean boundaries at 32 steps, s=1.6, w=0.05](../figures/posterior_blobs/s1.6_w0.05_regions_32.png)
+
+**All blobs together**
+
+![Posterior draws for s=1.6, w=0.05](../figures/posterior_blobs/s1.6_w0.05.png)
+
+**EM estimates** · Weight and variance (multiple of target) at the fixed means.
+
+| Steps | Schedule | Left | Right | Rare |
+|---:|:---|:---|:---|:---|
+| 4 | Uniform | 47.632% · 1.3340 (10.89×) | 46.203% · 1.2954 (10.57×) | 6.165% · 0.8673 (7.08×) |
+| 4 | Quadratic | 47.035% · 0.6731 (5.49×) | 45.995% · 0.6535 (5.33×) | 6.970% · 0.6183 (5.05×) |
+| 4 | Two-piece | 45.388% · 0.4867 (3.97×) | 44.713% · 0.4774 (3.90×) | 9.899% · 0.4156 (3.39×) |
+| 4 | Network | 46.010% · 0.4883 (3.99×) | 45.337% · 0.4788 (3.91×) | 8.653% · 0.4601 (3.76×) |
+| 4 | Per-layout | 46.031% · 0.4898 (4.00×) | 45.355% · 0.4802 (3.92×) | 8.614% · 0.4621 (3.77×) |
+| 32 | Uniform | 47.399% · 0.3054 (2.49×) | 46.771% · 0.3019 (2.46×) | 5.830% · 0.3629 (2.96×) |
+| 32 | Quadratic | 47.346% · 0.1611 (1.32×) | 46.807% · 0.1593 (1.30×) | 5.846% · 0.1727 (1.41×) |
+| 32 | Two-piece | 47.304% · 0.1508 (1.23×) | 46.783% · 0.1488 (1.21×) | 5.913% · 0.1501 (1.23×) |
+| 32 | Network | 47.399% · 0.1483 (1.21×) | 46.863% · 0.1466 (1.20×) | 5.738% · 0.1539 (1.26×) |
+| 32 | Per-layout | 47.402% · 0.1491 (1.22×) | 46.866% · 0.1473 (1.20×) | 5.732% · 0.1557 (1.27×) |
+
+**Sampled labels** · Count and average of the x and y sample variances with denominator $n-1$.
+
+| Steps | Schedule | Left n | Left variance | Right n | Right variance | Rare n | Rare variance |
+|---:|:---|---:|---:|---:|---:|---:|---:|
+| 4 | Uniform | 4,773 | 1.3239 (10.81×) | 4,619 | 1.2868 (10.50×) | 608 | 0.8175 (6.67×) |
+| 4 | Quadratic | 4,684 | 0.6706 (5.47×) | 4,634 | 0.6599 (5.39×) | 682 | 0.5891 (4.81×) |
+| 4 | Two-piece | 4,534 | 0.4807 (3.92×) | 4,495 | 0.4777 (3.90×) | 971 | 0.3789 (3.09×) |
+| 4 | Network | 4,595 | 0.4825 (3.94×) | 4,570 | 0.4822 (3.94×) | 835 | 0.4289 (3.50×) |
+| 4 | Per-layout | 4,597 | 0.4841 (3.95×) | 4,571 | 0.4825 (3.94×) | 832 | 0.4312 (3.52×) |
+| 32 | Uniform | 4,744 | 0.3055 (2.49×) | 4,687 | 0.3028 (2.47×) | 569 | 0.3230 (2.64×) |
+| 32 | Quadratic | 4,731 | 0.1603 (1.31×) | 4,684 | 0.1599 (1.31×) | 585 | 0.1705 (1.39×) |
+| 32 | Two-piece | 4,727 | 0.1500 (1.22×) | 4,680 | 0.1490 (1.22×) | 593 | 0.1493 (1.22×) |
+| 32 | Network | 4,736 | 0.1476 (1.20×) | 4,687 | 0.1467 (1.20×) | 577 | 0.1549 (1.26×) |
+| 32 | Per-layout | 4,736 | 0.1482 (1.21×) | 4,688 | 0.1476 (1.20×) | 576 | 0.1567 (1.28×) |
+
+[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s1.6_w0.05.npz)
+
+<a name="separation-16-and-weight-01"></a>
+
+### Separation 1.6 and weight 0.1
+
+[Back to layout table](#layouts)
+
+**4 steps by blob**
+
+![Separate blobs and nearest-mean boundaries at 4 steps, s=1.6, w=0.1](../figures/posterior_blobs/s1.6_w0.1_regions_4.png)
+
+**32 steps by blob**
+
+![Separate blobs and nearest-mean boundaries at 32 steps, s=1.6, w=0.1](../figures/posterior_blobs/s1.6_w0.1_regions_32.png)
+
+**All blobs together**
+
+![Posterior draws for s=1.6, w=0.1](../figures/posterior_blobs/s1.6_w0.1.png)
+
+**EM estimates** · Weight and variance (multiple of target) at the fixed means.
+
+| Steps | Schedule | Left | Right | Rare |
+|---:|:---|:---|:---|:---|
+| 4 | Uniform | 45.519% · 1.3330 (10.88×) | 43.808% · 1.3128 (10.72×) | 10.673% · 1.0715 (8.75×) |
+| 4 | Quadratic | 44.934% · 0.6723 (5.49×) | 43.227% · 0.6554 (5.35×) | 11.840% · 0.6372 (5.20×) |
+| 4 | Two-piece | 43.582% · 0.4888 (3.99×) | 42.015% · 0.4748 (3.88×) | 14.403% · 0.4352 (3.55×) |
+| 4 | Network | 44.159% · 0.4960 (4.05×) | 42.546% · 0.4822 (3.94×) | 13.295% · 0.4809 (3.93×) |
+| 4 | Per-layout | 44.279% · 0.5072 (4.14×) | 42.655% · 0.4932 (4.03×) | 13.066% · 0.4928 (4.02×) |
+| 32 | Uniform | 45.361% · 0.3068 (2.50×) | 43.785% · 0.2993 (2.44×) | 10.854% · 0.3554 (2.90×) |
+| 32 | Quadratic | 45.380% · 0.1618 (1.32×) | 43.905% · 0.1596 (1.30×) | 10.714% · 0.1711 (1.40×) |
+| 32 | Two-piece | 45.356% · 0.1511 (1.23×) | 43.885% · 0.1493 (1.22×) | 10.759% · 0.1503 (1.23×) |
+| 32 | Network | 45.429% · 0.1490 (1.22×) | 43.994% · 0.1476 (1.20×) | 10.577% · 0.1524 (1.24×) |
+| 32 | Per-layout | 45.425% · 0.1491 (1.22×) | 43.991% · 0.1477 (1.21×) | 10.584% · 0.1525 (1.25×) |
+
+**Sampled labels** · Count and average of the x and y sample variances with denominator $n-1$.
+
+| Steps | Schedule | Left n | Left variance | Right n | Right variance | Rare n | Rare variance |
+|---:|:---|---:|---:|---:|---:|---:|---:|
+| 4 | Uniform | 4,531 | 1.3435 (10.97×) | 4,372 | 1.3368 (10.91×) | 1,097 | 1.0466 (8.54×) |
+| 4 | Quadratic | 4,486 | 0.6735 (5.50×) | 4,306 | 0.6508 (5.31×) | 1,208 | 0.6319 (5.16×) |
+| 4 | Two-piece | 4,349 | 0.4798 (3.92×) | 4,185 | 0.4670 (3.81×) | 1,466 | 0.4403 (3.59×) |
+| 4 | Network | 4,394 | 0.4872 (3.98×) | 4,240 | 0.4793 (3.91×) | 1,366 | 0.4914 (4.01×) |
+| 4 | Per-layout | 4,405 | 0.5001 (4.08×) | 4,251 | 0.4931 (4.03×) | 1,344 | 0.5070 (4.14×) |
+| 32 | Uniform | 4,536 | 0.3069 (2.50×) | 4,369 | 0.2991 (2.44×) | 1,095 | 0.3428 (2.80×) |
+| 32 | Quadratic | 4,537 | 0.1615 (1.32×) | 4,390 | 0.1595 (1.30×) | 1,073 | 0.1694 (1.38×) |
+| 32 | Two-piece | 4,535 | 0.1509 (1.23×) | 4,386 | 0.1491 (1.22×) | 1,079 | 0.1512 (1.23×) |
+| 32 | Network | 4,542 | 0.1487 (1.21×) | 4,400 | 0.1477 (1.21×) | 1,058 | 0.1523 (1.24×) |
+| 32 | Per-layout | 4,542 | 0.1489 (1.22×) | 4,400 | 0.1478 (1.21×) | 1,058 | 0.1518 (1.24×) |
+
+[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s1.6_w0.1.npz)
+
+<a name="separation-16-and-weight-02"></a>
+
+### Separation 1.6 and weight 0.2
+
+[Back to layout table](#layouts)
+
+**4 steps by blob**
+
+![Separate blobs and nearest-mean boundaries at 4 steps, s=1.6, w=0.2](../figures/posterior_blobs/s1.6_w0.2_regions_4.png)
+
+**32 steps by blob**
+
+![Separate blobs and nearest-mean boundaries at 32 steps, s=1.6, w=0.2](../figures/posterior_blobs/s1.6_w0.2_regions_32.png)
+
+**All blobs together**
+
+![Posterior draws for s=1.6, w=0.2](../figures/posterior_blobs/s1.6_w0.2.png)
+
+**EM estimates** · Weight and variance (multiple of target) at the fixed means.
+
+| Steps | Schedule | Left | Right | Rare |
+|---:|:---|:---|:---|:---|
+| 4 | Uniform | 38.251% · 1.3430 (10.96×) | 41.337% · 1.2466 (10.18×) | 20.412% · 1.2080 (9.86×) |
+| 4 | Quadratic | 38.220% · 0.6766 (5.52×) | 41.007% · 0.6328 (5.17×) | 20.774% · 0.6556 (5.35×) |
+| 4 | Two-piece | 37.700% · 0.4869 (3.97×) | 40.516% · 0.4575 (3.74×) | 21.783% · 0.4410 (3.60×) |
+| 4 | Network | 37.990% · 0.5013 (4.09×) | 40.796% · 0.4711 (3.85×) | 21.213% · 0.4839 (3.95×) |
+| 4 | Per-layout | 37.957% · 0.4980 (4.07×) | 40.768% · 0.4682 (3.82×) | 21.275% · 0.4807 (3.92×) |
+| 32 | Uniform | 38.283% · 0.3111 (2.54×) | 41.074% · 0.2903 (2.37×) | 20.643% · 0.3482 (2.84×) |
+| 32 | Quadratic | 38.390% · 0.1631 (1.33×) | 41.362% · 0.1535 (1.25×) | 20.248% · 0.1696 (1.38×) |
+| 32 | Two-piece | 38.407% · 0.1519 (1.24×) | 41.378% · 0.1429 (1.17×) | 20.215% · 0.1509 (1.23×) |
+| 32 | Network | 38.468% · 0.1500 (1.22×) | 41.423% · 0.1410 (1.15×) | 20.109% · 0.1522 (1.24×) |
+| 32 | Per-layout | 38.471% · 0.1509 (1.23×) | 41.426% · 0.1419 (1.16×) | 20.104% · 0.1538 (1.26×) |
+
+**Sampled labels** · Count and average of the x and y sample variances with denominator $n-1$.
+
+| Steps | Schedule | Left n | Left variance | Right n | Right variance | Rare n | Rare variance |
+|---:|:---|---:|---:|---:|---:|---:|---:|
+| 4 | Uniform | 3,843 | 1.3401 (10.94×) | 4,099 | 1.2442 (10.16×) | 2,058 | 1.1877 (9.70×) |
+| 4 | Quadratic | 3,837 | 0.6797 (5.55×) | 4,060 | 0.6272 (5.12×) | 2,103 | 0.6660 (5.44×) |
+| 4 | Two-piece | 3,769 | 0.4861 (3.97×) | 4,043 | 0.4542 (3.71×) | 2,188 | 0.4447 (3.63×) |
+| 4 | Network | 3,802 | 0.4997 (4.08×) | 4,078 | 0.4714 (3.85×) | 2,120 | 0.4920 (4.02×) |
+| 4 | Per-layout | 3,790 | 0.4939 (4.03×) | 4,080 | 0.4717 (3.85×) | 2,130 | 0.4875 (3.98×) |
+| 32 | Uniform | 3,834 | 0.3100 (2.53×) | 4,103 | 0.2878 (2.35×) | 2,063 | 0.3463 (2.83×) |
+| 32 | Quadratic | 3,845 | 0.1642 (1.34×) | 4,139 | 0.1540 (1.26×) | 2,016 | 0.1678 (1.37×) |
+| 32 | Two-piece | 3,845 | 0.1525 (1.25×) | 4,139 | 0.1432 (1.17×) | 2,016 | 0.1496 (1.22×) |
+| 32 | Network | 3,851 | 0.1505 (1.23×) | 4,144 | 0.1413 (1.15×) | 2,005 | 0.1506 (1.23×) |
+| 32 | Per-layout | 3,851 | 0.1514 (1.24×) | 4,144 | 0.1421 (1.16×) | 2,005 | 0.1522 (1.24×) |
+
+[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s1.6_w0.2.npz)
 
 <a name="separation-20-and-weight-0005"></a>
 
@@ -905,255 +1908,505 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 
 [Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s2.0_w0.2.npz)
 
-<a name="separation-30-and-weight-0005"></a>
+<a name="separation-24-and-weight-0005"></a>
 
-### Separation 3.0 and weight 0.005
-
-[Back to layout table](#layouts)
-
-**4 steps by blob**
-
-![Separate blobs and nearest-mean boundaries at 4 steps, s=3.0, w=0.005](../figures/posterior_blobs/s3.0_w0.005_regions_4.png)
-
-**32 steps by blob**
-
-![Separate blobs and nearest-mean boundaries at 32 steps, s=3.0, w=0.005](../figures/posterior_blobs/s3.0_w0.005_regions_32.png)
-
-**All blobs together**
-
-![Posterior draws for s=3.0, w=0.005](../figures/posterior_blobs/s3.0_w0.005.png)
-
-**EM estimates** · Weight and variance (multiple of target) at the fixed means.
-
-| Steps | Schedule | Left | Right | Rare |
-|---:|:---|:---|:---|:---|
-| 4 | Uniform | 50.113% · 1.5641 (12.77×) | 49.513% · 1.5692 (12.81×) | 0.374% · 0.9910 (8.09×) |
-| 4 | Quadratic | 49.551% · 0.7413 (6.05×) | 48.675% · 0.7303 (5.96×) | 1.775% · 1.0594 (8.65×) |
-| 4 | Two-piece | 48.817% · 0.5595 (4.57×) | 48.030% · 0.5559 (4.54×) | 3.153% · 0.4955 (4.05×) |
-| 4 | Network | 49.505% · 0.6412 (5.23×) | 48.608% · 0.6303 (5.15×) | 1.887% · 1.0736 (8.76×) |
-| 4 | Per-layout | 49.547% · 0.6698 (5.47×) | 48.662% · 0.6593 (5.38×) | 1.791% · 1.1696 (9.55×) |
-| 32 | Uniform | 49.931% · 0.2790 (2.28×) | 49.197% · 0.2784 (2.27×) | 0.872% · 1.4928 (12.19×) |
-| 32 | Quadratic | 50.050% · 0.1609 (1.31×) | 49.330% · 0.1610 (1.31×) | 0.620% · 0.2400 (1.96×) |
-| 32 | Two-piece | 50.040% · 0.1558 (1.27×) | 49.290% · 0.1553 (1.27×) | 0.670% · 0.1761 (1.44×) |
-| 32 | Network | 50.080% · 0.1747 (1.43×) | 49.349% · 0.1747 (1.43×) | 0.571% · 0.2519 (2.06×) |
-| 32 | Per-layout | 50.060% · 0.1617 (1.32×) | 49.340% · 0.1619 (1.32×) | 0.600% · 0.2276 (1.86×) |
-
-**Sampled labels** · Count and average of the x and y sample variances with denominator $n-1$.
-
-| Steps | Schedule | Left n | Left variance | Right n | Right variance | Rare n | Rare variance |
-|---:|:---|---:|---:|---:|---:|---:|---:|
-| 4 | Uniform | 5,015 | 1.5552 (12.70×) | 4,953 | 1.5587 (12.72×) | 32 | 0.7711 (6.29×) |
-| 4 | Quadratic | 4,961 | 0.7434 (6.07×) | 4,863 | 0.7246 (5.92×) | 176 | 0.8403 (6.86×) |
-| 4 | Two-piece | 4,886 | 0.5617 (4.58×) | 4,804 | 0.5540 (4.52×) | 310 | 0.4319 (3.53×) |
-| 4 | Network | 4,947 | 0.6378 (5.21×) | 4,859 | 0.6270 (5.12×) | 194 | 0.9099 (7.43×) |
-| 4 | Per-layout | 4,955 | 0.6682 (5.45×) | 4,868 | 0.6591 (5.38×) | 177 | 0.9535 (7.78×) |
-| 32 | Uniform | 4,994 | 0.2790 (2.28×) | 4,919 | 0.2779 (2.27×) | 87 | 1.1239 (9.17×) |
-| 32 | Quadratic | 5,005 | 0.1610 (1.31×) | 4,933 | 0.1610 (1.31×) | 62 | 0.2340 (1.91×) |
-| 32 | Two-piece | 5,004 | 0.1558 (1.27×) | 4,929 | 0.1552 (1.27×) | 67 | 0.1732 (1.41×) |
-| 32 | Network | 5,008 | 0.1748 (1.43×) | 4,935 | 0.1747 (1.43×) | 57 | 0.2469 (2.02×) |
-| 32 | Per-layout | 5,006 | 0.1617 (1.32×) | 4,934 | 0.1619 (1.32×) | 60 | 0.2266 (1.85×) |
-
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s3.0_w0.005.npz)
-
-<a name="separation-30-and-weight-002"></a>
-
-### Separation 3.0 and weight 0.02
+### Separation 2.4 and weight 0.005
 
 [Back to layout table](#layouts)
 
 **4 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 4 steps, s=3.0, w=0.02](../figures/posterior_blobs/s3.0_w0.02_regions_4.png)
+![Separate blobs and nearest-mean boundaries at 4 steps, s=2.4, w=0.005](../figures/posterior_blobs/s2.4_w0.005_regions_4.png)
 
 **32 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 32 steps, s=3.0, w=0.02](../figures/posterior_blobs/s3.0_w0.02_regions_32.png)
+![Separate blobs and nearest-mean boundaries at 32 steps, s=2.4, w=0.005](../figures/posterior_blobs/s2.4_w0.005_regions_32.png)
 
 **All blobs together**
 
-![Posterior draws for s=3.0, w=0.02](../figures/posterior_blobs/s3.0_w0.02.png)
+![Posterior draws for s=2.4, w=0.005](../figures/posterior_blobs/s2.4_w0.005.png)
 
 **EM estimates** · Weight and variance (multiple of target) at the fixed means.
 
 | Steps | Schedule | Left | Right | Rare |
 |---:|:---|:---|:---|:---|
-| 4 | Uniform | 49.666% · 1.5761 (12.87×) | 48.140% · 1.5585 (12.72×) | 2.193% · 1.5457 (12.62×) |
-| 4 | Quadratic | 48.401% · 0.7319 (5.98×) | 46.949% · 0.7163 (5.85×) | 4.649% · 1.0144 (8.28×) |
-| 4 | Two-piece | 47.546% · 0.5502 (4.49×) | 46.229% · 0.5412 (4.42×) | 6.225% · 0.5149 (4.20×) |
-| 4 | Network | 48.492% · 0.7066 (5.77×) | 46.991% · 0.6900 (5.63×) | 4.517% · 1.0770 (8.79×) |
-| 4 | Per-layout | 48.521% · 0.7247 (5.92×) | 47.013% · 0.7079 (5.78×) | 4.466% · 1.1153 (9.10×) |
-| 32 | Uniform | 49.313% · 0.2799 (2.28×) | 47.817% · 0.2767 (2.26×) | 2.869% · 0.8705 (7.11×) |
-| 32 | Quadratic | 49.550% · 0.1623 (1.32×) | 48.010% · 0.1609 (1.31×) | 2.440% · 0.1981 (1.62×) |
-| 32 | Two-piece | 49.440% · 0.1557 (1.27×) | 47.910% · 0.1540 (1.26×) | 2.650% · 0.1897 (1.55×) |
-| 32 | Network | 49.577% · 0.1814 (1.48×) | 48.029% · 0.1797 (1.47×) | 2.394% · 0.2361 (1.93×) |
-| 32 | Per-layout | 49.579% · 0.1909 (1.56×) | 48.020% · 0.1886 (1.54×) | 2.401% · 0.2690 (2.20×) |
+| 4 | Uniform | 49.307% · 1.4755 (12.04×) | 50.065% · 1.4717 (12.01×) | 0.628% · 0.6567 (5.36×) |
+| 4 | Quadratic | 48.817% · 0.7157 (5.84×) | 49.650% · 0.7184 (5.86×) | 1.533% · 0.7322 (5.98×) |
+| 4 | Two-piece | 47.969% · 0.5276 (4.31×) | 48.628% · 0.5259 (4.29×) | 3.403% · 0.4327 (3.53×) |
+| 4 | Network | 48.527% · 0.5422 (4.43×) | 49.316% · 0.5425 (4.43×) | 2.157% · 0.5873 (4.79×) |
+| 4 | Per-layout | 48.549% · 0.5484 (4.48×) | 49.339% · 0.5487 (4.48×) | 2.111% · 0.6012 (4.91×) |
+| 32 | Uniform | 48.758% · 0.2777 (2.27×) | 49.667% · 0.2791 (2.28×) | 1.575% · 2.0043 (16.36×) |
+| 32 | Quadratic | 49.209% · 0.1611 (1.31×) | 50.150% · 0.1620 (1.32×) | 0.641% · 0.1904 (1.55×) |
+| 32 | Two-piece | 49.180% · 0.1538 (1.26×) | 50.100% · 0.1544 (1.26×) | 0.720% · 0.1710 (1.40×) |
+| 32 | Network | 49.230% · 0.1560 (1.27×) | 50.150% · 0.1564 (1.28×) | 0.620% · 0.1836 (1.50×) |
+| 32 | Per-layout | 49.230% · 0.1572 (1.28×) | 50.150% · 0.1577 (1.29×) | 0.620% · 0.1978 (1.62×) |
 
 **Sampled labels** · Count and average of the x and y sample variances with denominator $n-1$.
 
 | Steps | Schedule | Left n | Left variance | Right n | Right variance | Rare n | Rare variance |
 |---:|:---|---:|---:|---:|---:|---:|---:|
-| 4 | Uniform | 4,958 | 1.5560 (12.70×) | 4,834 | 1.5639 (12.77×) | 208 | 1.5707 (12.82×) |
-| 4 | Quadratic | 4,842 | 0.7280 (5.94×) | 4,692 | 0.7130 (5.82×) | 466 | 0.8950 (7.31×) |
-| 4 | Two-piece | 4,752 | 0.5470 (4.47×) | 4,622 | 0.5414 (4.42×) | 626 | 0.4913 (4.01×) |
-| 4 | Network | 4,857 | 0.7068 (5.77×) | 4,699 | 0.6883 (5.62×) | 444 | 0.9563 (7.81×) |
-| 4 | Per-layout | 4,856 | 0.7219 (5.89×) | 4,703 | 0.7079 (5.78×) | 441 | 0.9955 (8.13×) |
-| 32 | Uniform | 4,930 | 0.2791 (2.28×) | 4,778 | 0.2754 (2.25×) | 292 | 0.7911 (6.46×) |
-| 32 | Quadratic | 4,955 | 0.1623 (1.32×) | 4,801 | 0.1609 (1.31×) | 244 | 0.1945 (1.59×) |
-| 32 | Two-piece | 4,944 | 0.1556 (1.27×) | 4,791 | 0.1540 (1.26×) | 265 | 0.1857 (1.52×) |
-| 32 | Network | 4,958 | 0.1814 (1.48×) | 4,803 | 0.1798 (1.47×) | 239 | 0.2284 (1.86×) |
-| 32 | Per-layout | 4,958 | 0.1909 (1.56×) | 4,802 | 0.1886 (1.54×) | 240 | 0.2623 (2.14×) |
+| 4 | Uniform | 4,940 | 1.4606 (11.92×) | 5,001 | 1.4471 (11.81×) | 59 | 0.6928 (5.66×) |
+| 4 | Quadratic | 4,881 | 0.7120 (5.81×) | 4,970 | 0.7147 (5.83×) | 149 | 0.7265 (5.93×) |
+| 4 | Two-piece | 4,793 | 0.5253 (4.29×) | 4,861 | 0.5232 (4.27×) | 346 | 0.4401 (3.59×) |
+| 4 | Network | 4,852 | 0.5415 (4.42×) | 4,929 | 0.5397 (4.41×) | 219 | 0.6128 (5.00×) |
+| 4 | Per-layout | 4,853 | 0.5468 (4.46×) | 4,932 | 0.5462 (4.46×) | 215 | 0.6254 (5.11×) |
+| 32 | Uniform | 4,875 | 0.2772 (2.26×) | 4,956 | 0.2775 (2.27×) | 169 | 1.1443 (9.34×) |
+| 32 | Quadratic | 4,921 | 0.1611 (1.32×) | 5,015 | 0.1620 (1.32×) | 64 | 0.1854 (1.51×) |
+| 32 | Two-piece | 4,918 | 0.1538 (1.26×) | 5,010 | 0.1543 (1.26×) | 72 | 0.1689 (1.38×) |
+| 32 | Network | 4,923 | 0.1560 (1.27×) | 5,015 | 0.1563 (1.28×) | 62 | 0.1843 (1.50×) |
+| 32 | Per-layout | 4,923 | 0.1573 (1.28×) | 5,015 | 0.1576 (1.29×) | 62 | 0.1979 (1.62×) |
 
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s3.0_w0.02.npz)
+[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s2.4_w0.005.npz)
 
-<a name="separation-30-and-weight-005"></a>
+<a name="separation-24-and-weight-002"></a>
 
-### Separation 3.0 and weight 0.05
+### Separation 2.4 and weight 0.02
 
 [Back to layout table](#layouts)
 
 **4 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 4 steps, s=3.0, w=0.05](../figures/posterior_blobs/s3.0_w0.05_regions_4.png)
+![Separate blobs and nearest-mean boundaries at 4 steps, s=2.4, w=0.02](../figures/posterior_blobs/s2.4_w0.02_regions_4.png)
 
 **32 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 32 steps, s=3.0, w=0.05](../figures/posterior_blobs/s3.0_w0.05_regions_32.png)
+![Separate blobs and nearest-mean boundaries at 32 steps, s=2.4, w=0.02](../figures/posterior_blobs/s2.4_w0.02_regions_32.png)
 
 **All blobs together**
 
-![Posterior draws for s=3.0, w=0.05](../figures/posterior_blobs/s3.0_w0.05.png)
+![Posterior draws for s=2.4, w=0.02](../figures/posterior_blobs/s2.4_w0.02.png)
 
 **EM estimates** · Weight and variance (multiple of target) at the fixed means.
 
 | Steps | Schedule | Left | Right | Rare |
 |---:|:---|:---|:---|:---|
-| 4 | Uniform | 47.440% · 1.5762 (12.87×) | 47.880% · 1.5627 (12.76×) | 4.681% · 1.4371 (11.73×) |
-| 4 | Quadratic | 46.151% · 0.7331 (5.98×) | 46.575% · 0.7272 (5.94×) | 7.273% · 0.8748 (7.14×) |
-| 4 | Two-piece | 45.343% · 0.5494 (4.48×) | 45.779% · 0.5456 (4.45×) | 8.878% · 0.5016 (4.09×) |
-| 4 | Network | 46.307% · 0.7510 (6.13×) | 46.714% · 0.7450 (6.08×) | 6.979% · 0.9509 (7.76×) |
-| 4 | Per-layout | 46.283% · 0.7399 (6.04×) | 46.694% · 0.7343 (5.99×) | 7.023% · 0.9361 (7.64×) |
-| 32 | Uniform | 47.191% · 0.2860 (2.33×) | 47.586% · 0.2837 (2.32×) | 5.223% · 0.4420 (3.61×) |
-| 32 | Quadratic | 47.290% · 0.1615 (1.32×) | 47.680% · 0.1599 (1.31×) | 5.030% · 0.1671 (1.36×) |
-| 32 | Two-piece | 47.180% · 0.1548 (1.26×) | 47.600% · 0.1539 (1.26×) | 5.220% · 0.1555 (1.27×) |
-| 32 | Network | 47.309% · 0.1822 (1.49×) | 47.702% · 0.1802 (1.47×) | 4.989% · 0.1977 (1.61×) |
-| 32 | Per-layout | 47.298% · 0.1702 (1.39×) | 47.700% · 0.1687 (1.38×) | 5.002% · 0.1765 (1.44×) |
+| 4 | Uniform | 50.372% · 1.4734 (12.03×) | 47.536% · 1.4654 (11.96×) | 2.092% · 0.9782 (7.99×) |
+| 4 | Quadratic | 49.606% · 0.7177 (5.86×) | 46.432% · 0.6969 (5.69×) | 3.962% · 0.6851 (5.59×) |
+| 4 | Two-piece | 48.408% · 0.5201 (4.25×) | 45.428% · 0.5132 (4.19×) | 6.164% · 0.4204 (3.43×) |
+| 4 | Network | 49.352% · 0.5853 (4.78×) | 46.252% · 0.5715 (4.67×) | 4.396% · 0.6070 (4.95×) |
+| 4 | Per-layout | 49.354% · 0.5863 (4.79×) | 46.253% · 0.5724 (4.67×) | 4.393% · 0.6095 (4.98×) |
+| 32 | Uniform | 49.944% · 0.2807 (2.29×) | 46.978% · 0.2812 (2.30×) | 3.078% · 0.7111 (5.80×) |
+| 32 | Quadratic | 50.223% · 0.1590 (1.30×) | 47.310% · 0.1590 (1.30×) | 2.467% · 0.1753 (1.43×) |
+| 32 | Two-piece | 50.169% · 0.1521 (1.24×) | 47.250% · 0.1520 (1.24×) | 2.581% · 0.1522 (1.24×) |
+| 32 | Network | 50.270% · 0.1578 (1.29×) | 47.317% · 0.1574 (1.28×) | 2.413% · 0.1647 (1.34×) |
+| 32 | Per-layout | 50.270% · 0.1591 (1.30×) | 47.312% · 0.1584 (1.29×) | 2.418% · 0.1723 (1.41×) |
 
 **Sampled labels** · Count and average of the x and y sample variances with denominator $n-1$.
 
 | Steps | Schedule | Left n | Left variance | Right n | Right variance | Rare n | Rare variance |
 |---:|:---|---:|---:|---:|---:|---:|---:|
-| 4 | Uniform | 4,727 | 1.5458 (12.62×) | 4,791 | 1.5425 (12.59×) | 482 | 1.3626 (11.12×) |
-| 4 | Quadratic | 4,615 | 0.7276 (5.94×) | 4,657 | 0.7233 (5.90×) | 728 | 0.8064 (6.58×) |
-| 4 | Two-piece | 4,534 | 0.5474 (4.47×) | 4,576 | 0.5422 (4.43×) | 890 | 0.4787 (3.91×) |
-| 4 | Network | 4,628 | 0.7445 (6.08×) | 4,669 | 0.7406 (6.05×) | 703 | 0.8968 (7.32×) |
-| 4 | Per-layout | 4,626 | 0.7339 (5.99×) | 4,664 | 0.7281 (5.94×) | 710 | 0.8787 (7.17×) |
-| 32 | Uniform | 4,719 | 0.2857 (2.33×) | 4,756 | 0.2824 (2.31×) | 525 | 0.4339 (3.54×) |
-| 32 | Quadratic | 4,729 | 0.1614 (1.32×) | 4,768 | 0.1599 (1.31×) | 503 | 0.1665 (1.36×) |
-| 32 | Two-piece | 4,718 | 0.1547 (1.26×) | 4,760 | 0.1539 (1.26×) | 522 | 0.1550 (1.27×) |
-| 32 | Network | 4,731 | 0.1822 (1.49×) | 4,770 | 0.1801 (1.47×) | 499 | 0.1973 (1.61×) |
-| 32 | Per-layout | 4,730 | 0.1703 (1.39×) | 4,770 | 0.1687 (1.38×) | 500 | 0.1753 (1.43×) |
+| 4 | Uniform | 5,026 | 1.4561 (11.89×) | 4,752 | 1.4590 (11.91×) | 222 | 0.9944 (8.12×) |
+| 4 | Quadratic | 4,960 | 0.7138 (5.83×) | 4,642 | 0.6933 (5.66×) | 398 | 0.6758 (5.52×) |
+| 4 | Two-piece | 4,844 | 0.5212 (4.25×) | 4,536 | 0.5087 (4.15×) | 620 | 0.4340 (3.54×) |
+| 4 | Network | 4,924 | 0.5796 (4.73×) | 4,639 | 0.5772 (4.71×) | 437 | 0.6055 (4.94×) |
+| 4 | Per-layout | 4,924 | 0.5805 (4.74×) | 4,639 | 0.5792 (4.73×) | 437 | 0.6099 (4.98×) |
+| 32 | Uniform | 4,995 | 0.2810 (2.29×) | 4,692 | 0.2802 (2.29×) | 313 | 0.6140 (5.01×) |
+| 32 | Quadratic | 5,023 | 0.1592 (1.30×) | 4,731 | 0.1590 (1.30×) | 246 | 0.1709 (1.40×) |
+| 32 | Two-piece | 5,017 | 0.1521 (1.24×) | 4,725 | 0.1520 (1.24×) | 258 | 0.1513 (1.24×) |
+| 32 | Network | 5,027 | 0.1578 (1.29×) | 4,731 | 0.1571 (1.28×) | 242 | 0.1689 (1.38×) |
+| 32 | Per-layout | 5,027 | 0.1591 (1.30×) | 4,731 | 0.1584 (1.29×) | 242 | 0.1728 (1.41×) |
 
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s3.0_w0.05.npz)
+[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s2.4_w0.02.npz)
 
-<a name="separation-30-and-weight-01"></a>
+<a name="separation-24-and-weight-005"></a>
 
-### Separation 3.0 and weight 0.1
+### Separation 2.4 and weight 0.05
 
 [Back to layout table](#layouts)
 
 **4 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 4 steps, s=3.0, w=0.1](../figures/posterior_blobs/s3.0_w0.1_regions_4.png)
+![Separate blobs and nearest-mean boundaries at 4 steps, s=2.4, w=0.05](../figures/posterior_blobs/s2.4_w0.05_regions_4.png)
 
 **32 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 32 steps, s=3.0, w=0.1](../figures/posterior_blobs/s3.0_w0.1_regions_32.png)
+![Separate blobs and nearest-mean boundaries at 32 steps, s=2.4, w=0.05](../figures/posterior_blobs/s2.4_w0.05_regions_32.png)
 
 **All blobs together**
 
-![Posterior draws for s=3.0, w=0.1](../figures/posterior_blobs/s3.0_w0.1.png)
+![Posterior draws for s=2.4, w=0.05](../figures/posterior_blobs/s2.4_w0.05.png)
 
 **EM estimates** · Weight and variance (multiple of target) at the fixed means.
 
 | Steps | Schedule | Left | Right | Rare |
 |---:|:---|:---|:---|:---|
-| 4 | Uniform | 44.518% · 1.5577 (12.72×) | 44.739% · 1.5897 (12.98×) | 10.743% · 1.7346 (14.16×) |
-| 4 | Quadratic | 43.494% · 0.7244 (5.91×) | 43.656% · 0.7392 (6.03×) | 12.851% · 0.9046 (7.38×) |
-| 4 | Two-piece | 42.792% · 0.5424 (4.43×) | 43.012% · 0.5535 (4.52×) | 14.196% · 0.5558 (4.54×) |
-| 4 | Network | 43.620% · 0.7651 (6.25×) | 43.777% · 0.7809 (6.38×) | 12.603% · 1.0024 (8.18×) |
-| 4 | Per-layout | 43.612% · 0.7595 (6.20×) | 43.770% · 0.7752 (6.33×) | 12.618% · 0.9943 (8.12×) |
-| 32 | Uniform | 44.535% · 0.2842 (2.32×) | 44.740% · 0.2916 (2.38×) | 10.725% · 0.4115 (3.36×) |
-| 32 | Quadratic | 44.610% · 0.1593 (1.30×) | 44.789% · 0.1627 (1.33×) | 10.601% · 0.1825 (1.49×) |
-| 32 | Two-piece | 44.580% · 0.1537 (1.25×) | 44.730% · 0.1563 (1.28×) | 10.690% · 0.1638 (1.34×) |
-| 32 | Network | 44.649% · 0.1805 (1.47×) | 44.821% · 0.1838 (1.50×) | 10.530% · 0.2112 (1.72×) |
-| 32 | Per-layout | 44.643% · 0.1965 (1.60×) | 44.821% · 0.2006 (1.64×) | 10.536% · 0.2413 (1.97×) |
+| 4 | Uniform | 47.784% · 1.4791 (12.07×) | 47.557% · 1.4589 (11.91×) | 4.659% · 1.2428 (10.15×) |
+| 4 | Quadratic | 46.507% · 0.7113 (5.81×) | 46.434% · 0.7007 (5.72×) | 7.059% · 0.7184 (5.86×) |
+| 4 | Two-piece | 45.167% · 0.5145 (4.20×) | 45.244% · 0.5073 (4.14×) | 9.588% · 0.4430 (3.62×) |
+| 4 | Network | 46.309% · 0.6101 (4.98×) | 46.254% · 0.5999 (4.90×) | 7.437% · 0.6629 (5.41×) |
+| 4 | Per-layout | 46.407% · 0.6365 (5.20×) | 46.339% · 0.6261 (5.11×) | 7.254% · 0.6982 (5.70×) |
+| 32 | Uniform | 47.204% · 0.2867 (2.34×) | 46.952% · 0.2795 (2.28×) | 5.844% · 0.5762 (4.70×) |
+| 32 | Quadratic | 47.459% · 0.1596 (1.30×) | 47.313% · 0.1585 (1.29×) | 5.228% · 0.1877 (1.53×) |
+| 32 | Two-piece | 47.380% · 0.1519 (1.24×) | 47.203% · 0.1503 (1.23×) | 5.417% · 0.1670 (1.36×) |
+| 32 | Network | 47.485% · 0.1598 (1.30×) | 47.349% · 0.1587 (1.30×) | 5.166% · 0.1862 (1.52×) |
+| 32 | Per-layout | 47.491% · 0.1611 (1.32×) | 47.350% · 0.1599 (1.31×) | 5.159% · 0.1868 (1.52×) |
 
 **Sampled labels** · Count and average of the x and y sample variances with denominator $n-1$.
 
 | Steps | Schedule | Left n | Left variance | Right n | Right variance | Rare n | Rare variance |
 |---:|:---|---:|---:|---:|---:|---:|---:|
-| 4 | Uniform | 4,462 | 1.5314 (12.50×) | 4,468 | 1.5660 (12.78×) | 1,070 | 1.6579 (13.53×) |
-| 4 | Quadratic | 4,356 | 0.7241 (5.91×) | 4,376 | 0.7416 (6.05×) | 1,268 | 0.8530 (6.96×) |
-| 4 | Two-piece | 4,282 | 0.5426 (4.43×) | 4,304 | 0.5525 (4.51×) | 1,414 | 0.5385 (4.40×) |
-| 4 | Network | 4,366 | 0.7635 (6.23×) | 4,393 | 0.7902 (6.45×) | 1,241 | 0.9610 (7.85×) |
-| 4 | Per-layout | 4,368 | 0.7592 (6.20×) | 4,392 | 0.7839 (6.40×) | 1,240 | 0.9489 (7.75×) |
-| 32 | Uniform | 4,453 | 0.2841 (2.32×) | 4,472 | 0.2907 (2.37×) | 1,075 | 0.4152 (3.39×) |
-| 32 | Quadratic | 4,461 | 0.1593 (1.30×) | 4,479 | 0.1628 (1.33×) | 1,060 | 0.1821 (1.49×) |
-| 32 | Two-piece | 4,458 | 0.1537 (1.25×) | 4,473 | 0.1563 (1.28×) | 1,069 | 0.1637 (1.34×) |
-| 32 | Network | 4,465 | 0.1806 (1.47×) | 4,482 | 0.1838 (1.50×) | 1,053 | 0.2110 (1.72×) |
-| 32 | Per-layout | 4,463 | 0.1959 (1.60×) | 4,482 | 0.2006 (1.64×) | 1,055 | 0.2463 (2.01×) |
+| 4 | Uniform | 4,777 | 1.4550 (11.88×) | 4,770 | 1.4458 (11.80×) | 453 | 1.2211 (9.97×) |
+| 4 | Quadratic | 4,660 | 0.7130 (5.82×) | 4,639 | 0.6978 (5.70×) | 701 | 0.6987 (5.70×) |
+| 4 | Two-piece | 4,525 | 0.5162 (4.21×) | 4,523 | 0.5049 (4.12×) | 952 | 0.4296 (3.51×) |
+| 4 | Network | 4,643 | 0.6139 (5.01×) | 4,620 | 0.5957 (4.86×) | 737 | 0.6399 (5.22×) |
+| 4 | Per-layout | 4,655 | 0.6416 (5.24×) | 4,635 | 0.6252 (5.10×) | 710 | 0.6693 (5.46×) |
+| 32 | Uniform | 4,721 | 0.2865 (2.34×) | 4,696 | 0.2797 (2.28×) | 583 | 0.5117 (4.18×) |
+| 32 | Quadratic | 4,745 | 0.1594 (1.30×) | 4,731 | 0.1584 (1.29×) | 524 | 0.1892 (1.54×) |
+| 32 | Two-piece | 4,738 | 0.1519 (1.24×) | 4,720 | 0.1502 (1.23×) | 542 | 0.1668 (1.36×) |
+| 32 | Network | 4,750 | 0.1603 (1.31×) | 4,735 | 0.1588 (1.30×) | 515 | 0.1818 (1.48×) |
+| 32 | Per-layout | 4,751 | 0.1617 (1.32×) | 4,735 | 0.1599 (1.31×) | 514 | 0.1819 (1.49×) |
 
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s3.0_w0.1.npz)
+[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s2.4_w0.05.npz)
 
-<a name="separation-30-and-weight-02"></a>
+<a name="separation-24-and-weight-01"></a>
 
-### Separation 3.0 and weight 0.2
+### Separation 2.4 and weight 0.1
 
 [Back to layout table](#layouts)
 
 **4 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 4 steps, s=3.0, w=0.2](../figures/posterior_blobs/s3.0_w0.2_regions_4.png)
+![Separate blobs and nearest-mean boundaries at 4 steps, s=2.4, w=0.1](../figures/posterior_blobs/s2.4_w0.1_regions_4.png)
 
 **32 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 32 steps, s=3.0, w=0.2](../figures/posterior_blobs/s3.0_w0.2_regions_32.png)
+![Separate blobs and nearest-mean boundaries at 32 steps, s=2.4, w=0.1](../figures/posterior_blobs/s2.4_w0.1_regions_32.png)
 
 **All blobs together**
 
-![Posterior draws for s=3.0, w=0.2](../figures/posterior_blobs/s3.0_w0.2.png)
+![Posterior draws for s=2.4, w=0.1](../figures/posterior_blobs/s2.4_w0.1.png)
 
 **EM estimates** · Weight and variance (multiple of target) at the fixed means.
 
 | Steps | Schedule | Left | Right | Rare |
 |---:|:---|:---|:---|:---|
-| 4 | Uniform | 39.101% · 1.5660 (12.78×) | 40.121% · 1.6232 (13.25×) | 20.778% · 1.6861 (13.76×) |
-| 4 | Quadratic | 38.575% · 0.7404 (6.04×) | 39.650% · 0.7769 (6.34×) | 21.775% · 0.8290 (6.77×) |
-| 4 | Two-piece | 38.167% · 0.5462 (4.46×) | 39.268% · 0.5748 (4.69×) | 22.565% · 0.5303 (4.33×) |
-| 4 | Network | 38.658% · 0.8001 (6.53×) | 39.732% · 0.8384 (6.84×) | 21.610% · 0.9281 (7.58×) |
-| 4 | Per-layout | 38.656% · 0.7934 (6.48×) | 39.730% · 0.8316 (6.79×) | 21.614% · 0.9190 (7.50×) |
-| 32 | Uniform | 39.319% · 0.2955 (2.41×) | 40.378% · 0.3088 (2.52×) | 20.303% · 0.3616 (2.95×) |
-| 32 | Quadratic | 39.420% · 0.1635 (1.34×) | 40.440% · 0.1694 (1.38×) | 20.140% · 0.1687 (1.38×) |
-| 32 | Two-piece | 39.390% · 0.1572 (1.28×) | 40.380% · 0.1624 (1.33×) | 20.230% · 0.1583 (1.29×) |
-| 32 | Network | 39.430% · 0.1838 (1.50×) | 40.447% · 0.1899 (1.55×) | 20.123% · 0.1947 (1.59×) |
-| 32 | Per-layout | 39.434% · 0.1880 (1.54×) | 40.450% · 0.1942 (1.59×) | 20.116% · 0.1972 (1.61×) |
+| 4 | Uniform | 44.146% · 1.4562 (11.89×) | 45.022% · 1.4755 (12.05×) | 10.832% · 1.3770 (11.24×) |
+| 4 | Quadratic | 42.990% · 0.7002 (5.72×) | 44.002% · 0.7230 (5.90×) | 13.008% · 0.7523 (6.14×) |
+| 4 | Two-piece | 42.119% · 0.5088 (4.15×) | 42.920% · 0.5212 (4.26×) | 14.960% · 0.4599 (3.75×) |
+| 4 | Network | 42.896% · 0.6170 (5.04×) | 43.910% · 0.6391 (5.22×) | 13.194% · 0.6915 (5.64×) |
+| 4 | Per-layout | 42.920% · 0.6284 (5.13×) | 43.934% · 0.6505 (5.31×) | 13.146% · 0.7082 (5.78×) |
+| 32 | Uniform | 43.620% · 0.2839 (2.32×) | 44.747% · 0.2967 (2.42×) | 11.633% · 0.4869 (3.97×) |
+| 32 | Quadratic | 44.020% · 0.1584 (1.29×) | 45.071% · 0.1627 (1.33×) | 10.909% · 0.1808 (1.48×) |
+| 32 | Two-piece | 43.910% · 0.1497 (1.22×) | 45.020% · 0.1547 (1.26×) | 11.070% · 0.1595 (1.30×) |
+| 32 | Network | 44.050% · 0.1589 (1.30×) | 45.108% · 0.1635 (1.33×) | 10.843% · 0.1806 (1.47×) |
+| 32 | Per-layout | 44.049% · 0.1722 (1.41×) | 45.113% · 0.1773 (1.45×) | 10.839% · 0.2058 (1.68×) |
 
 **Sampled labels** · Count and average of the x and y sample variances with denominator $n-1$.
 
 | Steps | Schedule | Left n | Left variance | Right n | Right variance | Rare n | Rare variance |
 |---:|:---|---:|---:|---:|---:|---:|---:|
-| 4 | Uniform | 3,912 | 1.5633 (12.76×) | 3,984 | 1.6003 (13.06×) | 2,104 | 1.6425 (13.41×) |
-| 4 | Quadratic | 3,858 | 0.7393 (6.03×) | 3,959 | 0.7728 (6.31×) | 2,183 | 0.8115 (6.62×) |
-| 4 | Two-piece | 3,817 | 0.5458 (4.46×) | 3,926 | 0.5746 (4.69×) | 2,257 | 0.5261 (4.29×) |
-| 4 | Network | 3,862 | 0.7979 (6.51×) | 3,973 | 0.8344 (6.81×) | 2,165 | 0.9001 (7.35×) |
-| 4 | Per-layout | 3,865 | 0.7924 (6.47×) | 3,971 | 0.8271 (6.75×) | 2,164 | 0.8900 (7.27×) |
-| 32 | Uniform | 3,929 | 0.2945 (2.40×) | 4,038 | 0.3085 (2.52×) | 2,033 | 0.3608 (2.95×) |
-| 32 | Quadratic | 3,942 | 0.1635 (1.33×) | 4,044 | 0.1694 (1.38×) | 2,014 | 0.1684 (1.37×) |
-| 32 | Two-piece | 3,939 | 0.1571 (1.28×) | 4,038 | 0.1624 (1.33×) | 2,023 | 0.1580 (1.29×) |
-| 32 | Network | 3,943 | 0.1837 (1.50×) | 4,044 | 0.1896 (1.55×) | 2,013 | 0.1950 (1.59×) |
-| 32 | Per-layout | 3,943 | 0.1878 (1.53×) | 4,045 | 0.1942 (1.59×) | 2,012 | 0.1972 (1.61×) |
+| 4 | Uniform | 4,410 | 1.4200 (11.59×) | 4,526 | 1.4631 (11.94×) | 1,064 | 1.3229 (10.80×) |
+| 4 | Quadratic | 4,312 | 0.7036 (5.74×) | 4,378 | 0.7104 (5.80×) | 1,310 | 0.7323 (5.98×) |
+| 4 | Two-piece | 4,213 | 0.5083 (4.15×) | 4,285 | 0.5166 (4.22×) | 1,502 | 0.4585 (3.74×) |
+| 4 | Network | 4,290 | 0.6178 (5.04×) | 4,376 | 0.6333 (5.17×) | 1,334 | 0.6845 (5.59×) |
+| 4 | Per-layout | 4,294 | 0.6294 (5.14×) | 4,380 | 0.6452 (5.27×) | 1,326 | 0.6971 (5.69×) |
+| 32 | Uniform | 4,358 | 0.2821 (2.30×) | 4,476 | 0.2960 (2.42×) | 1,166 | 0.4627 (3.78×) |
+| 32 | Quadratic | 4,402 | 0.1583 (1.29×) | 4,507 | 0.1624 (1.33×) | 1,091 | 0.1800 (1.47×) |
+| 32 | Two-piece | 4,392 | 0.1501 (1.22×) | 4,502 | 0.1545 (1.26×) | 1,106 | 0.1583 (1.29×) |
+| 32 | Network | 4,405 | 0.1589 (1.30×) | 4,511 | 0.1634 (1.33×) | 1,084 | 0.1797 (1.47×) |
+| 32 | Per-layout | 4,405 | 0.1721 (1.41×) | 4,512 | 0.1773 (1.45×) | 1,083 | 0.2035 (1.66×) |
 
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s3.0_w0.2.npz)
+[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s2.4_w0.1.npz)
+
+<a name="separation-24-and-weight-02"></a>
+
+### Separation 2.4 and weight 0.2
+
+[Back to layout table](#layouts)
+
+**4 steps by blob**
+
+![Separate blobs and nearest-mean boundaries at 4 steps, s=2.4, w=0.2](../figures/posterior_blobs/s2.4_w0.2_regions_4.png)
+
+**32 steps by blob**
+
+![Separate blobs and nearest-mean boundaries at 32 steps, s=2.4, w=0.2](../figures/posterior_blobs/s2.4_w0.2_regions_32.png)
+
+**All blobs together**
+
+![Posterior draws for s=2.4, w=0.2](../figures/posterior_blobs/s2.4_w0.2.png)
+
+**EM estimates** · Weight and variance (multiple of target) at the fixed means.
+
+| Steps | Schedule | Left | Right | Rare |
+|---:|:---|:---|:---|:---|
+| 4 | Uniform | 40.155% · 1.4803 (12.08×) | 39.570% · 1.4715 (12.01×) | 20.275% · 1.3921 (11.36×) |
+| 4 | Quadratic | 39.381% · 0.7144 (5.83×) | 39.111% · 0.7191 (5.87×) | 21.509% · 0.7077 (5.78×) |
+| 4 | Two-piece | 38.907% · 0.5174 (4.22×) | 38.647% · 0.5180 (4.23×) | 22.446% · 0.4520 (3.69×) |
+| 4 | Network | 39.377% · 0.6440 (5.26×) | 39.101% · 0.6473 (5.28×) | 21.521% · 0.6507 (5.31×) |
+| 4 | Per-layout | 39.377% · 0.6431 (5.25×) | 39.100% · 0.6463 (5.28×) | 21.522% · 0.6495 (5.30×) |
+| 32 | Uniform | 39.745% · 0.2968 (2.42×) | 39.444% · 0.2987 (2.44×) | 20.811% · 0.3693 (3.01×) |
+| 32 | Quadratic | 39.939% · 0.1615 (1.32×) | 39.568% · 0.1606 (1.31×) | 20.492% · 0.1692 (1.38×) |
+| 32 | Two-piece | 39.900% · 0.1530 (1.25×) | 39.547% · 0.1526 (1.25×) | 20.553% · 0.1517 (1.24×) |
+| 32 | Network | 39.961% · 0.1617 (1.32×) | 39.608% · 0.1613 (1.32×) | 20.430% · 0.1688 (1.38×) |
+| 32 | Per-layout | 39.961% · 0.1672 (1.37×) | 39.606% · 0.1667 (1.36×) | 20.433% · 0.1766 (1.44×) |
+
+**Sampled labels** · Count and average of the x and y sample variances with denominator $n-1$.
+
+| Steps | Schedule | Left n | Left variance | Right n | Right variance | Rare n | Rare variance |
+|---:|:---|---:|---:|---:|---:|---:|---:|
+| 4 | Uniform | 4,032 | 1.4741 (12.03×) | 3,964 | 1.4586 (11.91×) | 2,004 | 1.3872 (11.32×) |
+| 4 | Quadratic | 3,959 | 0.7232 (5.90×) | 3,906 | 0.7145 (5.83×) | 2,135 | 0.6936 (5.66×) |
+| 4 | Two-piece | 3,894 | 0.5177 (4.23×) | 3,867 | 0.5169 (4.22×) | 2,239 | 0.4469 (3.65×) |
+| 4 | Network | 3,961 | 0.6566 (5.36×) | 3,914 | 0.6474 (5.28×) | 2,125 | 0.6349 (5.18×) |
+| 4 | Per-layout | 3,963 | 0.6568 (5.36×) | 3,910 | 0.6440 (5.26×) | 2,127 | 0.6345 (5.18×) |
+| 32 | Uniform | 3,975 | 0.2969 (2.42×) | 3,949 | 0.3000 (2.45×) | 2,076 | 0.3580 (2.92×) |
+| 32 | Quadratic | 3,994 | 0.1616 (1.32×) | 3,957 | 0.1606 (1.31×) | 2,049 | 0.1686 (1.38×) |
+| 32 | Two-piece | 3,990 | 0.1530 (1.25×) | 3,954 | 0.1522 (1.24×) | 2,056 | 0.1520 (1.24×) |
+| 32 | Network | 3,997 | 0.1620 (1.32×) | 3,961 | 0.1614 (1.32×) | 2,042 | 0.1682 (1.37×) |
+| 32 | Per-layout | 3,997 | 0.1676 (1.37×) | 3,960 | 0.1666 (1.36×) | 2,043 | 0.1765 (1.44×) |
+
+[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s2.4_w0.2.npz)
+
+<a name="separation-32-and-weight-0005"></a>
+
+### Separation 3.2 and weight 0.005
+
+[Back to layout table](#layouts)
+
+**4 steps by blob**
+
+![Separate blobs and nearest-mean boundaries at 4 steps, s=3.2, w=0.005](../figures/posterior_blobs/s3.2_w0.005_regions_4.png)
+
+**32 steps by blob**
+
+![Separate blobs and nearest-mean boundaries at 32 steps, s=3.2, w=0.005](../figures/posterior_blobs/s3.2_w0.005_regions_32.png)
+
+**All blobs together**
+
+![Posterior draws for s=3.2, w=0.005](../figures/posterior_blobs/s3.2_w0.005.png)
+
+**EM estimates** · Weight and variance (multiple of target) at the fixed means.
+
+| Steps | Schedule | Left | Right | Rare |
+|---:|:---|:---|:---|:---|
+| 4 | Uniform | 50.425% · 1.5526 (12.67×) | 49.164% · 1.5683 (12.80×) | 0.411% · 0.8182 (6.68×) |
+| 4 | Quadratic | 49.617% · 0.7161 (5.85×) | 48.452% · 0.7336 (5.99×) | 1.931% · 1.1824 (9.65×) |
+| 4 | Two-piece | 49.118% · 0.5547 (4.53×) | 47.813% · 0.5581 (4.56×) | 3.069% · 0.5371 (4.38×) |
+| 4 | Network | 49.650% · 0.6538 (5.34×) | 48.455% · 0.6673 (5.45×) | 1.895% · 1.2501 (10.20×) |
+| 4 | Per-layout | 49.639% · 0.6667 (5.44×) | 48.445% · 0.6810 (5.56×) | 1.916% · 1.3930 (11.37×) |
+| 32 | Uniform | 50.155% · 0.2723 (2.22×) | 49.075% · 0.2782 (2.27×) | 0.770% · 1.3009 (10.62×) |
+| 32 | Quadratic | 50.240% · 0.1577 (1.29×) | 49.210% · 0.1612 (1.32×) | 0.550% · 0.1576 (1.29×) |
+| 32 | Two-piece | 50.170% · 0.1515 (1.24×) | 49.120% · 0.1549 (1.26×) | 0.710% · 0.2141 (1.75×) |
+| 32 | Network | 50.250% · 0.1791 (1.46×) | 49.210% · 0.1828 (1.49×) | 0.540% · 0.1965 (1.60×) |
+| 32 | Per-layout | 50.210% · 0.1566 (1.28×) | 49.190% · 0.1601 (1.31×) | 0.600% · 0.1831 (1.49×) |
+
+**Sampled labels** · Count and average of the x and y sample variances with denominator $n-1$.
+
+| Steps | Schedule | Left n | Left variance | Right n | Right variance | Rare n | Rare variance |
+|---:|:---|---:|---:|---:|---:|---:|---:|
+| 4 | Uniform | 5,050 | 1.5456 (12.62×) | 4,913 | 1.5465 (12.62×) | 37 | 0.7203 (5.88×) |
+| 4 | Quadratic | 4,951 | 0.7070 (5.77×) | 4,846 | 0.7310 (5.97×) | 203 | 0.8798 (7.18×) |
+| 4 | Two-piece | 4,911 | 0.5534 (4.52×) | 4,781 | 0.5554 (4.53×) | 308 | 0.4690 (3.83×) |
+| 4 | Network | 4,963 | 0.6500 (5.31×) | 4,840 | 0.6621 (5.40×) | 197 | 0.9833 (8.03×) |
+| 4 | Per-layout | 4,961 | 0.6631 (5.41×) | 4,842 | 0.6774 (5.53×) | 197 | 1.1041 (9.01×) |
+| 32 | Uniform | 5,019 | 0.2737 (2.23×) | 4,905 | 0.2769 (2.26×) | 76 | 0.9946 (8.12×) |
+| 32 | Quadratic | 5,024 | 0.1577 (1.29×) | 4,921 | 0.1612 (1.32×) | 55 | 0.1533 (1.25×) |
+| 32 | Two-piece | 5,017 | 0.1515 (1.24×) | 4,912 | 0.1548 (1.26×) | 71 | 0.2004 (1.64×) |
+| 32 | Network | 5,025 | 0.1791 (1.46×) | 4,921 | 0.1827 (1.49×) | 54 | 0.1936 (1.58×) |
+| 32 | Per-layout | 5,021 | 0.1566 (1.28×) | 4,919 | 0.1601 (1.31×) | 60 | 0.1808 (1.48×) |
+
+[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s3.2_w0.005.npz)
+
+<a name="separation-32-and-weight-002"></a>
+
+### Separation 3.2 and weight 0.02
+
+[Back to layout table](#layouts)
+
+**4 steps by blob**
+
+![Separate blobs and nearest-mean boundaries at 4 steps, s=3.2, w=0.02](../figures/posterior_blobs/s3.2_w0.02_regions_4.png)
+
+**32 steps by blob**
+
+![Separate blobs and nearest-mean boundaries at 32 steps, s=3.2, w=0.02](../figures/posterior_blobs/s3.2_w0.02_regions_32.png)
+
+**All blobs together**
+
+![Posterior draws for s=3.2, w=0.02](../figures/posterior_blobs/s3.2_w0.02.png)
+
+**EM estimates** · Weight and variance (multiple of target) at the fixed means.
+
+| Steps | Schedule | Left | Right | Rare |
+|---:|:---|:---|:---|:---|
+| 4 | Uniform | 49.532% · 1.6126 (13.16×) | 48.432% · 1.5924 (13.00×) | 2.037% · 1.5464 (12.62×) |
+| 4 | Quadratic | 48.395% · 0.7476 (6.10×) | 47.227% · 0.7360 (6.01×) | 4.378% · 1.1214 (9.15×) |
+| 4 | Two-piece | 47.612% · 0.5687 (4.64×) | 46.455% · 0.5601 (4.57×) | 5.933% · 0.5902 (4.82×) |
+| 4 | Network | 48.494% · 0.7637 (6.23×) | 47.322% · 0.7513 (6.13×) | 4.183% · 1.3092 (10.69×) |
+| 4 | Per-layout | 48.505% · 0.7701 (6.29×) | 47.332% · 0.7575 (6.18×) | 4.163% · 1.3205 (10.78×) |
+| 32 | Uniform | 49.302% · 0.2842 (2.32×) | 48.262% · 0.2842 (2.32×) | 2.436% · 0.6154 (5.02×) |
+| 32 | Quadratic | 49.360% · 0.1628 (1.33×) | 48.360% · 0.1633 (1.33×) | 2.280% · 0.1860 (1.52×) |
+| 32 | Two-piece | 49.310% · 0.1574 (1.29×) | 48.300% · 0.1573 (1.28×) | 2.390% · 0.1688 (1.38×) |
+| 32 | Network | 49.360% · 0.1900 (1.55×) | 48.361% · 0.1903 (1.55×) | 2.279% · 0.2722 (2.22×) |
+| 32 | Per-layout | 49.360% · 0.1787 (1.46×) | 48.389% · 0.1805 (1.47×) | 2.251% · 0.2032 (1.66×) |
+
+**Sampled labels** · Count and average of the x and y sample variances with denominator $n-1$.
+
+| Steps | Schedule | Left n | Left variance | Right n | Right variance | Rare n | Rare variance |
+|---:|:---|---:|---:|---:|---:|---:|---:|
+| 4 | Uniform | 4,946 | 1.5874 (12.96×) | 4,842 | 1.5767 (12.87×) | 212 | 1.3881 (11.33×) |
+| 4 | Quadratic | 4,828 | 0.7369 (6.02×) | 4,722 | 0.7363 (6.01×) | 450 | 1.0092 (8.24×) |
+| 4 | Two-piece | 4,760 | 0.5656 (4.62×) | 4,648 | 0.5598 (4.57×) | 592 | 0.5353 (4.37×) |
+| 4 | Network | 4,835 | 0.7512 (6.13×) | 4,737 | 0.7552 (6.16×) | 428 | 1.1526 (9.41×) |
+| 4 | Per-layout | 4,838 | 0.7584 (6.19×) | 4,739 | 0.7624 (6.22×) | 423 | 1.1611 (9.48×) |
+| 32 | Uniform | 4,930 | 0.2841 (2.32×) | 4,826 | 0.2839 (2.32×) | 244 | 0.5785 (4.72×) |
+| 32 | Quadratic | 4,936 | 0.1628 (1.33×) | 4,836 | 0.1633 (1.33×) | 228 | 0.1831 (1.49×) |
+| 32 | Two-piece | 4,931 | 0.1574 (1.29×) | 4,830 | 0.1573 (1.28×) | 239 | 0.1661 (1.36×) |
+| 32 | Network | 4,936 | 0.1900 (1.55×) | 4,836 | 0.1903 (1.55×) | 228 | 0.2677 (2.18×) |
+| 32 | Per-layout | 4,936 | 0.1787 (1.46×) | 4,839 | 0.1805 (1.47×) | 225 | 0.2007 (1.64×) |
+
+[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s3.2_w0.02.npz)
+
+<a name="separation-32-and-weight-005"></a>
+
+### Separation 3.2 and weight 0.05
+
+[Back to layout table](#layouts)
+
+**4 steps by blob**
+
+![Separate blobs and nearest-mean boundaries at 4 steps, s=3.2, w=0.05](../figures/posterior_blobs/s3.2_w0.05_regions_4.png)
+
+**32 steps by blob**
+
+![Separate blobs and nearest-mean boundaries at 32 steps, s=3.2, w=0.05](../figures/posterior_blobs/s3.2_w0.05_regions_32.png)
+
+**All blobs together**
+
+![Posterior draws for s=3.2, w=0.05](../figures/posterior_blobs/s3.2_w0.05.png)
+
+**EM estimates** · Weight and variance (multiple of target) at the fixed means.
+
+| Steps | Schedule | Left | Right | Rare |
+|---:|:---|:---|:---|:---|
+| 4 | Uniform | 47.755% · 1.5703 (12.82×) | 47.002% · 1.5771 (12.87×) | 5.244% · 1.6200 (13.22×) |
+| 4 | Quadratic | 46.572% · 0.7259 (5.93×) | 45.985% · 0.7340 (5.99×) | 7.444% · 0.9510 (7.76×) |
+| 4 | Two-piece | 45.946% · 0.5539 (4.52×) | 45.283% · 0.5563 (4.54×) | 8.771% · 0.5400 (4.41×) |
+| 4 | Network | 46.741% · 0.7865 (6.42×) | 46.154% · 0.7969 (6.51×) | 7.105% · 1.0896 (8.90×) |
+| 4 | Per-layout | 46.751% · 0.7945 (6.49×) | 46.165% · 0.8051 (6.57×) | 7.084% · 1.1018 (8.99×) |
+| 32 | Uniform | 47.616% · 0.2800 (2.29×) | 46.836% · 0.2789 (2.28×) | 5.548% · 0.4305 (3.51×) |
+| 32 | Quadratic | 47.700% · 0.1591 (1.30×) | 46.880% · 0.1585 (1.29×) | 5.420% · 0.1733 (1.41×) |
+| 32 | Two-piece | 47.590% · 0.1527 (1.25×) | 46.820% · 0.1530 (1.25×) | 5.590% · 0.1614 (1.32×) |
+| 32 | Network | 47.739% · 0.1888 (1.54×) | 46.934% · 0.1883 (1.54×) | 5.327% · 0.2031 (1.66×) |
+| 32 | Per-layout | 47.738% · 0.1915 (1.56×) | 46.933% · 0.1910 (1.56×) | 5.329% · 0.2076 (1.69×) |
+
+**Sampled labels** · Count and average of the x and y sample variances with denominator $n-1$.
+
+| Steps | Schedule | Left n | Left variance | Right n | Right variance | Rare n | Rare variance |
+|---:|:---|---:|---:|---:|---:|---:|---:|
+| 4 | Uniform | 4,768 | 1.5387 (12.56×) | 4,712 | 1.5673 (12.79×) | 520 | 1.5037 (12.28×) |
+| 4 | Quadratic | 4,656 | 0.7209 (5.88×) | 4,604 | 0.7346 (6.00×) | 740 | 0.8856 (7.23×) |
+| 4 | Two-piece | 4,591 | 0.5487 (4.48×) | 4,528 | 0.5539 (4.52×) | 881 | 0.5221 (4.26×) |
+| 4 | Network | 4,671 | 0.7810 (6.38×) | 4,619 | 0.7949 (6.49×) | 710 | 1.0159 (8.29×) |
+| 4 | Per-layout | 4,670 | 0.7870 (6.42×) | 4,621 | 0.8045 (6.57×) | 709 | 1.0261 (8.38×) |
+| 32 | Uniform | 4,762 | 0.2796 (2.28×) | 4,684 | 0.2790 (2.28×) | 554 | 0.4138 (3.38×) |
+| 32 | Quadratic | 4,770 | 0.1589 (1.30×) | 4,688 | 0.1585 (1.29×) | 542 | 0.1725 (1.41×) |
+| 32 | Two-piece | 4,759 | 0.1525 (1.24×) | 4,682 | 0.1530 (1.25×) | 559 | 0.1601 (1.31×) |
+| 32 | Network | 4,774 | 0.1887 (1.54×) | 4,694 | 0.1887 (1.54×) | 532 | 0.1989 (1.62×) |
+| 32 | Per-layout | 4,774 | 0.1913 (1.56×) | 4,694 | 0.1914 (1.56×) | 532 | 0.2028 (1.66×) |
+
+[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s3.2_w0.05.npz)
+
+<a name="separation-32-and-weight-01"></a>
+
+### Separation 3.2 and weight 0.1
+
+[Back to layout table](#layouts)
+
+**4 steps by blob**
+
+![Separate blobs and nearest-mean boundaries at 4 steps, s=3.2, w=0.1](../figures/posterior_blobs/s3.2_w0.1_regions_4.png)
+
+**32 steps by blob**
+
+![Separate blobs and nearest-mean boundaries at 32 steps, s=3.2, w=0.1](../figures/posterior_blobs/s3.2_w0.1_regions_32.png)
+
+**All blobs together**
+
+![Posterior draws for s=3.2, w=0.1](../figures/posterior_blobs/s3.2_w0.1.png)
+
+**EM estimates** · Weight and variance (multiple of target) at the fixed means.
+
+| Steps | Schedule | Left | Right | Rare |
+|---:|:---|:---|:---|:---|
+| 4 | Uniform | 44.264% · 1.5765 (12.87×) | 44.968% · 1.5778 (12.88×) | 10.768% · 1.7283 (14.11×) |
+| 4 | Quadratic | 43.312% · 0.7443 (6.08×) | 44.058% · 0.7421 (6.06×) | 12.630% · 0.9041 (7.38×) |
+| 4 | Two-piece | 42.672% · 0.5601 (4.57×) | 43.631% · 0.5648 (4.61×) | 13.697% · 0.5509 (4.50×) |
+| 4 | Network | 43.475% · 0.8332 (6.80×) | 44.180% · 0.8298 (6.77×) | 12.345% · 1.0687 (8.72×) |
+| 4 | Per-layout | 43.527% · 0.8785 (7.17×) | 44.222% · 0.8747 (7.14×) | 12.251% · 1.1295 (9.22×) |
+| 32 | Uniform | 44.405% · 0.2908 (2.37×) | 44.935% · 0.2878 (2.35×) | 10.660% · 0.4081 (3.33×) |
+| 32 | Quadratic | 44.480% · 0.1631 (1.33×) | 44.990% · 0.1615 (1.32×) | 10.530% · 0.1778 (1.45×) |
+| 32 | Two-piece | 44.410% · 0.1571 (1.28×) | 44.920% · 0.1555 (1.27×) | 10.670% · 0.1624 (1.33×) |
+| 32 | Network | 44.519% · 0.1932 (1.58×) | 45.004% · 0.1904 (1.55×) | 10.477% · 0.2223 (1.81×) |
+| 32 | Per-layout | 44.519% · 0.2067 (1.69×) | 45.002% · 0.2036 (1.66×) | 10.479% · 0.2436 (1.99×) |
+
+**Sampled labels** · Count and average of the x and y sample variances with denominator $n-1$.
+
+| Steps | Schedule | Left n | Left variance | Right n | Right variance | Rare n | Rare variance |
+|---:|:---|---:|---:|---:|---:|---:|---:|
+| 4 | Uniform | 4,416 | 1.5549 (12.69×) | 4,503 | 1.5790 (12.89×) | 1,081 | 1.6542 (13.50×) |
+| 4 | Quadratic | 4,342 | 0.7455 (6.09×) | 4,409 | 0.7405 (6.05×) | 1,249 | 0.8443 (6.89×) |
+| 4 | Two-piece | 4,269 | 0.5594 (4.57×) | 4,367 | 0.5665 (4.62×) | 1,364 | 0.5305 (4.33×) |
+| 4 | Network | 4,349 | 0.8302 (6.78×) | 4,415 | 0.8290 (6.77×) | 1,236 | 1.0188 (8.32×) |
+| 4 | Per-layout | 4,356 | 0.8763 (7.15×) | 4,415 | 0.8693 (7.10×) | 1,229 | 1.0723 (8.75×) |
+| 32 | Uniform | 4,439 | 0.2899 (2.37×) | 4,494 | 0.2878 (2.35×) | 1,067 | 0.4082 (3.33×) |
+| 32 | Quadratic | 4,448 | 0.1630 (1.33×) | 4,499 | 0.1616 (1.32×) | 1,053 | 0.1778 (1.45×) |
+| 32 | Two-piece | 4,441 | 0.1570 (1.28×) | 4,492 | 0.1556 (1.27×) | 1,067 | 0.1625 (1.33×) |
+| 32 | Network | 4,452 | 0.1932 (1.58×) | 4,501 | 0.1908 (1.56×) | 1,047 | 0.2207 (1.80×) |
+| 32 | Per-layout | 4,453 | 0.2073 (1.69×) | 4,500 | 0.2035 (1.66×) | 1,047 | 0.2415 (1.97×) |
+
+[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s3.2_w0.1.npz)
+
+<a name="separation-32-and-weight-02"></a>
+
+### Separation 3.2 and weight 0.2
+
+[Back to layout table](#layouts)
+
+**4 steps by blob**
+
+![Separate blobs and nearest-mean boundaries at 4 steps, s=3.2, w=0.2](../figures/posterior_blobs/s3.2_w0.2_regions_4.png)
+
+**32 steps by blob**
+
+![Separate blobs and nearest-mean boundaries at 32 steps, s=3.2, w=0.2](../figures/posterior_blobs/s3.2_w0.2_regions_32.png)
+
+**All blobs together**
+
+![Posterior draws for s=3.2, w=0.2](../figures/posterior_blobs/s3.2_w0.2.png)
+
+**EM estimates** · Weight and variance (multiple of target) at the fixed means.
+
+| Steps | Schedule | Left | Right | Rare |
+|---:|:---|:---|:---|:---|
+| 4 | Uniform | 39.458% · 1.6384 (13.37×) | 40.846% · 1.5731 (12.84×) | 19.696% · 1.7328 (14.15×) |
+| 4 | Quadratic | 38.797% · 0.7665 (6.26×) | 40.239% · 0.7470 (6.10×) | 20.965% · 0.8667 (7.07×) |
+| 4 | Two-piece | 38.429% · 0.5731 (4.68×) | 39.873% · 0.5611 (4.58×) | 21.698% · 0.5541 (4.52×) |
+| 4 | Network | 38.904% · 0.8783 (7.17×) | 40.361% · 0.8565 (6.99×) | 20.735% · 1.0271 (8.38×) |
+| 4 | Per-layout | 38.872% · 0.8233 (6.72×) | 40.329% · 0.8028 (6.55×) | 20.799% · 0.9565 (7.81×) |
+| 32 | Uniform | 39.573% · 0.3056 (2.49×) | 41.040% · 0.2933 (2.39×) | 19.387% · 0.3618 (2.95×) |
+| 32 | Quadratic | 39.630% · 0.1690 (1.38×) | 41.070% · 0.1617 (1.32×) | 19.300% · 0.1726 (1.41×) |
+| 32 | Two-piece | 39.550% · 0.1618 (1.32×) | 41.040% · 0.1559 (1.27×) | 19.410% · 0.1611 (1.32×) |
+| 32 | Network | 39.652% · 0.1987 (1.62×) | 41.089% · 0.1897 (1.55×) | 19.259% · 0.2091 (1.71×) |
+| 32 | Per-layout | 39.649% · 0.2265 (1.85×) | 41.084% · 0.2159 (1.76×) | 19.266% · 0.2459 (2.01×) |
+
+**Sampled labels** · Count and average of the x and y sample variances with denominator $n-1$.
+
+| Steps | Schedule | Left n | Left variance | Right n | Right variance | Rare n | Rare variance |
+|---:|:---|---:|---:|---:|---:|---:|---:|
+| 4 | Uniform | 3,950 | 1.6275 (13.29×) | 4,068 | 1.5518 (12.67×) | 1,982 | 1.6775 (13.69×) |
+| 4 | Quadratic | 3,886 | 0.7661 (6.25×) | 4,022 | 0.7434 (6.07×) | 2,092 | 0.8432 (6.88×) |
+| 4 | Two-piece | 3,846 | 0.5746 (4.69×) | 3,984 | 0.5564 (4.54×) | 2,170 | 0.5442 (4.44×) |
+| 4 | Network | 3,889 | 0.8718 (7.12×) | 4,027 | 0.8501 (6.94×) | 2,084 | 1.0099 (8.24×) |
+| 4 | Per-layout | 3,895 | 0.8236 (6.72×) | 4,027 | 0.7971 (6.51×) | 2,078 | 0.9294 (7.59×) |
+| 32 | Uniform | 3,959 | 0.3064 (2.50×) | 4,103 | 0.2925 (2.39×) | 1,938 | 0.3566 (2.91×) |
+| 32 | Quadratic | 3,963 | 0.1690 (1.38×) | 4,107 | 0.1616 (1.32×) | 1,930 | 0.1721 (1.40×) |
+| 32 | Two-piece | 3,955 | 0.1619 (1.32×) | 4,104 | 0.1558 (1.27×) | 1,941 | 0.1606 (1.31×) |
+| 32 | Network | 3,965 | 0.1986 (1.62×) | 4,109 | 0.1897 (1.55×) | 1,926 | 0.2085 (1.70×) |
+| 32 | Per-layout | 3,965 | 0.2266 (1.85×) | 4,109 | 0.2161 (1.76×) | 1,926 | 0.2442 (1.99×) |
+
+[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s3.2_w0.2.npz)
 
 <a name="separation-40-and-weight-0005"></a>
 
@@ -1404,256 +2657,6 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 | 32 | Per-layout | 3,928 | 0.1524 (1.24×) | 4,003 | 0.1594 (1.30×) | 2,069 | 0.1579 (1.29×) |
 
 [Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s4.0_w0.2.npz)
-
-<a name="separation-50-and-weight-0005"></a>
-
-### Separation 5.0 and weight 0.005
-
-[Back to layout table](#layouts)
-
-**4 steps by blob**
-
-![Separate blobs and nearest-mean boundaries at 4 steps, s=5.0, w=0.005](../figures/posterior_blobs/s5.0_w0.005_regions_4.png)
-
-**32 steps by blob**
-
-![Separate blobs and nearest-mean boundaries at 32 steps, s=5.0, w=0.005](../figures/posterior_blobs/s5.0_w0.005_regions_32.png)
-
-**All blobs together**
-
-![Posterior draws for s=5.0, w=0.005](../figures/posterior_blobs/s5.0_w0.005.png)
-
-**EM estimates** · Weight and variance (multiple of target) at the fixed means.
-
-| Steps | Schedule | Left | Right | Rare |
-|---:|:---|:---|:---|:---|
-| 4 | Uniform | 48.566% · 1.4219 (11.61×) | 48.552% · 1.4093 (11.50×) | 2.882% · 10.8681 (88.72×) |
-| 4 | Quadratic | 49.050% · 0.7175 (5.86×) | 49.082% · 0.7112 (5.81×) | 1.868% · 4.9419 (40.34×) |
-| 4 | Two-piece | 49.021% · 0.6129 (5.00×) | 49.089% · 0.6124 (5.00×) | 1.891% · 1.0487 (8.56×) |
-| 4 | Network | 48.803% · 1.0017 (8.18×) | 48.806% · 0.9901 (8.08×) | 2.391% · 8.8173 (71.98×) |
-| 4 | Per-layout | 48.859% · 0.9375 (7.65×) | 48.862% · 0.9263 (7.56×) | 2.279% · 8.1892 (66.85×) |
-| 32 | Uniform | 49.770% · 0.2796 (2.28×) | 49.630% · 0.2717 (2.22×) | 0.600% · 0.4356 (3.56×) |
-| 32 | Quadratic | 49.760% · 0.1625 (1.33×) | 49.630% · 0.1585 (1.29×) | 0.610% · 0.1848 (1.51×) |
-| 32 | Two-piece | 49.740% · 0.1578 (1.29×) | 49.620% · 0.1541 (1.26×) | 0.640% · 0.1926 (1.57×) |
-| 32 | Network | 49.780% · 0.3061 (2.50×) | 49.640% · 0.2974 (2.43×) | 0.580% · 0.3977 (3.25×) |
-| 32 | Per-layout | 49.760% · 0.1652 (1.35×) | 49.630% · 0.1612 (1.32×) | 0.610% · 0.2078 (1.70×) |
-
-**Sampled labels** · Count and average of the x and y sample variances with denominator $n-1$.
-
-| Steps | Schedule | Left n | Left variance | Right n | Right variance | Rare n | Rare variance |
-|---:|:---|---:|---:|---:|---:|---:|---:|
-| 4 | Uniform | 4,856 | 1.4189 (11.58×) | 4,850 | 1.3970 (11.40×) | 294 | 4.4502 (36.33×) |
-| 4 | Quadratic | 4,905 | 0.7161 (5.85×) | 4,909 | 0.7076 (5.78×) | 186 | 3.0228 (24.68×) |
-| 4 | Two-piece | 4,902 | 0.6107 (4.99×) | 4,909 | 0.6084 (4.97×) | 189 | 0.7449 (6.08×) |
-| 4 | Network | 4,881 | 1.0042 (8.20×) | 4,885 | 0.9904 (8.08×) | 234 | 4.3224 (35.28×) |
-| 4 | Per-layout | 4,886 | 0.9403 (7.68×) | 4,895 | 0.9300 (7.59×) | 219 | 4.1298 (33.71×) |
-| 32 | Uniform | 4,977 | 0.2796 (2.28×) | 4,963 | 0.2716 (2.22×) | 60 | 0.4341 (3.54×) |
-| 32 | Quadratic | 4,976 | 0.1625 (1.33×) | 4,963 | 0.1585 (1.29×) | 61 | 0.1846 (1.51×) |
-| 32 | Two-piece | 4,974 | 0.1577 (1.29×) | 4,962 | 0.1540 (1.26×) | 64 | 0.1899 (1.55×) |
-| 32 | Network | 4,978 | 0.3061 (2.50×) | 4,964 | 0.2973 (2.43×) | 58 | 0.3999 (3.26×) |
-| 32 | Per-layout | 4,976 | 0.1652 (1.35×) | 4,963 | 0.1611 (1.31×) | 61 | 0.2071 (1.69×) |
-
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s5.0_w0.005.npz)
-
-<a name="separation-50-and-weight-002"></a>
-
-### Separation 5.0 and weight 0.02
-
-[Back to layout table](#layouts)
-
-**4 steps by blob**
-
-![Separate blobs and nearest-mean boundaries at 4 steps, s=5.0, w=0.02](../figures/posterior_blobs/s5.0_w0.02_regions_4.png)
-
-**32 steps by blob**
-
-![Separate blobs and nearest-mean boundaries at 32 steps, s=5.0, w=0.02](../figures/posterior_blobs/s5.0_w0.02_regions_32.png)
-
-**All blobs together**
-
-![Posterior draws for s=5.0, w=0.02](../figures/posterior_blobs/s5.0_w0.02.png)
-
-**EM estimates** · Weight and variance (multiple of target) at the fixed means.
-
-| Steps | Schedule | Left | Right | Rare |
-|---:|:---|:---|:---|:---|
-| 4 | Uniform | 48.330% · 1.3677 (11.16×) | 47.196% · 1.3634 (11.13×) | 4.474% · 7.5242 (61.42×) |
-| 4 | Quadratic | 48.883% · 0.6973 (5.69×) | 47.650% · 0.6896 (5.63×) | 3.468% · 2.7710 (22.62×) |
-| 4 | Two-piece | 48.733% · 0.5907 (4.82×) | 47.506% · 0.5836 (4.76×) | 3.761% · 1.0677 (8.72×) |
-| 4 | Network | 48.457% · 1.0660 (8.70×) | 47.315% · 1.0615 (8.67×) | 4.228% · 6.3525 (51.86×) |
-| 4 | Per-layout | 48.519% · 0.9961 (8.13×) | 47.360% · 0.9899 (8.08×) | 4.121% · 5.8827 (48.02×) |
-| 32 | Uniform | 49.600% · 0.2682 (2.19×) | 48.430% · 0.2679 (2.19×) | 1.970% · 0.3665 (2.99×) |
-| 32 | Quadratic | 49.600% · 0.1566 (1.28×) | 48.430% · 0.1561 (1.27×) | 1.970% · 0.1792 (1.46×) |
-| 32 | Two-piece | 49.560% · 0.1517 (1.24×) | 48.370% · 0.1511 (1.23×) | 2.070% · 0.1980 (1.62×) |
-| 32 | Network | 49.600% · 0.2868 (2.34×) | 48.430% · 0.2871 (2.34×) | 1.970% · 0.4268 (3.48×) |
-| 32 | Per-layout | 49.610% · 0.1699 (1.39×) | 48.430% · 0.1691 (1.38×) | 1.960% · 0.2015 (1.64×) |
-
-**Sampled labels** · Count and average of the x and y sample variances with denominator $n-1$.
-
-| Steps | Schedule | Left n | Left variance | Right n | Right variance | Rare n | Rare variance |
-|---:|:---|---:|---:|---:|---:|---:|---:|
-| 4 | Uniform | 4,824 | 1.3656 (11.15×) | 4,711 | 1.3523 (11.04×) | 465 | 4.8754 (39.80×) |
-| 4 | Quadratic | 4,888 | 0.6967 (5.69×) | 4,760 | 0.6847 (5.59×) | 352 | 2.2864 (18.66×) |
-| 4 | Two-piece | 4,872 | 0.5876 (4.80×) | 4,751 | 0.5814 (4.75×) | 377 | 0.8715 (7.11×) |
-| 4 | Network | 4,837 | 1.0617 (8.67×) | 4,731 | 1.0605 (8.66×) | 432 | 4.5117 (36.83×) |
-| 4 | Per-layout | 4,850 | 0.9965 (8.14×) | 4,732 | 0.9850 (8.04×) | 418 | 4.1908 (34.21×) |
-| 32 | Uniform | 4,960 | 0.2682 (2.19×) | 4,843 | 0.2678 (2.19×) | 197 | 0.3654 (2.98×) |
-| 32 | Quadratic | 4,960 | 0.1566 (1.28×) | 4,843 | 0.1560 (1.27×) | 197 | 0.1792 (1.46×) |
-| 32 | Two-piece | 4,956 | 0.1517 (1.24×) | 4,837 | 0.1510 (1.23×) | 207 | 0.1959 (1.60×) |
-| 32 | Network | 4,960 | 0.2868 (2.34×) | 4,843 | 0.2870 (2.34×) | 197 | 0.4241 (3.46×) |
-| 32 | Per-layout | 4,961 | 0.1699 (1.39×) | 4,843 | 0.1690 (1.38×) | 196 | 0.2011 (1.64×) |
-
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s5.0_w0.02.npz)
-
-<a name="separation-50-and-weight-005"></a>
-
-### Separation 5.0 and weight 0.05
-
-[Back to layout table](#layouts)
-
-**4 steps by blob**
-
-![Separate blobs and nearest-mean boundaries at 4 steps, s=5.0, w=0.05](../figures/posterior_blobs/s5.0_w0.05_regions_4.png)
-
-**32 steps by blob**
-
-![Separate blobs and nearest-mean boundaries at 32 steps, s=5.0, w=0.05](../figures/posterior_blobs/s5.0_w0.05_regions_32.png)
-
-**All blobs together**
-
-![Posterior draws for s=5.0, w=0.05](../figures/posterior_blobs/s5.0_w0.05.png)
-
-**EM estimates** · Weight and variance (multiple of target) at the fixed means.
-
-| Steps | Schedule | Left | Right | Rare |
-|---:|:---|:---|:---|:---|
-| 4 | Uniform | 45.864% · 1.4087 (11.50×) | 46.323% · 1.4588 (11.91×) | 7.814% · 4.5875 (37.45×) |
-| 4 | Quadratic | 46.376% · 0.7228 (5.90×) | 46.819% · 0.7404 (6.04×) | 6.805% · 1.4158 (11.56×) |
-| 4 | Two-piece | 46.138% · 0.6005 (4.90×) | 46.490% · 0.6090 (4.97×) | 7.373% · 0.8611 (7.03×) |
-| 4 | Network | 45.963% · 1.1471 (9.36×) | 46.413% · 1.1881 (9.70×) | 7.624% · 3.8598 (31.51×) |
-| 4 | Per-layout | 46.071% · 1.0220 (8.34×) | 46.541% · 1.0605 (8.66×) | 7.388% · 3.2147 (26.24×) |
-| 32 | Uniform | 47.080% · 0.2731 (2.23×) | 47.470% · 0.2772 (2.26×) | 5.450% · 0.3355 (2.74×) |
-| 32 | Quadratic | 47.060% · 0.1584 (1.29×) | 47.470% · 0.1615 (1.32×) | 5.470% · 0.1692 (1.38×) |
-| 32 | Two-piece | 47.030% · 0.1540 (1.26×) | 47.440% · 0.1571 (1.28×) | 5.530% · 0.1650 (1.35×) |
-| 32 | Network | 47.080% · 0.2849 (2.33×) | 47.482% · 0.2904 (2.37×) | 5.438% · 0.3721 (3.04×) |
-| 32 | Per-layout | 47.030% · 0.1606 (1.31×) | 47.460% · 0.1643 (1.34×) | 5.510% · 0.1605 (1.31×) |
-
-**Sampled labels** · Count and average of the x and y sample variances with denominator $n-1$.
-
-| Steps | Schedule | Left n | Left variance | Right n | Right variance | Rare n | Rare variance |
-|---:|:---|---:|---:|---:|---:|---:|---:|
-| 4 | Uniform | 4,582 | 1.3987 (11.42×) | 4,628 | 1.4535 (11.87×) | 790 | 3.4989 (28.56×) |
-| 4 | Quadratic | 4,637 | 0.7210 (5.89×) | 4,680 | 0.7364 (6.01×) | 683 | 1.2628 (10.31×) |
-| 4 | Two-piece | 4,614 | 0.5989 (4.89×) | 4,649 | 0.6070 (4.95×) | 737 | 0.7467 (6.10×) |
-| 4 | Network | 4,590 | 1.1407 (9.31×) | 4,640 | 1.1844 (9.67×) | 770 | 3.0781 (25.13×) |
-| 4 | Per-layout | 4,603 | 1.0170 (8.30×) | 4,652 | 1.0612 (8.66×) | 745 | 2.6659 (21.76×) |
-| 32 | Uniform | 4,708 | 0.2730 (2.23×) | 4,747 | 0.2772 (2.26×) | 545 | 0.3297 (2.69×) |
-| 32 | Quadratic | 4,706 | 0.1584 (1.29×) | 4,747 | 0.1615 (1.32×) | 547 | 0.1670 (1.36×) |
-| 32 | Two-piece | 4,703 | 0.1539 (1.26×) | 4,744 | 0.1570 (1.28×) | 553 | 0.1622 (1.32×) |
-| 32 | Network | 4,708 | 0.2848 (2.33×) | 4,748 | 0.2902 (2.37×) | 544 | 0.3672 (3.00×) |
-| 32 | Per-layout | 4,703 | 0.1606 (1.31×) | 4,746 | 0.1643 (1.34×) | 551 | 0.1587 (1.30×) |
-
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s5.0_w0.05.npz)
-
-<a name="separation-50-and-weight-01"></a>
-
-### Separation 5.0 and weight 0.1
-
-[Back to layout table](#layouts)
-
-**4 steps by blob**
-
-![Separate blobs and nearest-mean boundaries at 4 steps, s=5.0, w=0.1](../figures/posterior_blobs/s5.0_w0.1_regions_4.png)
-
-**32 steps by blob**
-
-![Separate blobs and nearest-mean boundaries at 32 steps, s=5.0, w=0.1](../figures/posterior_blobs/s5.0_w0.1_regions_32.png)
-
-**All blobs together**
-
-![Posterior draws for s=5.0, w=0.1](../figures/posterior_blobs/s5.0_w0.1.png)
-
-**EM estimates** · Weight and variance (multiple of target) at the fixed means.
-
-| Steps | Schedule | Left | Right | Rare |
-|---:|:---|:---|:---|:---|
-| 4 | Uniform | 44.135% · 1.4805 (12.09×) | 43.593% · 1.4683 (11.99×) | 12.272% · 3.3105 (27.02×) |
-| 4 | Quadratic | 44.570% · 0.7471 (6.10×) | 44.005% · 0.7461 (6.09×) | 11.425% · 1.1904 (9.72×) |
-| 4 | Two-piece | 44.381% · 0.6196 (5.06×) | 43.654% · 0.6043 (4.93×) | 11.965% · 0.8240 (6.73×) |
-| 4 | Network | 44.232% · 1.2396 (10.12×) | 43.645% · 1.2228 (9.98×) | 12.123% · 2.8119 (22.95×) |
-| 4 | Per-layout | 44.269% · 1.1929 (9.74×) | 43.672% · 1.1753 (9.59×) | 12.059% · 2.6733 (21.82×) |
-| 32 | Uniform | 45.180% · 0.2760 (2.25×) | 44.691% · 0.2779 (2.27×) | 10.129% · 0.3078 (2.51×) |
-| 32 | Quadratic | 45.170% · 0.1600 (1.31×) | 44.670% · 0.1604 (1.31×) | 10.160% · 0.1688 (1.38×) |
-| 32 | Two-piece | 45.150% · 0.1559 (1.27×) | 44.610% · 0.1552 (1.27×) | 10.240% · 0.1673 (1.37×) |
-| 32 | Network | 45.180% · 0.2817 (2.30×) | 44.680% · 0.2826 (2.31×) | 10.140% · 0.3358 (2.74×) |
-| 32 | Per-layout | 45.170% · 0.1626 (1.33×) | 44.680% · 0.1634 (1.33×) | 10.150% · 0.1716 (1.40×) |
-
-**Sampled labels** · Count and average of the x and y sample variances with denominator $n-1$.
-
-| Steps | Schedule | Left n | Left variance | Right n | Right variance | Rare n | Rare variance |
-|---:|:---|---:|---:|---:|---:|---:|---:|
-| 4 | Uniform | 4,423 | 1.4909 (12.17×) | 4,358 | 1.4658 (11.97×) | 1,219 | 2.8670 (23.40×) |
-| 4 | Quadratic | 4,458 | 0.7470 (6.10×) | 4,399 | 0.7424 (6.06×) | 1,143 | 1.1146 (9.10×) |
-| 4 | Two-piece | 4,439 | 0.6185 (5.05×) | 4,366 | 0.6045 (4.93×) | 1,195 | 0.7485 (6.11×) |
-| 4 | Network | 4,425 | 1.2410 (10.13×) | 4,361 | 1.2186 (9.95×) | 1,214 | 2.5045 (20.45×) |
-| 4 | Per-layout | 4,432 | 1.1953 (9.76×) | 4,366 | 1.1720 (9.57×) | 1,202 | 2.3502 (19.19×) |
-| 32 | Uniform | 4,518 | 0.2759 (2.25×) | 4,469 | 0.2778 (2.27×) | 1,013 | 0.3060 (2.50×) |
-| 32 | Quadratic | 4,517 | 0.1600 (1.31×) | 4,467 | 0.1604 (1.31×) | 1,016 | 0.1677 (1.37×) |
-| 32 | Two-piece | 4,515 | 0.1559 (1.27×) | 4,461 | 0.1553 (1.27×) | 1,024 | 0.1657 (1.35×) |
-| 32 | Network | 4,518 | 0.2816 (2.30×) | 4,468 | 0.2826 (2.31×) | 1,014 | 0.3328 (2.72×) |
-| 32 | Per-layout | 4,517 | 0.1626 (1.33×) | 4,468 | 0.1634 (1.33×) | 1,015 | 0.1706 (1.39×) |
-
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s5.0_w0.1.npz)
-
-<a name="separation-50-and-weight-02"></a>
-
-### Separation 5.0 and weight 0.2
-
-[Back to layout table](#layouts)
-
-**4 steps by blob**
-
-![Separate blobs and nearest-mean boundaries at 4 steps, s=5.0, w=0.2](../figures/posterior_blobs/s5.0_w0.2_regions_4.png)
-
-**32 steps by blob**
-
-![Separate blobs and nearest-mean boundaries at 32 steps, s=5.0, w=0.2](../figures/posterior_blobs/s5.0_w0.2_regions_32.png)
-
-**All blobs together**
-
-![Posterior draws for s=5.0, w=0.2](../figures/posterior_blobs/s5.0_w0.2.png)
-
-**EM estimates** · Weight and variance (multiple of target) at the fixed means.
-
-| Steps | Schedule | Left | Right | Rare |
-|---:|:---|:---|:---|:---|
-| 4 | Uniform | 38.837% · 1.5043 (12.28×) | 39.704% · 1.5200 (12.41×) | 21.460% · 2.4891 (20.32×) |
-| 4 | Quadratic | 39.200% · 0.7486 (6.11×) | 40.187% · 0.7696 (6.28×) | 20.613% · 1.0021 (8.18×) |
-| 4 | Two-piece | 39.099% · 0.6138 (5.01×) | 40.028% · 0.6234 (5.09×) | 20.873% · 0.7240 (5.91×) |
-| 4 | Network | 38.927% · 1.2816 (10.46×) | 39.819% · 1.2994 (10.61×) | 21.254% · 2.1124 (17.24×) |
-| 4 | Per-layout | 38.969% · 1.2134 (9.91×) | 39.872% · 1.2321 (10.06×) | 21.159% · 1.9725 (16.10×) |
-| 32 | Uniform | 39.700% · 0.2764 (2.26×) | 40.603% · 0.2760 (2.25×) | 19.697% · 0.3062 (2.50×) |
-| 32 | Quadratic | 39.680% · 0.1590 (1.30×) | 40.580% · 0.1587 (1.30×) | 19.740% · 0.1723 (1.41×) |
-| 32 | Two-piece | 39.640% · 0.1542 (1.26×) | 40.550% · 0.1544 (1.26×) | 19.810% · 0.1689 (1.38×) |
-| 32 | Network | 39.700% · 0.2755 (2.25×) | 40.620% · 0.2775 (2.26×) | 19.679% · 0.3077 (2.51×) |
-| 32 | Per-layout | 39.480% · 0.3679 (3.00×) | 40.400% · 0.3716 (3.03×) | 20.120% · 0.4673 (3.81×) |
-
-**Sampled labels** · Count and average of the x and y sample variances with denominator $n-1$.
-
-| Steps | Schedule | Left n | Left variance | Right n | Right variance | Rare n | Rare variance |
-|---:|:---|---:|---:|---:|---:|---:|---:|
-| 4 | Uniform | 3,895 | 1.5156 (12.37×) | 3,980 | 1.5338 (12.52×) | 2,125 | 2.2808 (18.62×) |
-| 4 | Quadratic | 3,923 | 0.7519 (6.14×) | 4,021 | 0.7683 (6.27×) | 2,056 | 0.9595 (7.83×) |
-| 4 | Two-piece | 3,910 | 0.6118 (4.99×) | 4,003 | 0.6202 (5.06×) | 2,087 | 0.7005 (5.72×) |
-| 4 | Network | 3,900 | 1.2914 (10.54×) | 3,986 | 1.2998 (10.61×) | 2,114 | 1.9703 (16.08×) |
-| 4 | Per-layout | 3,902 | 1.2178 (9.94×) | 3,991 | 1.2342 (10.08×) | 2,107 | 1.8598 (15.18×) |
-| 32 | Uniform | 3,970 | 0.2764 (2.26×) | 4,061 | 0.2771 (2.26×) | 1,969 | 0.3036 (2.48×) |
-| 32 | Quadratic | 3,968 | 0.1591 (1.30×) | 4,058 | 0.1587 (1.30×) | 1,974 | 0.1722 (1.41×) |
-| 32 | Two-piece | 3,964 | 0.1542 (1.26×) | 4,055 | 0.1544 (1.26×) | 1,981 | 0.1687 (1.38×) |
-| 32 | Network | 3,970 | 0.2755 (2.25×) | 4,062 | 0.2774 (2.26×) | 1,968 | 0.3075 (2.51×) |
-| 32 | Per-layout | 3,948 | 0.3673 (3.00×) | 4,040 | 0.3706 (3.03×) | 2,012 | 0.4587 (3.74×) |
-
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s5.0_w0.2.npz)
 
 ## Reproduction
 

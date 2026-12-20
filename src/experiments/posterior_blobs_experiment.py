@@ -23,14 +23,14 @@ from starter.generate_data import draw
 from starter.starter import sample
 from .learned_schedule_experiment import LearnedScheduleExperiment
 
-SEPARATIONS = (0.4, 1.0, 2.0, 3.0, 4.0, 5.0)
+SEPARATIONS = (0.4, 0.6, 0.8, 1.0, 1.2, 1.6, 2.0, 2.4, 3.2, 4.0)
 WEIGHTS = (0.005, 0.02, 0.05, 0.1, 0.2)
 BUDGETS = (4, 32)
 METHODS = ("uniform", "quadratic", "two_piece", "network", "per_layout")
 BLOBS = ("left", "right", "rare")
 COLORS = ("#2862b8", "#008573", "#ee491c")
 INK = "#172d44"
-# Covers the full range of denoised coordinates across all 300 runs.
+# Covers the full range of denoised coordinates across all 500 runs.
 AXIS_LIMITS = (-10, 10)
 N = 10_000
 SEED = 940
@@ -264,8 +264,8 @@ def plot_overview(index, blob, metric="relative_variance"):
             ticks = [.0003, .001, .003, .01, .03, .1, .25]
             cmap = "YlOrRd"
         else:
-            norm = Normalize(.38, .52)
-            ticks = np.linspace(.38, .52, 8)
+            norm = Normalize(.36, .52)
+            ticks = np.linspace(.36, .52, 9)
             cmap = "YlGnBu"
         tick_labels = [f"{100*x:g}%" for x in ticks]
     else:
@@ -278,7 +278,7 @@ def plot_overview(index, blob, metric="relative_variance"):
         ticks = [2 ** k for k in range(low, high + 1)]
         tick_labels = [f"{x}×" for x in ticks]
         cmap = "YlGnBu"
-    fig, axes = plt.subplots(2, 5, figsize=(15, 8.5), sharex=True, sharey=True)
+    fig, axes = plt.subplots(2, 5, figsize=(15, 11), sharex=True, sharey=True)
     fig.subplots_adjust(left=.075, right=.985, top=.85, bottom=.18, hspace=.24, wspace=.13)
     fig.text(.025, .935, title, color=INK, weight="bold", fontsize=18)
     fig.text(.975, .935, "Rows show separation   /   Columns show initial rare weight",
@@ -314,7 +314,7 @@ def write_report(index, region_index, fitted):
     lines = [r"""# Blob membership and spread after denoising
 
 We fit a separate three-component Gaussian mixture by **expectation-maximization (EM)** to each set of 10,000 denoised points.
-Thirty layouts, five schedules and two step counts give 300 fits. We **fix the three means at their ground-truth positions** and estimate only the weights and variances.
+Ten separations and five rare weights give 50 layouts. With five schedules and two step counts, we fit 500 mixtures. We **fix the three means at their ground-truth positions** and estimate only the weights and variances.
 
 [Fitted weights](#fitted-weights-by-blob) · [Browse layouts](#layouts) · [Relative variance](#relative-variance-by-blob) · [EM parameters](../results/posterior_blobs/em_parameters.csv) · [Region counts](../results/posterior_blobs/regions.csv) · [Sample variances](../results/posterior_blobs/variances.csv) · [Reproduction](#reproduction)
 
@@ -336,11 +336,11 @@ Each cell reports the **fitted EM weight as a percentage**. Read the same cell i
 
 The rare plot uses a logarithmic color scale so weights below 1% remain visible. The two common plots share a linear scale.
 
-![Fitted rare blob weights for all 300 runs](../figures/posterior_blobs/rare_weight.png)
+![Fitted rare blob weights for all 500 runs](../figures/posterior_blobs/rare_weight.png)
 
-![Fitted left blob weights for all 300 runs](../figures/posterior_blobs/left_weight.png)
+![Fitted left blob weights for all 500 runs](../figures/posterior_blobs/left_weight.png)
 
-![Fitted right blob weights for all 300 runs](../figures/posterior_blobs/right_weight.png)
+![Fitted right blob weights for all 500 runs](../figures/posterior_blobs/right_weight.png)
 
 ### Rare counts at separation 2.0 and weight 0.005
 
@@ -379,7 +379,7 @@ At [separation 0.4 and weight 0.005](#separation-04-and-weight-0005), the 32-ste
     lines.append(r"""
 ## Median EM variance
 
-Each cell reports the median fitted variance over 30 layouts and its ratio to the clean variance **0.1225**.
+Each cell reports the median fitted variance over 50 layouts and its ratio to the clean variance **0.1225**.
 The clean variance serves as a benchmark here. Each fitted component has its own estimated variance per axis.
 EM uses posterior probabilities and squared distances from the fixed center. The sample variances use randomly drawn labels and deviations from each group's sample mean. Both quantities appear in the layout tables.
 
@@ -396,19 +396,19 @@ EM uses posterior probabilities and squared distances from the fixed center. The
     lines.append(r"""
 ## Relative variance by blob
 
-Each heatmap shows all 300 runs on the same logarithmic color scale. Each cell divides the fitted variance by 0.1225. A value of 1.00× matches the clean variance.
+Each heatmap shows all 500 runs on the same logarithmic color scale. Each cell divides the fitted variance by 0.1225. A value of 1.00× matches the clean variance.
 
 ### Left common blob
 
-![Left common blob relative variance for all 300 runs](../figures/posterior_blobs/left_variance.png)
+![Left common blob relative variance for all 500 runs](../figures/posterior_blobs/left_variance.png)
 
 ### Right common blob
 
-![Right common blob relative variance for all 300 runs](../figures/posterior_blobs/right_variance.png)
+![Right common blob relative variance for all 500 runs](../figures/posterior_blobs/right_variance.png)
 
 ### Rare blob
 
-![Rare blob relative variance for all 300 runs](../figures/posterior_blobs/rare_variance.png)
+![Rare blob relative variance for all 500 runs](../figures/posterior_blobs/rare_variance.png)
 
 ## How a point gets its color
 
@@ -443,8 +443,7 @@ The [factor sweep](FACTOR_SWEEP.md) defines the schedules. Uniform spaces steps 
 Network predicts the grid from the layout. Per-layout fits one grid for each layout and step count.
 Both learned methods trained against a smoothed nearest-mean region objective. The labels here come from the fitted EM posterior.
 
-We reused the saved networks and 40 matching per-layout grids. For separations 3.0 and 5.0 we fitted [20 additional grids](../results/posterior_blobs/extra_schedules.json) on independent draws with the original optimizer and settings (300 iterations of 8,192 points each).
-At separation **5.0** the network extrapolates beyond its training range of 0.4 to 4.0.
+We reused the saved networks and [100 per-layout grids](../results/learned_schedule/schedules.json) from the factor sweep, one grid for each layout and step count.
 
 <a name="layouts"></a>
 
@@ -482,8 +481,10 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
                       "|---:|:---|---:|---:|---:|---:|---:|---:|"])
         for steps, method in product(BUDGETS, METHODS):
             groups = [index[s, w, steps, method, blob] for blob in BLOBS]
-            values = " | ".join(f"{r['count']:,} | {r['mean_variance']:.4f} ({r['relative_variance']:.2f}×)"
-                                for r in groups)
+            values = " | ".join(
+                f"{r['count']:,} | {r['mean_variance']:.4f} ({r['relative_variance']:.2f}×)"
+                if r["count"] > 1 else f"{r['count']} | Undefined (n < 2)"
+                for r in groups)
             lines.append(f"| {steps} | {display_name(method)} | {values} |")
         lines.extend(["", f"{back_link} · [Sample arrays](../results/posterior_blobs/samples/{name}.npz)"])
 

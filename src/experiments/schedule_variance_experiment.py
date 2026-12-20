@@ -12,11 +12,12 @@ from models import ROOT
 from models.blob_em import fit_blobs
 from models.learned_schedule import SIGMA, TERMINAL_VARIANCE
 from starter.starter import sample
-from .posterior_blobs_experiment import BLOBS, N, SEPARATIONS, WEIGHTS, layout_name
+from .posterior_blobs_experiment import BLOBS, N, WEIGHTS, layout_name
 from .posterior_blobs_experiment import RESULTS as POSTERIOR_RESULTS
 
 SEED = 940
 N_GRIDS = 100
+SEPARATIONS = (0.4, 1.0, 2.0, 3.0, 4.0, 5.0)
 LAYOUTS = tuple(product(SEPARATIONS, WEIGHTS))
 RESULTS = ROOT / "results" / "schedule_variance"
 FIGURES = ROOT / "figures" / "schedule_variance"
