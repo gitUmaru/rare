@@ -432,28 +432,30 @@ class FactorSweepExperiment(Experiment):
         plt.close(fig)
         return path
 
-    def _comparison_panels(self, records, metric, budgets=None, schedules=None):
-        if schedules is None:
-            schedules = ["uniform", *self.learned_schedules]
-        index = self._index(records)
-        budgets = self.comparison_budgets if budgets is None else budgets
-        # Each array is indexed by separation, weight, schedule.
-        values = np.stack([self._array(index, b, metric, schedules).numpy() for b in budgets])
-        return schedules, budgets, values
+    def _comparison_panels(self, records, schedules, budgets, *, relative=False, ratio=False):
+        if relative and ratio:
+            raise ValueError("Choose either relative error or probability ratio")
 
-    def figure_heatmaps(self, records, relative=False, hand_designed=False):
-        schedules = self.schedules + self.extra_schedules if hand_designed else None
-        budgets = [b for b in (8, 32) if b in self.comparison_budgets]
-        if hand_designed and self.extra_schedules:
-            budgets = [b for b in budgets if b in self.extra_budgets]
-        if not budgets:
-            return None
-
-        def error(q, p):
+        def metric(q, p):
+            if ratio:
+                return q / p
             signed = 100.0 * (q - p)
             return signed / p if relative else signed
 
-        schedules, _, values = self._comparison_panels(records, error, budgets, schedules)
+        budgets = [b for b in budgets if all(b in self._schedule_budgets(s) for s in schedules)]
+        if not budgets:
+            return budgets, None
+        index = self._index(records)
+        # Each array is indexed by separation, weight, schedule.
+        values = np.stack([self._array(index, b, metric, schedules).numpy() for b in budgets])
+        return budgets, values
+
+    def figure_heatmaps(self, records, relative=False, hand_designed=False):
+        schedules = self.schedules + self.extra_schedules if hand_designed else ["uniform", *self.learned_schedules]
+        budgets = [b for b in (8, 32) if b in self.comparison_budgets]
+        budgets, values = self._comparison_panels(records, schedules, budgets, relative=relative)
+        if not budgets:
+            return None
         filename = "factor_sweep_heatmaps_hand" if hand_designed else "factor_sweep_heatmaps"
         if relative:
             title, units = "Relative error (q − p) / p", "percent"
@@ -492,19 +494,30 @@ class FactorSweepExperiment(Experiment):
         fig.colorbar(im, ax=axes, label=units, shrink=0.85)
         return self._save_figure(fig, filename + ".png")
 
-    def figure_curves(self, records, ratio=False):
+    def figure_curves(self, records, ratio=False, *, relative=False):
+        schedules = [*self.schedules, *self.extra_schedules, *self.learned_schedules]
+        budgets, values = self._comparison_panels(
+            records, schedules, self.comparison_budgets, relative=relative, ratio=ratio)
+        if not budgets:
+            return None
+        filename = "factor_sweep_curves"
         if ratio:
-            schedules, budgets, values = self._comparison_panels(records, lambda q, p: q / p)
             title, ylabel, reference = "Ratio of rare-region probabilities", "q / p", 1
-            filename = "factor_sweep_curves_ratio.png"
+            filename += "_ratio"
+        elif relative:
+            title, ylabel, reference = "Relative rare-region error", "(q − p) / p (%)", 0
+            filename += "_relative"
         else:
-            schedules, budgets, values = self._comparison_panels(records, lambda q, p: 100.0 * (q - p))
             title, ylabel, reference = "Signed rare-region error", "q − p (pp)", 0
-            filename = "factor_sweep_curves.png"
         fig, axes = plt.subplots(len(schedules), len(budgets), squeeze=False, sharex=True, sharey=True,
                                  figsize=(3.65 * len(budgets), 2.15 * len(schedules) + 1.1))
+        if relative:
+            axes[0, 0].set_yscale("symlog", linthresh=1)
+            axes[0, 0].yaxis.set_major_formatter(ScalarFormatter())
         colors = plt.get_cmap("viridis")(np.linspace(0.0, 0.88, len(self.weights)))
+        tall = len(schedules) > 4
         for row, schedule in enumerate(schedules):
+            label = SCHEDULE_LABELS[schedule] if schedule in self.learned_schedules or not tall else schedule
             for col, budget in enumerate(budgets):
                 ax = axes[row, col]
                 for j, (color, w) in enumerate(zip(colors, self.weights)):
@@ -515,10 +528,12 @@ class FactorSweepExperiment(Experiment):
                 ax.set_xticks(self.separations, [f"{s:g}" for s in self.separations], fontsize=8)
                 ax.minorticks_off()
                 ax.grid(alpha=0.25)
-                if row == 0:
+                if row == 0 or (tall and row == len(schedules) - len(self.learned_schedules)):
                     ax.set_title(f"N = {budget}")
+                    if tall:
+                        ax.tick_params(top=True, labeltop=True)
                 if col == 0:
-                    ax.set_ylabel(f"{SCHEDULE_LABELS[schedule]}\n{ylabel}")
+                    ax.set_ylabel(f"{label}\n{ylabel}")
                 if row == len(schedules) - 1:
                     ax.set_xlabel("separation s")
         if ratio:
@@ -527,11 +542,14 @@ class FactorSweepExperiment(Experiment):
             low, high = axes[0, 0].get_ylim()
             axes[0, 0].set_yticks([v for v in ticks if low <= v <= high])
             axes[0, 0].yaxis.set_major_formatter(ScalarFormatter())
-        fig.suptitle(title)
+        fig.suptitle(title, y=0.995 if tall else 0.98)
         handles, labels = axes[0, 0].get_legend_handles_labels()
-        fig.legend(handles, labels, loc="lower center", ncol=min(len(labels), 6), frameon=False)
-        fig.tight_layout(rect=(0, 0.06, 1, 1))
-        return self._save_figure(fig, filename)
+        ncol = min(len(labels), 6)
+        fig.legend(handles, labels, loc="lower center", ncol=ncol, frameon=False)
+        if tall:
+            fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.5, 0.985), ncol=ncol, frameon=False)
+        fig.tight_layout(rect=(0, 0.025, 1, 0.98) if tall else (0, 0.06, 1, 1))
+        return self._save_figure(fig, filename + ".png")
 
     def figure_budget(self, analysis):
         schedules = [*self.schedules, *self.learned_schedules]
@@ -670,7 +688,9 @@ class FactorSweepExperiment(Experiment):
         figures = (self.figure_heatmaps(records), self.figure_heatmaps(records, relative=True),
                    self.figure_heatmaps(records, hand_designed=True),
                    self.figure_heatmaps(records, relative=True, hand_designed=True),
-                   self.figure_curves(records), self.figure_curves(records, ratio=True), self.figure_budget(analysis),
+                   self.figure_curves(records), self.figure_curves(records, relative=True),
+                   self.figure_curves(records, ratio=True),
+                   self.figure_budget(analysis),
                    self.figure_schedule_placement(), self.figure_schedule_performance(sched),
                    self.figure_schedule_best(sched))
         for fig in figures:
