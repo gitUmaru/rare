@@ -23,7 +23,7 @@ LAYOUTS = tuple(product(SEPARATIONS, WEIGHTS))
 RESULTS = ROOT / "results" / "schedule_variance"
 FIGURES = ROOT / "figures" / "schedule_variance"
 REPORT_FIGURES = ROOT / "report" / "Figures"
-REPORT = ROOT / "docs" / "SCHEDULE_VARIANCE.md"
+REPORT = ROOT / "docs" / "0_foundations" / "SCHEDULE_VARIANCE.md"
 
 
 def sample_grids():
@@ -152,7 +152,7 @@ def write_report(rows, values):
 
 We sampled **100 four-step schedules**. Each schedule stayed fixed across all 30 combinations of separation and initial rare weight. Each fit used 10,000 denoised points with the three means fixed at their ground-truth locations.
 
-[All schedules](#all-schedules) · [Layout heatmaps](#layout-heatmaps) · [Summary CSV](../results/schedule_variance/summary.csv) · [All 3,000 fits](../results/schedule_variance/fits.csv) · [Method](#method)
+[All schedules](#all-schedules) · [Layout heatmaps](#layout-heatmaps) · [Summary CSV](../../results/schedule_variance/summary.csv) · [All 3,000 fits](../../results/schedule_variance/fits.csv) · [Method](#method)
 
 ## Results
 """]
@@ -181,8 +181,8 @@ We sampled **100 four-step schedules**. Each schedule stayed fixed across all 30
 ## Method
 
 - For each schedule, draw three independent noise standard deviations uniformly on $(0,4)$ with NumPy seed 940. Sort them in descending order between 4 and 0. Square these five levels to obtain the variance grid from 16 to 0.
-- Cross the six separations 0.4, 1, 2, 3, 4, 5 with the five initial rare weights 0.005, 0.02, 0.05, 0.1, 0.2. Reuse the [posterior experiment's noisy starts](../results/posterior_blobs/samples/) for every schedule within each layout.
-- Run four [explicit Euler steps](../src/starter/starter.py) with the exact score. Fit [EM](../src/models/blob_em.py) separately to each output, keeping means fixed at $(-s,0)$, $(s,0)$ and $(0,s)$. Initialize weights at $((1-w)/2,(1-w)/2,w)$ and per-axis variances at 0.1225. Update only the weights and one variance per blob. Use the EM estimates directly, before sampling labels.
+- Cross the six separations 0.4, 1, 2, 3, 4, 5 with the five initial rare weights 0.005, 0.02, 0.05, 0.1, 0.2. Reuse the [posterior experiment's noisy starts](../../results/posterior_blobs/samples/) for every schedule within each layout.
+- Run four [explicit Euler steps](../../src/starter/starter.py) with the exact score. Fit [EM](../../src/models/blob_em.py) separately to each output, keeping means fixed at $(-s,0)$, $(s,0)$ and $(0,s)$. Initialize weights at $((1-w)/2,(1-w)/2,w)$ and per-axis variances at 0.1225. Update only the weights and one variance per blob. Use the EM estimates directly, before sampling labels.
 
 For schedule $g$ and blob $b$, let $v_{g,b,i}$ denote its fitted variance in layout $i$. The main table reports the **sample variance of those 30 fitted variances**, giving each layout equal weight.
 
@@ -215,11 +215,11 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
         lines.extend(["", f'<a name="{name.lower()}"></a>', "", f"### {name}", "",
                       "[Back to all schedules](#all-schedules)", "",
                       f"![{name} fitted variances by separation and weight for the three blobs]"
-                      f"(../figures/schedule_variance/{name}.png)"])
+                      f"(../../figures/schedule_variance/{name}.png)"])
     lines.append("""
 ## Reproduction
 
-From the repository root, run the [experiment](../src/experiments/schedule_variance_experiment.py) with
+From the repository root, run the [experiment](../../src/experiments/schedule_variance_experiment.py) with
 
     PYTHONPATH=src python3 -m experiments.schedule_variance_experiment
 

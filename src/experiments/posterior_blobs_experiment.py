@@ -38,7 +38,7 @@ SEED = 940
 RESULTS = ROOT / "results" / "posterior_blobs"
 FIGURES = ROOT / "figures" / "posterior_blobs"
 REPORT_FIGURES = ROOT / "report" / "Figures"
-REPORT = ROOT / "docs" / "POSTERIOR_BLOBS.md"
+REPORT = ROOT / "docs" / "0_foundations" / "POSTERIOR_BLOBS.md"
 
 
 def fit_extra(job):
@@ -419,7 +419,7 @@ def write_report(index, region_index, fitted, comparison):
 We fit a separate three-component Gaussian mixture by **expectation-maximization (EM)** to each set of 10,000 denoised points.
 Ten separations and five rare weights give 50 layouts. The variance comparison covers 11 schedules at 4 and 32 steps (1,100 fits). The weight plots, region counts and layout tables cover five of those schedules (500 fits). We **fix the three means at their ground-truth positions** and estimate only the weights and variances.
 
-[Fitted weights](#fitted-weights-by-blob) · [Browse layouts](#layouts) · [Variance heatmaps](#absolute-variance-by-blob) · [Variance data](../results/posterior_blobs/variance_comparison.csv) · [EM parameters](../results/posterior_blobs/em_parameters.csv) · [Region counts](../results/posterior_blobs/regions.csv) · [Sample variances](../results/posterior_blobs/variances.csv) · [Reproduction](#reproduction)
+[Fitted weights](#fitted-weights-by-blob) · [Browse layouts](#layouts) · [Variance heatmaps](#absolute-variance-by-blob) · [Variance data](../../results/posterior_blobs/variance_comparison.csv) · [EM parameters](../../results/posterior_blobs/em_parameters.csv) · [Region counts](../../results/posterior_blobs/regions.csv) · [Sample variances](../../results/posterior_blobs/variances.csv) · [Reproduction](#reproduction)
 
 ## Interpreting the fits
 
@@ -439,11 +439,11 @@ Each cell reports the **fitted EM weight as a percentage**. Read the same cell i
 
 The rare plot uses a logarithmic color scale so weights below 1% remain visible. The two common plots share a linear scale.
 
-![Fitted rare blob weights for all 500 runs](../figures/posterior_blobs/rare_weight.png)
+![Fitted rare blob weights for all 500 runs](../../figures/posterior_blobs/rare_weight.png)
 
-![Fitted left blob weights for all 500 runs](../figures/posterior_blobs/left_weight.png)
+![Fitted left blob weights for all 500 runs](../../figures/posterior_blobs/left_weight.png)
 
-![Fitted right blob weights for all 500 runs](../figures/posterior_blobs/right_weight.png)
+![Fitted right blob weights for all 500 runs](../../figures/posterior_blobs/right_weight.png)
 
 ### Rare counts at separation 2.0 and weight 0.005
 
@@ -500,23 +500,23 @@ EM uses posterior probabilities and squared distances from the fixed center. The
 
 Each heatmap compares [eight hand-designed and three learned schedules](FACTOR_SWEEP.md#hand-designed-and-learned-step-schedules) at **4 and 32 steps**.
 Each cell shows the fitted EM variance per axis, rounded to three decimal places. Rows show separation and columns show initial rare weight.
-All three figures use the same logarithmic color scale. Select a figure to see it at full resolution or [download the values](../results/posterior_blobs/variance_comparison.csv).
+All three figures use the same logarithmic color scale. Select a figure to see it at full resolution or [download the values](../../results/posterior_blobs/variance_comparison.csv).
 
 ### Left common blob
 
-[![Left common blob absolute variance across 11 schedules at 4 and 32 steps](../figures/posterior_blobs/left_variance.png)](../figures/posterior_blobs/left_variance.png)
+[![Left common blob absolute variance across 11 schedules at 4 and 32 steps](../../figures/posterior_blobs/left_variance.png)](../../figures/posterior_blobs/left_variance.png)
 
 ### Right common blob
 
-[![Right common blob absolute variance across 11 schedules at 4 and 32 steps](../figures/posterior_blobs/right_variance.png)](../figures/posterior_blobs/right_variance.png)
+[![Right common blob absolute variance across 11 schedules at 4 and 32 steps](../../figures/posterior_blobs/right_variance.png)](../../figures/posterior_blobs/right_variance.png)
 
 ### Rare blob
 
-[![Rare blob absolute variance across 11 schedules at 4 and 32 steps](../figures/posterior_blobs/rare_variance.png)](../figures/posterior_blobs/rare_variance.png)
+[![Rare blob absolute variance across 11 schedules at 4 and 32 steps](../../figures/posterior_blobs/rare_variance.png)](../../figures/posterior_blobs/rare_variance.png)
 
 ## How a point gets its color
 
-The [EM implementation](../src/models/blob_em.py) uses one initialization per run. The first E-step uses means $(-s,0)$, $(s,0)$ and $(0,s)$, per-axis variances $0.35^2=0.1225$ and weights $((1-w)/2,(1-w)/2,w)$.
+The [EM implementation](../../src/models/blob_em.py) uses one initialization per run. The first E-step uses means $(-s,0)$, $(s,0)$ and $(0,s)$, per-axis variances $0.35^2=0.1225$ and weights $((1-w)/2,(1-w)/2,w)$.
 Every M-step keeps the means fixed and updates only the component weights and per-axis variances.
 
 For point $z_i$, the E-step computes probabilities using the current weights $\pi_k$, fixed means $\mu_k$ and per-axis variances $v_k$ in two dimensions.
@@ -539,8 +539,8 @@ EM parameters use the full probabilities. A fitted component is an estimate from
 
 ## Sampling setup
 
-The [starter generator](../src/starter/generate_data.py) draws from the mixture with variance $0.35^2+16$ per axis.
-The [starter sampler](../src/starter/starter.py) uses the exact score and explicit Euler steps from added variance 16 to 0.
+The [starter generator](../../src/starter/generate_data.py) draws from the mixture with variance $0.35^2+16$ per axis.
+The [starter sampler](../../src/starter/starter.py) uses the exact score and explicit Euler steps from added variance 16 to 0.
 All 22 runs within a layout share the same 10,000 noisy inputs. The ten runs in the layout tables also share one independent uniform draw per point for sampling posterior labels.
 The variance comparison reuses those ten EM fits and fits the other six schedules at both step counts using the same fixed means.
 
@@ -548,7 +548,7 @@ The [factor sweep](FACTOR_SWEEP.md) defines the schedules. Uniform spaces steps 
 Shared uses one learned grid per step count across all layouts. Network predicts the grid from the layout. Per-layout fits one grid for each layout and step count.
 All three learned methods trained against a smoothed nearest-mean region objective. The labels here come from the fitted EM posterior.
 
-We reused the saved networks and the [shared and per-layout grids](../results/learned_schedule/schedules.json) from the factor sweep.
+We reused the saved networks and the [shared and per-layout grids](../../results/learned_schedule/schedules.json) from the factor sweep.
 
 <a name="layouts"></a>
 
@@ -571,9 +571,9 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
         for steps in BUDGETS:
             lines.extend([f"**{steps} steps by blob**", "",
                           f"![Separate blobs and nearest-mean boundaries at {steps} steps, s={s}, w={w}]"
-                          f"(../figures/posterior_blobs/{name}_regions_{steps}.png)", ""])
+                          f"(../../figures/posterior_blobs/{name}_regions_{steps}.png)", ""])
         lines.extend(["**All blobs together**", "",
-                      f"![Posterior draws for s={s}, w={w}](../figures/posterior_blobs/{name}.png)", "",
+                      f"![Posterior draws for s={s}, w={w}](../../figures/posterior_blobs/{name}.png)", "",
                       "**EM estimates** · Weight and per-axis variance at the fixed means.", "",
                       "| Steps | Schedule | Left | Right | Rare |", "|---:|:---|:---|:---|:---|"])
         for steps, method in product(BUDGETS, METHODS):
@@ -591,7 +591,7 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
                 if r["count"] > 1 else f"{r['count']} | Undefined (n < 2)"
                 for r in groups)
             lines.append(f"| {steps} | {display_name(method)} | {values} |")
-        lines.extend(["", f"{back_link} · [Sample arrays](../results/posterior_blobs/samples/{name}.npz)"])
+        lines.extend(["", f"{back_link} · [Sample arrays](../../results/posterior_blobs/samples/{name}.npz)"])
 
     lines.append("""
 ## Reproduction
@@ -602,8 +602,8 @@ From the repository root, with NumPy, SciPy, PyTorch and Matplotlib installed, r
 
 Add `--reuse-samples` to keep the saved denoised coordinates and uniform draws, refit EM, replace labels and regenerate the plots and tables.
 
-The [experiment script](../src/experiments/posterior_blobs_experiment.py) uses seed 940 with separate streams for noisy inputs and posterior draws per layout.
-Each [NPZ archive](../results/posterior_blobs/samples/) contains the original generation parameters, `terminal` inputs, `label_uniforms`, and ten outputs.
+The [experiment script](../../src/experiments/posterior_blobs_experiment.py) uses seed 940 with separate streams for noisy inputs and posterior draws per layout.
+Each [NPZ archive](../../results/posterior_blobs/samples/) contains the original generation parameters, `terminal` inputs, `label_uniforms`, and ten outputs.
 For example, `two_piece_32` is the array of 10,000 denoised coordinate pairs, `two_piece_32_grid` gives its noise variances and `two_piece_32_labels` gives its sampled labels (0 left, 1 right, 2 rare).
 The fixed centers are stored in `two_piece_32_em_means`. The estimates are stored in `two_piece_32_em_variances` and `two_piece_32_em_weights`.
 Use `models.blob_em.posterior(points, means, variances, weights)` with those arrays to recover the probabilities.

@@ -2,7 +2,7 @@
 
 We sampled **100 four-step schedules**. Each schedule stayed fixed across all 30 combinations of separation and initial rare weight. Each fit used 10,000 denoised points with the three means fixed at their ground-truth locations.
 
-[All schedules](#all-schedules) · [Layout heatmaps](#layout-heatmaps) · [Summary CSV](../results/schedule_variance/summary.csv) · [All 3,000 fits](../results/schedule_variance/fits.csv) · [Method](#method)
+[All schedules](#all-schedules) · [Layout heatmaps](#layout-heatmaps) · [Summary CSV](../../results/schedule_variance/summary.csv) · [All 3,000 fits](../../results/schedule_variance/fits.csv) · [Method](#method)
 
 ## Results
 
@@ -23,8 +23,8 @@ Low variation means consistent spread across layouts. For example, the mean rare
 ## Method
 
 - For each schedule, draw three independent noise standard deviations uniformly on $(0,4)$ with NumPy seed 940. Sort them in descending order between 4 and 0. Square these five levels to obtain the variance grid from 16 to 0.
-- Cross the six separations 0.4, 1, 2, 3, 4, 5 with the five initial rare weights 0.005, 0.02, 0.05, 0.1, 0.2. Reuse the [posterior experiment's noisy starts](../results/posterior_blobs/samples/) for every schedule within each layout.
-- Run four [explicit Euler steps](../src/starter/starter.py) with the exact score. Fit [EM](../src/models/blob_em.py) separately to each output, keeping means fixed at $(-s,0)$, $(s,0)$ and $(0,s)$. Initialize weights at $((1-w)/2,(1-w)/2,w)$ and per-axis variances at 0.1225. Update only the weights and one variance per blob. Use the EM estimates directly, before sampling labels.
+- Cross the six separations 0.4, 1, 2, 3, 4, 5 with the five initial rare weights 0.005, 0.02, 0.05, 0.1, 0.2. Reuse the [posterior experiment's noisy starts](../../results/posterior_blobs/samples/) for every schedule within each layout.
+- Run four [explicit Euler steps](../../src/starter/starter.py) with the exact score. Fit [EM](../../src/models/blob_em.py) separately to each output, keeping means fixed at $(-s,0)$, $(s,0)$ and $(0,s)$. Initialize weights at $((1-w)/2,(1-w)/2,w)$ and per-axis variances at 0.1225. Update only the weights and one variance per blob. Use the EM estimates directly, before sampling labels.
 
 For schedule $g$ and blob $b$, let $v_{g,b,i}$ denote its fitted variance in layout $i$. The main table reports the **sample variance of those 30 fitted variances**, giving each layout equal weight.
 
@@ -154,7 +154,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S068 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S068.png)
+![S068 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S068.png)
 
 <a name="s008"></a>
 
@@ -162,7 +162,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S008 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S008.png)
+![S008 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S008.png)
 
 <a name="s083"></a>
 
@@ -170,7 +170,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S083 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S083.png)
+![S083 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S083.png)
 
 <a name="s074"></a>
 
@@ -178,7 +178,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S074 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S074.png)
+![S074 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S074.png)
 
 <a name="s087"></a>
 
@@ -186,7 +186,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S087 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S087.png)
+![S087 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S087.png)
 
 <a name="s010"></a>
 
@@ -194,7 +194,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S010 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S010.png)
+![S010 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S010.png)
 
 <a name="s082"></a>
 
@@ -202,7 +202,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S082 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S082.png)
+![S082 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S082.png)
 
 <a name="s056"></a>
 
@@ -210,7 +210,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S056 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S056.png)
+![S056 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S056.png)
 
 <a name="s066"></a>
 
@@ -218,7 +218,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S066 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S066.png)
+![S066 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S066.png)
 
 <a name="s052"></a>
 
@@ -226,7 +226,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S052 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S052.png)
+![S052 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S052.png)
 
 <a name="s025"></a>
 
@@ -234,7 +234,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S025 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S025.png)
+![S025 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S025.png)
 
 <a name="s076"></a>
 
@@ -242,7 +242,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S076 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S076.png)
+![S076 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S076.png)
 
 <a name="s054"></a>
 
@@ -250,7 +250,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S054 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S054.png)
+![S054 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S054.png)
 
 <a name="s051"></a>
 
@@ -258,7 +258,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S051 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S051.png)
+![S051 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S051.png)
 
 <a name="s069"></a>
 
@@ -266,7 +266,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S069 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S069.png)
+![S069 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S069.png)
 
 <a name="s048"></a>
 
@@ -274,7 +274,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S048 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S048.png)
+![S048 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S048.png)
 
 <a name="s027"></a>
 
@@ -282,7 +282,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S027 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S027.png)
+![S027 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S027.png)
 
 <a name="s012"></a>
 
@@ -290,7 +290,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S012 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S012.png)
+![S012 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S012.png)
 
 <a name="s032"></a>
 
@@ -298,7 +298,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S032 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S032.png)
+![S032 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S032.png)
 
 <a name="s079"></a>
 
@@ -306,7 +306,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S079 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S079.png)
+![S079 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S079.png)
 
 <a name="s067"></a>
 
@@ -314,7 +314,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S067 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S067.png)
+![S067 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S067.png)
 
 <a name="s057"></a>
 
@@ -322,7 +322,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S057 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S057.png)
+![S057 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S057.png)
 
 <a name="s002"></a>
 
@@ -330,7 +330,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S002 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S002.png)
+![S002 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S002.png)
 
 <a name="s086"></a>
 
@@ -338,7 +338,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S086 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S086.png)
+![S086 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S086.png)
 
 <a name="s016"></a>
 
@@ -346,7 +346,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S016 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S016.png)
+![S016 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S016.png)
 
 <a name="s095"></a>
 
@@ -354,7 +354,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S095 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S095.png)
+![S095 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S095.png)
 
 <a name="s021"></a>
 
@@ -362,7 +362,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S021 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S021.png)
+![S021 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S021.png)
 
 <a name="s003"></a>
 
@@ -370,7 +370,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S003 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S003.png)
+![S003 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S003.png)
 
 <a name="s060"></a>
 
@@ -378,7 +378,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S060 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S060.png)
+![S060 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S060.png)
 
 <a name="s019"></a>
 
@@ -386,7 +386,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S019 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S019.png)
+![S019 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S019.png)
 
 <a name="s072"></a>
 
@@ -394,7 +394,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S072 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S072.png)
+![S072 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S072.png)
 
 <a name="s085"></a>
 
@@ -402,7 +402,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S085 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S085.png)
+![S085 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S085.png)
 
 <a name="s029"></a>
 
@@ -410,7 +410,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S029 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S029.png)
+![S029 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S029.png)
 
 <a name="s007"></a>
 
@@ -418,7 +418,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S007 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S007.png)
+![S007 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S007.png)
 
 <a name="s017"></a>
 
@@ -426,7 +426,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S017 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S017.png)
+![S017 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S017.png)
 
 <a name="s023"></a>
 
@@ -434,7 +434,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S023 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S023.png)
+![S023 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S023.png)
 
 <a name="s044"></a>
 
@@ -442,7 +442,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S044 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S044.png)
+![S044 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S044.png)
 
 <a name="s071"></a>
 
@@ -450,7 +450,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S071 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S071.png)
+![S071 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S071.png)
 
 <a name="s038"></a>
 
@@ -458,7 +458,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S038 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S038.png)
+![S038 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S038.png)
 
 <a name="s036"></a>
 
@@ -466,7 +466,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S036 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S036.png)
+![S036 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S036.png)
 
 <a name="s058"></a>
 
@@ -474,7 +474,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S058 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S058.png)
+![S058 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S058.png)
 
 <a name="s093"></a>
 
@@ -482,7 +482,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S093 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S093.png)
+![S093 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S093.png)
 
 <a name="s030"></a>
 
@@ -490,7 +490,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S030 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S030.png)
+![S030 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S030.png)
 
 <a name="s020"></a>
 
@@ -498,7 +498,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S020 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S020.png)
+![S020 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S020.png)
 
 <a name="s005"></a>
 
@@ -506,7 +506,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S005 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S005.png)
+![S005 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S005.png)
 
 <a name="s026"></a>
 
@@ -514,7 +514,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S026 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S026.png)
+![S026 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S026.png)
 
 <a name="s009"></a>
 
@@ -522,7 +522,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S009 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S009.png)
+![S009 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S009.png)
 
 <a name="s077"></a>
 
@@ -530,7 +530,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S077 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S077.png)
+![S077 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S077.png)
 
 <a name="s047"></a>
 
@@ -538,7 +538,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S047 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S047.png)
+![S047 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S047.png)
 
 <a name="s097"></a>
 
@@ -546,7 +546,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S097 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S097.png)
+![S097 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S097.png)
 
 <a name="s088"></a>
 
@@ -554,7 +554,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S088 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S088.png)
+![S088 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S088.png)
 
 <a name="s098"></a>
 
@@ -562,7 +562,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S098 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S098.png)
+![S098 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S098.png)
 
 <a name="s073"></a>
 
@@ -570,7 +570,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S073 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S073.png)
+![S073 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S073.png)
 
 <a name="s024"></a>
 
@@ -578,7 +578,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S024 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S024.png)
+![S024 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S024.png)
 
 <a name="s018"></a>
 
@@ -586,7 +586,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S018 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S018.png)
+![S018 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S018.png)
 
 <a name="s043"></a>
 
@@ -594,7 +594,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S043 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S043.png)
+![S043 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S043.png)
 
 <a name="s100"></a>
 
@@ -602,7 +602,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S100 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S100.png)
+![S100 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S100.png)
 
 <a name="s011"></a>
 
@@ -610,7 +610,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S011 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S011.png)
+![S011 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S011.png)
 
 <a name="s033"></a>
 
@@ -618,7 +618,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S033 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S033.png)
+![S033 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S033.png)
 
 <a name="s090"></a>
 
@@ -626,7 +626,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S090 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S090.png)
+![S090 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S090.png)
 
 <a name="s096"></a>
 
@@ -634,7 +634,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S096 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S096.png)
+![S096 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S096.png)
 
 <a name="s084"></a>
 
@@ -642,7 +642,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S084 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S084.png)
+![S084 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S084.png)
 
 <a name="s046"></a>
 
@@ -650,7 +650,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S046 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S046.png)
+![S046 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S046.png)
 
 <a name="s091"></a>
 
@@ -658,7 +658,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S091 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S091.png)
+![S091 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S091.png)
 
 <a name="s004"></a>
 
@@ -666,7 +666,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S004 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S004.png)
+![S004 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S004.png)
 
 <a name="s099"></a>
 
@@ -674,7 +674,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S099 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S099.png)
+![S099 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S099.png)
 
 <a name="s015"></a>
 
@@ -682,7 +682,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S015 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S015.png)
+![S015 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S015.png)
 
 <a name="s040"></a>
 
@@ -690,7 +690,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S040 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S040.png)
+![S040 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S040.png)
 
 <a name="s014"></a>
 
@@ -698,7 +698,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S014 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S014.png)
+![S014 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S014.png)
 
 <a name="s094"></a>
 
@@ -706,7 +706,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S094 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S094.png)
+![S094 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S094.png)
 
 <a name="s075"></a>
 
@@ -714,7 +714,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S075 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S075.png)
+![S075 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S075.png)
 
 <a name="s028"></a>
 
@@ -722,7 +722,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S028 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S028.png)
+![S028 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S028.png)
 
 <a name="s006"></a>
 
@@ -730,7 +730,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S006 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S006.png)
+![S006 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S006.png)
 
 <a name="s039"></a>
 
@@ -738,7 +738,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S039 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S039.png)
+![S039 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S039.png)
 
 <a name="s078"></a>
 
@@ -746,7 +746,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S078 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S078.png)
+![S078 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S078.png)
 
 <a name="s049"></a>
 
@@ -754,7 +754,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S049 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S049.png)
+![S049 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S049.png)
 
 <a name="s050"></a>
 
@@ -762,7 +762,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S050 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S050.png)
+![S050 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S050.png)
 
 <a name="s034"></a>
 
@@ -770,7 +770,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S034 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S034.png)
+![S034 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S034.png)
 
 <a name="s031"></a>
 
@@ -778,7 +778,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S031 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S031.png)
+![S031 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S031.png)
 
 <a name="s053"></a>
 
@@ -786,7 +786,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S053 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S053.png)
+![S053 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S053.png)
 
 <a name="s092"></a>
 
@@ -794,7 +794,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S092 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S092.png)
+![S092 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S092.png)
 
 <a name="s022"></a>
 
@@ -802,7 +802,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S022 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S022.png)
+![S022 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S022.png)
 
 <a name="s037"></a>
 
@@ -810,7 +810,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S037 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S037.png)
+![S037 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S037.png)
 
 <a name="s041"></a>
 
@@ -818,7 +818,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S041 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S041.png)
+![S041 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S041.png)
 
 <a name="s013"></a>
 
@@ -826,7 +826,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S013 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S013.png)
+![S013 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S013.png)
 
 <a name="s042"></a>
 
@@ -834,7 +834,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S042 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S042.png)
+![S042 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S042.png)
 
 <a name="s081"></a>
 
@@ -842,7 +842,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S081 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S081.png)
+![S081 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S081.png)
 
 <a name="s089"></a>
 
@@ -850,7 +850,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S089 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S089.png)
+![S089 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S089.png)
 
 <a name="s080"></a>
 
@@ -858,7 +858,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S080 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S080.png)
+![S080 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S080.png)
 
 <a name="s062"></a>
 
@@ -866,7 +866,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S062 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S062.png)
+![S062 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S062.png)
 
 <a name="s063"></a>
 
@@ -874,7 +874,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S063 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S063.png)
+![S063 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S063.png)
 
 <a name="s061"></a>
 
@@ -882,7 +882,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S061 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S061.png)
+![S061 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S061.png)
 
 <a name="s045"></a>
 
@@ -890,7 +890,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S045 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S045.png)
+![S045 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S045.png)
 
 <a name="s065"></a>
 
@@ -898,7 +898,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S065 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S065.png)
+![S065 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S065.png)
 
 <a name="s059"></a>
 
@@ -906,7 +906,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S059 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S059.png)
+![S059 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S059.png)
 
 <a name="s035"></a>
 
@@ -914,7 +914,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S035 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S035.png)
+![S035 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S035.png)
 
 <a name="s070"></a>
 
@@ -922,7 +922,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S070 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S070.png)
+![S070 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S070.png)
 
 <a name="s001"></a>
 
@@ -930,7 +930,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S001 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S001.png)
+![S001 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S001.png)
 
 <a name="s055"></a>
 
@@ -938,7 +938,7 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S055 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S055.png)
+![S055 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S055.png)
 
 <a name="s064"></a>
 
@@ -946,11 +946,11 @@ Every cell is the fitted EM variance for one layout. The mean and variance of th
 
 [Back to all schedules](#all-schedules)
 
-![S064 fitted variances by separation and weight for the three blobs](../figures/schedule_variance/S064.png)
+![S064 fitted variances by separation and weight for the three blobs](../../figures/schedule_variance/S064.png)
 
 ## Reproduction
 
-From the repository root, run the [experiment](../src/experiments/schedule_variance_experiment.py) with
+From the repository root, run the [experiment](../../src/experiments/schedule_variance_experiment.py) with
 
     PYTHONPATH=src python3 -m experiments.schedule_variance_experiment
 

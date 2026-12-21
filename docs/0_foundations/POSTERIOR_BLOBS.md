@@ -3,7 +3,7 @@
 We fit a separate three-component Gaussian mixture by **expectation-maximization (EM)** to each set of 10,000 denoised points.
 Ten separations and five rare weights give 50 layouts. The variance comparison covers 11 schedules at 4 and 32 steps (1,100 fits). The weight plots, region counts and layout tables cover five of those schedules (500 fits). We **fix the three means at their ground-truth positions** and estimate only the weights and variances.
 
-[Fitted weights](#fitted-weights-by-blob) · [Browse layouts](#layouts) · [Variance heatmaps](#absolute-variance-by-blob) · [Variance data](../results/posterior_blobs/variance_comparison.csv) · [EM parameters](../results/posterior_blobs/em_parameters.csv) · [Region counts](../results/posterior_blobs/regions.csv) · [Sample variances](../results/posterior_blobs/variances.csv) · [Reproduction](#reproduction)
+[Fitted weights](#fitted-weights-by-blob) · [Browse layouts](#layouts) · [Variance heatmaps](#absolute-variance-by-blob) · [Variance data](../../results/posterior_blobs/variance_comparison.csv) · [EM parameters](../../results/posterior_blobs/em_parameters.csv) · [Region counts](../../results/posterior_blobs/regions.csv) · [Sample variances](../../results/posterior_blobs/variances.csv) · [Reproduction](#reproduction)
 
 ## Interpreting the fits
 
@@ -23,11 +23,11 @@ Each cell reports the **fitted EM weight as a percentage**. Read the same cell i
 
 The rare plot uses a logarithmic color scale so weights below 1% remain visible. The two common plots share a linear scale.
 
-![Fitted rare blob weights for all 500 runs](../figures/posterior_blobs/rare_weight.png)
+![Fitted rare blob weights for all 500 runs](../../figures/posterior_blobs/rare_weight.png)
 
-![Fitted left blob weights for all 500 runs](../figures/posterior_blobs/left_weight.png)
+![Fitted left blob weights for all 500 runs](../../figures/posterior_blobs/left_weight.png)
 
-![Fitted right blob weights for all 500 runs](../figures/posterior_blobs/right_weight.png)
+![Fitted right blob weights for all 500 runs](../../figures/posterior_blobs/right_weight.png)
 
 ### Rare counts at separation 2.0 and weight 0.005
 
@@ -101,23 +101,23 @@ EM uses posterior probabilities and squared distances from the fixed center. The
 
 Each heatmap compares [eight hand-designed and three learned schedules](FACTOR_SWEEP.md#hand-designed-and-learned-step-schedules) at **4 and 32 steps**.
 Each cell shows the fitted EM variance per axis, rounded to three decimal places. Rows show separation and columns show initial rare weight.
-All three figures use the same logarithmic color scale. Select a figure to see it at full resolution or [download the values](../results/posterior_blobs/variance_comparison.csv).
+All three figures use the same logarithmic color scale. Select a figure to see it at full resolution or [download the values](../../results/posterior_blobs/variance_comparison.csv).
 
 ### Left common blob
 
-[![Left common blob absolute variance across 11 schedules at 4 and 32 steps](../figures/posterior_blobs/left_variance.png)](../figures/posterior_blobs/left_variance.png)
+[![Left common blob absolute variance across 11 schedules at 4 and 32 steps](../../figures/posterior_blobs/left_variance.png)](../../figures/posterior_blobs/left_variance.png)
 
 ### Right common blob
 
-[![Right common blob absolute variance across 11 schedules at 4 and 32 steps](../figures/posterior_blobs/right_variance.png)](../figures/posterior_blobs/right_variance.png)
+[![Right common blob absolute variance across 11 schedules at 4 and 32 steps](../../figures/posterior_blobs/right_variance.png)](../../figures/posterior_blobs/right_variance.png)
 
 ### Rare blob
 
-[![Rare blob absolute variance across 11 schedules at 4 and 32 steps](../figures/posterior_blobs/rare_variance.png)](../figures/posterior_blobs/rare_variance.png)
+[![Rare blob absolute variance across 11 schedules at 4 and 32 steps](../../figures/posterior_blobs/rare_variance.png)](../../figures/posterior_blobs/rare_variance.png)
 
 ## How a point gets its color
 
-The [EM implementation](../src/models/blob_em.py) uses one initialization per run. The first E-step uses means $(-s,0)$, $(s,0)$ and $(0,s)$, per-axis variances $0.35^2=0.1225$ and weights $((1-w)/2,(1-w)/2,w)$.
+The [EM implementation](../../src/models/blob_em.py) uses one initialization per run. The first E-step uses means $(-s,0)$, $(s,0)$ and $(0,s)$, per-axis variances $0.35^2=0.1225$ and weights $((1-w)/2,(1-w)/2,w)$.
 Every M-step keeps the means fixed and updates only the component weights and per-axis variances.
 
 For point $z_i$, the E-step computes probabilities using the current weights $\pi_k$, fixed means $\mu_k$ and per-axis variances $v_k$ in two dimensions.
@@ -140,8 +140,8 @@ EM parameters use the full probabilities. A fitted component is an estimate from
 
 ## Sampling setup
 
-The [starter generator](../src/starter/generate_data.py) draws from the mixture with variance $0.35^2+16$ per axis.
-The [starter sampler](../src/starter/starter.py) uses the exact score and explicit Euler steps from added variance 16 to 0.
+The [starter generator](../../src/starter/generate_data.py) draws from the mixture with variance $0.35^2+16$ per axis.
+The [starter sampler](../../src/starter/starter.py) uses the exact score and explicit Euler steps from added variance 16 to 0.
 All 22 runs within a layout share the same 10,000 noisy inputs. The ten runs in the layout tables also share one independent uniform draw per point for sampling posterior labels.
 The variance comparison reuses those ten EM fits and fits the other six schedules at both step counts using the same fixed means.
 
@@ -149,7 +149,7 @@ The [factor sweep](FACTOR_SWEEP.md) defines the schedules. Uniform spaces steps 
 Shared uses one learned grid per step count across all layouts. Network predicts the grid from the layout. Per-layout fits one grid for each layout and step count.
 All three learned methods trained against a smoothed nearest-mean region objective. The labels here come from the fitted EM posterior.
 
-We reused the saved networks and the [shared and per-layout grids](../results/learned_schedule/schedules.json) from the factor sweep.
+We reused the saved networks and the [shared and per-layout grids](../../results/learned_schedule/schedules.json) from the factor sweep.
 
 <a name="layouts"></a>
 
@@ -180,15 +180,15 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 
 **4 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 4 steps, s=0.4, w=0.005](../figures/posterior_blobs/s0.4_w0.005_regions_4.png)
+![Separate blobs and nearest-mean boundaries at 4 steps, s=0.4, w=0.005](../../figures/posterior_blobs/s0.4_w0.005_regions_4.png)
 
 **32 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 32 steps, s=0.4, w=0.005](../figures/posterior_blobs/s0.4_w0.005_regions_32.png)
+![Separate blobs and nearest-mean boundaries at 32 steps, s=0.4, w=0.005](../../figures/posterior_blobs/s0.4_w0.005_regions_32.png)
 
 **All blobs together**
 
-![Posterior draws for s=0.4, w=0.005](../figures/posterior_blobs/s0.4_w0.005.png)
+![Posterior draws for s=0.4, w=0.005](../../figures/posterior_blobs/s0.4_w0.005.png)
 
 **EM estimates** · Weight and per-axis variance at the fixed means.
 
@@ -220,7 +220,7 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 | 32 | Network | 5,077 | 0.1494 | 4,912 | 0.1526 | 11 | 0.5364 |
 | 32 | Per-layout | 5,076 | 0.1499 | 4,913 | 0.1533 | 11 | 0.5382 |
 
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s0.4_w0.005.npz)
+[Back to layout table](#layouts) · [Sample arrays](../../results/posterior_blobs/samples/s0.4_w0.005.npz)
 
 <a name="separation-04-and-weight-002"></a>
 
@@ -230,15 +230,15 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 
 **4 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 4 steps, s=0.4, w=0.02](../figures/posterior_blobs/s0.4_w0.02_regions_4.png)
+![Separate blobs and nearest-mean boundaries at 4 steps, s=0.4, w=0.02](../../figures/posterior_blobs/s0.4_w0.02_regions_4.png)
 
 **32 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 32 steps, s=0.4, w=0.02](../figures/posterior_blobs/s0.4_w0.02_regions_32.png)
+![Separate blobs and nearest-mean boundaries at 32 steps, s=0.4, w=0.02](../../figures/posterior_blobs/s0.4_w0.02_regions_32.png)
 
 **All blobs together**
 
-![Posterior draws for s=0.4, w=0.02](../figures/posterior_blobs/s0.4_w0.02.png)
+![Posterior draws for s=0.4, w=0.02](../../figures/posterior_blobs/s0.4_w0.02.png)
 
 **EM estimates** · Weight and per-axis variance at the fixed means.
 
@@ -270,7 +270,7 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 | 32 | Network | 4,811 | 0.1532 | 4,996 | 0.1505 | 193 | 0.1952 |
 | 32 | Per-layout | 4,816 | 0.1538 | 4,993 | 0.1511 | 191 | 0.1975 |
 
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s0.4_w0.02.npz)
+[Back to layout table](#layouts) · [Sample arrays](../../results/posterior_blobs/samples/s0.4_w0.02.npz)
 
 <a name="separation-04-and-weight-005"></a>
 
@@ -280,15 +280,15 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 
 **4 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 4 steps, s=0.4, w=0.05](../figures/posterior_blobs/s0.4_w0.05_regions_4.png)
+![Separate blobs and nearest-mean boundaries at 4 steps, s=0.4, w=0.05](../../figures/posterior_blobs/s0.4_w0.05_regions_4.png)
 
 **32 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 32 steps, s=0.4, w=0.05](../figures/posterior_blobs/s0.4_w0.05_regions_32.png)
+![Separate blobs and nearest-mean boundaries at 32 steps, s=0.4, w=0.05](../../figures/posterior_blobs/s0.4_w0.05_regions_32.png)
 
 **All blobs together**
 
-![Posterior draws for s=0.4, w=0.05](../figures/posterior_blobs/s0.4_w0.05.png)
+![Posterior draws for s=0.4, w=0.05](../../figures/posterior_blobs/s0.4_w0.05.png)
 
 **EM estimates** · Weight and per-axis variance at the fixed means.
 
@@ -320,7 +320,7 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 | 32 | Network | 4,877 | 0.1574 | 4,706 | 0.1562 | 417 | 0.1853 |
 | 32 | Per-layout | 4,881 | 0.1584 | 4,708 | 0.1576 | 411 | 0.1876 |
 
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s0.4_w0.05.npz)
+[Back to layout table](#layouts) · [Sample arrays](../../results/posterior_blobs/samples/s0.4_w0.05.npz)
 
 <a name="separation-04-and-weight-01"></a>
 
@@ -330,15 +330,15 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 
 **4 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 4 steps, s=0.4, w=0.1](../figures/posterior_blobs/s0.4_w0.1_regions_4.png)
+![Separate blobs and nearest-mean boundaries at 4 steps, s=0.4, w=0.1](../../figures/posterior_blobs/s0.4_w0.1_regions_4.png)
 
 **32 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 32 steps, s=0.4, w=0.1](../figures/posterior_blobs/s0.4_w0.1_regions_32.png)
+![Separate blobs and nearest-mean boundaries at 32 steps, s=0.4, w=0.1](../../figures/posterior_blobs/s0.4_w0.1_regions_32.png)
 
 **All blobs together**
 
-![Posterior draws for s=0.4, w=0.1](../figures/posterior_blobs/s0.4_w0.1.png)
+![Posterior draws for s=0.4, w=0.1](../../figures/posterior_blobs/s0.4_w0.1.png)
 
 **EM estimates** · Weight and per-axis variance at the fixed means.
 
@@ -370,7 +370,7 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 | 32 | Network | 4,623 | 0.1675 | 4,462 | 0.1619 | 915 | 0.1968 |
 | 32 | Per-layout | 4,660 | 0.1986 | 4,526 | 0.1918 | 814 | 0.2542 |
 
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s0.4_w0.1.npz)
+[Back to layout table](#layouts) · [Sample arrays](../../results/posterior_blobs/samples/s0.4_w0.1.npz)
 
 <a name="separation-04-and-weight-02"></a>
 
@@ -380,15 +380,15 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 
 **4 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 4 steps, s=0.4, w=0.2](../figures/posterior_blobs/s0.4_w0.2_regions_4.png)
+![Separate blobs and nearest-mean boundaries at 4 steps, s=0.4, w=0.2](../../figures/posterior_blobs/s0.4_w0.2_regions_4.png)
 
 **32 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 32 steps, s=0.4, w=0.2](../figures/posterior_blobs/s0.4_w0.2_regions_32.png)
+![Separate blobs and nearest-mean boundaries at 32 steps, s=0.4, w=0.2](../../figures/posterior_blobs/s0.4_w0.2_regions_32.png)
 
 **All blobs together**
 
-![Posterior draws for s=0.4, w=0.2](../figures/posterior_blobs/s0.4_w0.2.png)
+![Posterior draws for s=0.4, w=0.2](../../figures/posterior_blobs/s0.4_w0.2.png)
 
 **EM estimates** · Weight and per-axis variance at the fixed means.
 
@@ -420,7 +420,7 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 | 32 | Network | 4,044 | 0.1637 | 4,185 | 0.1618 | 1,771 | 0.1861 |
 | 32 | Per-layout | 4,053 | 0.1947 | 4,173 | 0.1913 | 1,774 | 0.2231 |
 
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s0.4_w0.2.npz)
+[Back to layout table](#layouts) · [Sample arrays](../../results/posterior_blobs/samples/s0.4_w0.2.npz)
 
 <a name="separation-06-and-weight-0005"></a>
 
@@ -430,15 +430,15 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 
 **4 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 4 steps, s=0.6, w=0.005](../figures/posterior_blobs/s0.6_w0.005_regions_4.png)
+![Separate blobs and nearest-mean boundaries at 4 steps, s=0.6, w=0.005](../../figures/posterior_blobs/s0.6_w0.005_regions_4.png)
 
 **32 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 32 steps, s=0.6, w=0.005](../figures/posterior_blobs/s0.6_w0.005_regions_32.png)
+![Separate blobs and nearest-mean boundaries at 32 steps, s=0.6, w=0.005](../../figures/posterior_blobs/s0.6_w0.005_regions_32.png)
 
 **All blobs together**
 
-![Posterior draws for s=0.6, w=0.005](../figures/posterior_blobs/s0.6_w0.005.png)
+![Posterior draws for s=0.6, w=0.005](../../figures/posterior_blobs/s0.6_w0.005.png)
 
 **EM estimates** · Weight and per-axis variance at the fixed means.
 
@@ -470,7 +470,7 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 | 32 | Network | 4,995 | 0.1527 | 4,988 | 0.1515 | 17 | 0.1727 |
 | 32 | Per-layout | 4,995 | 0.1525 | 4,988 | 0.1514 | 17 | 0.1725 |
 
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s0.6_w0.005.npz)
+[Back to layout table](#layouts) · [Sample arrays](../../results/posterior_blobs/samples/s0.6_w0.005.npz)
 
 <a name="separation-06-and-weight-002"></a>
 
@@ -480,15 +480,15 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 
 **4 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 4 steps, s=0.6, w=0.02](../figures/posterior_blobs/s0.6_w0.02_regions_4.png)
+![Separate blobs and nearest-mean boundaries at 4 steps, s=0.6, w=0.02](../../figures/posterior_blobs/s0.6_w0.02_regions_4.png)
 
 **32 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 32 steps, s=0.6, w=0.02](../figures/posterior_blobs/s0.6_w0.02_regions_32.png)
+![Separate blobs and nearest-mean boundaries at 32 steps, s=0.6, w=0.02](../../figures/posterior_blobs/s0.6_w0.02_regions_32.png)
 
 **All blobs together**
 
-![Posterior draws for s=0.6, w=0.02](../figures/posterior_blobs/s0.6_w0.02.png)
+![Posterior draws for s=0.6, w=0.02](../../figures/posterior_blobs/s0.6_w0.02.png)
 
 **EM estimates** · Weight and per-axis variance at the fixed means.
 
@@ -520,7 +520,7 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 | 32 | Network | 4,823 | 0.1505 | 4,936 | 0.1507 | 241 | 0.2023 |
 | 32 | Per-layout | 4,823 | 0.1505 | 4,936 | 0.1508 | 241 | 0.2024 |
 
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s0.6_w0.02.npz)
+[Back to layout table](#layouts) · [Sample arrays](../../results/posterior_blobs/samples/s0.6_w0.02.npz)
 
 <a name="separation-06-and-weight-005"></a>
 
@@ -530,15 +530,15 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 
 **4 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 4 steps, s=0.6, w=0.05](../figures/posterior_blobs/s0.6_w0.05_regions_4.png)
+![Separate blobs and nearest-mean boundaries at 4 steps, s=0.6, w=0.05](../../figures/posterior_blobs/s0.6_w0.05_regions_4.png)
 
 **32 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 32 steps, s=0.6, w=0.05](../figures/posterior_blobs/s0.6_w0.05_regions_32.png)
+![Separate blobs and nearest-mean boundaries at 32 steps, s=0.6, w=0.05](../../figures/posterior_blobs/s0.6_w0.05_regions_32.png)
 
 **All blobs together**
 
-![Posterior draws for s=0.6, w=0.05](../figures/posterior_blobs/s0.6_w0.05.png)
+![Posterior draws for s=0.6, w=0.05](../../figures/posterior_blobs/s0.6_w0.05.png)
 
 **EM estimates** · Weight and per-axis variance at the fixed means.
 
@@ -570,7 +570,7 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 | 32 | Network | 4,757 | 0.1506 | 4,721 | 0.1497 | 522 | 0.1741 |
 | 32 | Per-layout | 4,757 | 0.1503 | 4,722 | 0.1493 | 521 | 0.1730 |
 
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s0.6_w0.05.npz)
+[Back to layout table](#layouts) · [Sample arrays](../../results/posterior_blobs/samples/s0.6_w0.05.npz)
 
 <a name="separation-06-and-weight-01"></a>
 
@@ -580,15 +580,15 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 
 **4 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 4 steps, s=0.6, w=0.1](../figures/posterior_blobs/s0.6_w0.1_regions_4.png)
+![Separate blobs and nearest-mean boundaries at 4 steps, s=0.6, w=0.1](../../figures/posterior_blobs/s0.6_w0.1_regions_4.png)
 
 **32 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 32 steps, s=0.6, w=0.1](../figures/posterior_blobs/s0.6_w0.1_regions_32.png)
+![Separate blobs and nearest-mean boundaries at 32 steps, s=0.6, w=0.1](../../figures/posterior_blobs/s0.6_w0.1_regions_32.png)
 
 **All blobs together**
 
-![Posterior draws for s=0.6, w=0.1](../figures/posterior_blobs/s0.6_w0.1.png)
+![Posterior draws for s=0.6, w=0.1](../../figures/posterior_blobs/s0.6_w0.1.png)
 
 **EM estimates** · Weight and per-axis variance at the fixed means.
 
@@ -620,7 +620,7 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 | 32 | Network | 4,575 | 0.1508 | 4,492 | 0.1489 | 933 | 0.1627 |
 | 32 | Per-layout | 4,575 | 0.1507 | 4,492 | 0.1489 | 933 | 0.1627 |
 
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s0.6_w0.1.npz)
+[Back to layout table](#layouts) · [Sample arrays](../../results/posterior_blobs/samples/s0.6_w0.1.npz)
 
 <a name="separation-06-and-weight-02"></a>
 
@@ -630,15 +630,15 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 
 **4 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 4 steps, s=0.6, w=0.2](../figures/posterior_blobs/s0.6_w0.2_regions_4.png)
+![Separate blobs and nearest-mean boundaries at 4 steps, s=0.6, w=0.2](../../figures/posterior_blobs/s0.6_w0.2_regions_4.png)
 
 **32 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 32 steps, s=0.6, w=0.2](../figures/posterior_blobs/s0.6_w0.2_regions_32.png)
+![Separate blobs and nearest-mean boundaries at 32 steps, s=0.6, w=0.2](../../figures/posterior_blobs/s0.6_w0.2_regions_32.png)
 
 **All blobs together**
 
-![Posterior draws for s=0.6, w=0.2](../figures/posterior_blobs/s0.6_w0.2.png)
+![Posterior draws for s=0.6, w=0.2](../../figures/posterior_blobs/s0.6_w0.2.png)
 
 **EM estimates** · Weight and per-axis variance at the fixed means.
 
@@ -670,7 +670,7 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 | 32 | Network | 4,001 | 0.1508 | 4,100 | 0.1570 | 1,899 | 0.1635 |
 | 32 | Per-layout | 4,030 | 0.2215 | 4,144 | 0.2320 | 1,826 | 0.2690 |
 
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s0.6_w0.2.npz)
+[Back to layout table](#layouts) · [Sample arrays](../../results/posterior_blobs/samples/s0.6_w0.2.npz)
 
 <a name="separation-08-and-weight-0005"></a>
 
@@ -680,15 +680,15 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 
 **4 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 4 steps, s=0.8, w=0.005](../figures/posterior_blobs/s0.8_w0.005_regions_4.png)
+![Separate blobs and nearest-mean boundaries at 4 steps, s=0.8, w=0.005](../../figures/posterior_blobs/s0.8_w0.005_regions_4.png)
 
 **32 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 32 steps, s=0.8, w=0.005](../figures/posterior_blobs/s0.8_w0.005_regions_32.png)
+![Separate blobs and nearest-mean boundaries at 32 steps, s=0.8, w=0.005](../../figures/posterior_blobs/s0.8_w0.005_regions_32.png)
 
 **All blobs together**
 
-![Posterior draws for s=0.8, w=0.005](../figures/posterior_blobs/s0.8_w0.005.png)
+![Posterior draws for s=0.8, w=0.005](../../figures/posterior_blobs/s0.8_w0.005.png)
 
 **EM estimates** · Weight and per-axis variance at the fixed means.
 
@@ -720,7 +720,7 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 | 32 | Network | 5,018 | 0.1530 | 4,941 | 0.1469 | 41 | 0.1739 |
 | 32 | Per-layout | 5,018 | 0.1529 | 4,941 | 0.1467 | 41 | 0.1737 |
 
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s0.8_w0.005.npz)
+[Back to layout table](#layouts) · [Sample arrays](../../results/posterior_blobs/samples/s0.8_w0.005.npz)
 
 <a name="separation-08-and-weight-002"></a>
 
@@ -730,15 +730,15 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 
 **4 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 4 steps, s=0.8, w=0.02](../figures/posterior_blobs/s0.8_w0.02_regions_4.png)
+![Separate blobs and nearest-mean boundaries at 4 steps, s=0.8, w=0.02](../../figures/posterior_blobs/s0.8_w0.02_regions_4.png)
 
 **32 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 32 steps, s=0.8, w=0.02](../figures/posterior_blobs/s0.8_w0.02_regions_32.png)
+![Separate blobs and nearest-mean boundaries at 32 steps, s=0.8, w=0.02](../../figures/posterior_blobs/s0.8_w0.02_regions_32.png)
 
 **All blobs together**
 
-![Posterior draws for s=0.8, w=0.02](../figures/posterior_blobs/s0.8_w0.02.png)
+![Posterior draws for s=0.8, w=0.02](../../figures/posterior_blobs/s0.8_w0.02.png)
 
 **EM estimates** · Weight and per-axis variance at the fixed means.
 
@@ -770,7 +770,7 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 | 32 | Network | 4,791 | 0.1412 | 4,971 | 0.1457 | 238 | 0.1758 |
 | 32 | Per-layout | 4,792 | 0.1414 | 4,970 | 0.1457 | 238 | 0.1761 |
 
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s0.8_w0.02.npz)
+[Back to layout table](#layouts) · [Sample arrays](../../results/posterior_blobs/samples/s0.8_w0.02.npz)
 
 <a name="separation-08-and-weight-005"></a>
 
@@ -780,15 +780,15 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 
 **4 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 4 steps, s=0.8, w=0.05](../figures/posterior_blobs/s0.8_w0.05_regions_4.png)
+![Separate blobs and nearest-mean boundaries at 4 steps, s=0.8, w=0.05](../../figures/posterior_blobs/s0.8_w0.05_regions_4.png)
 
 **32 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 32 steps, s=0.8, w=0.05](../figures/posterior_blobs/s0.8_w0.05_regions_32.png)
+![Separate blobs and nearest-mean boundaries at 32 steps, s=0.8, w=0.05](../../figures/posterior_blobs/s0.8_w0.05_regions_32.png)
 
 **All blobs together**
 
-![Posterior draws for s=0.8, w=0.05](../figures/posterior_blobs/s0.8_w0.05.png)
+![Posterior draws for s=0.8, w=0.05](../../figures/posterior_blobs/s0.8_w0.05.png)
 
 **EM estimates** · Weight and per-axis variance at the fixed means.
 
@@ -820,7 +820,7 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 | 32 | Network | 4,658 | 0.1462 | 4,691 | 0.1449 | 651 | 0.1809 |
 | 32 | Per-layout | 4,658 | 0.1461 | 4,690 | 0.1448 | 652 | 0.1806 |
 
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s0.8_w0.05.npz)
+[Back to layout table](#layouts) · [Sample arrays](../../results/posterior_blobs/samples/s0.8_w0.05.npz)
 
 <a name="separation-08-and-weight-01"></a>
 
@@ -830,15 +830,15 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 
 **4 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 4 steps, s=0.8, w=0.1](../figures/posterior_blobs/s0.8_w0.1_regions_4.png)
+![Separate blobs and nearest-mean boundaries at 4 steps, s=0.8, w=0.1](../../figures/posterior_blobs/s0.8_w0.1_regions_4.png)
 
 **32 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 32 steps, s=0.8, w=0.1](../figures/posterior_blobs/s0.8_w0.1_regions_32.png)
+![Separate blobs and nearest-mean boundaries at 32 steps, s=0.8, w=0.1](../../figures/posterior_blobs/s0.8_w0.1_regions_32.png)
 
 **All blobs together**
 
-![Posterior draws for s=0.8, w=0.1](../figures/posterior_blobs/s0.8_w0.1.png)
+![Posterior draws for s=0.8, w=0.1](../../figures/posterior_blobs/s0.8_w0.1.png)
 
 **EM estimates** · Weight and per-axis variance at the fixed means.
 
@@ -870,7 +870,7 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 | 32 | Network | 4,395 | 0.1464 | 4,494 | 0.1416 | 1,111 | 0.1729 |
 | 32 | Per-layout | 4,395 | 0.1463 | 4,494 | 0.1415 | 1,111 | 0.1728 |
 
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s0.8_w0.1.npz)
+[Back to layout table](#layouts) · [Sample arrays](../../results/posterior_blobs/samples/s0.8_w0.1.npz)
 
 <a name="separation-08-and-weight-02"></a>
 
@@ -880,15 +880,15 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 
 **4 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 4 steps, s=0.8, w=0.2](../figures/posterior_blobs/s0.8_w0.2_regions_4.png)
+![Separate blobs and nearest-mean boundaries at 4 steps, s=0.8, w=0.2](../../figures/posterior_blobs/s0.8_w0.2_regions_4.png)
 
 **32 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 32 steps, s=0.8, w=0.2](../figures/posterior_blobs/s0.8_w0.2_regions_32.png)
+![Separate blobs and nearest-mean boundaries at 32 steps, s=0.8, w=0.2](../../figures/posterior_blobs/s0.8_w0.2_regions_32.png)
 
 **All blobs together**
 
-![Posterior draws for s=0.8, w=0.2](../figures/posterior_blobs/s0.8_w0.2.png)
+![Posterior draws for s=0.8, w=0.2](../../figures/posterior_blobs/s0.8_w0.2.png)
 
 **EM estimates** · Weight and per-axis variance at the fixed means.
 
@@ -920,7 +920,7 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 | 32 | Network | 4,024 | 0.1486 | 3,938 | 0.1470 | 2,038 | 0.1402 |
 | 32 | Per-layout | 4,020 | 0.1726 | 3,940 | 0.1710 | 2,040 | 0.1676 |
 
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s0.8_w0.2.npz)
+[Back to layout table](#layouts) · [Sample arrays](../../results/posterior_blobs/samples/s0.8_w0.2.npz)
 
 <a name="separation-10-and-weight-0005"></a>
 
@@ -930,15 +930,15 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 
 **4 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 4 steps, s=1.0, w=0.005](../figures/posterior_blobs/s1.0_w0.005_regions_4.png)
+![Separate blobs and nearest-mean boundaries at 4 steps, s=1.0, w=0.005](../../figures/posterior_blobs/s1.0_w0.005_regions_4.png)
 
 **32 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 32 steps, s=1.0, w=0.005](../figures/posterior_blobs/s1.0_w0.005_regions_32.png)
+![Separate blobs and nearest-mean boundaries at 32 steps, s=1.0, w=0.005](../../figures/posterior_blobs/s1.0_w0.005_regions_32.png)
 
 **All blobs together**
 
-![Posterior draws for s=1.0, w=0.005](../figures/posterior_blobs/s1.0_w0.005.png)
+![Posterior draws for s=1.0, w=0.005](../../figures/posterior_blobs/s1.0_w0.005.png)
 
 **EM estimates** · Weight and per-axis variance at the fixed means.
 
@@ -970,7 +970,7 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 | 32 | Network | 4,967 | 0.1492 | 4,954 | 0.1449 | 79 | 0.1848 |
 | 32 | Per-layout | 4,967 | 0.1491 | 4,955 | 0.1451 | 78 | 0.1814 |
 
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s1.0_w0.005.npz)
+[Back to layout table](#layouts) · [Sample arrays](../../results/posterior_blobs/samples/s1.0_w0.005.npz)
 
 <a name="separation-10-and-weight-002"></a>
 
@@ -980,15 +980,15 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 
 **4 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 4 steps, s=1.0, w=0.02](../figures/posterior_blobs/s1.0_w0.02_regions_4.png)
+![Separate blobs and nearest-mean boundaries at 4 steps, s=1.0, w=0.02](../../figures/posterior_blobs/s1.0_w0.02_regions_4.png)
 
 **32 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 32 steps, s=1.0, w=0.02](../figures/posterior_blobs/s1.0_w0.02_regions_32.png)
+![Separate blobs and nearest-mean boundaries at 32 steps, s=1.0, w=0.02](../../figures/posterior_blobs/s1.0_w0.02_regions_32.png)
 
 **All blobs together**
 
-![Posterior draws for s=1.0, w=0.02](../figures/posterior_blobs/s1.0_w0.02.png)
+![Posterior draws for s=1.0, w=0.02](../../figures/posterior_blobs/s1.0_w0.02.png)
 
 **EM estimates** · Weight and per-axis variance at the fixed means.
 
@@ -1020,7 +1020,7 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 | 32 | Network | 4,920 | 0.1461 | 4,824 | 0.1465 | 256 | 0.1580 |
 | 32 | Per-layout | 4,920 | 0.1462 | 4,824 | 0.1467 | 256 | 0.1580 |
 
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s1.0_w0.02.npz)
+[Back to layout table](#layouts) · [Sample arrays](../../results/posterior_blobs/samples/s1.0_w0.02.npz)
 
 <a name="separation-10-and-weight-005"></a>
 
@@ -1030,15 +1030,15 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 
 **4 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 4 steps, s=1.0, w=0.05](../figures/posterior_blobs/s1.0_w0.05_regions_4.png)
+![Separate blobs and nearest-mean boundaries at 4 steps, s=1.0, w=0.05](../../figures/posterior_blobs/s1.0_w0.05_regions_4.png)
 
 **32 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 32 steps, s=1.0, w=0.05](../figures/posterior_blobs/s1.0_w0.05_regions_32.png)
+![Separate blobs and nearest-mean boundaries at 32 steps, s=1.0, w=0.05](../../figures/posterior_blobs/s1.0_w0.05_regions_32.png)
 
 **All blobs together**
 
-![Posterior draws for s=1.0, w=0.05](../figures/posterior_blobs/s1.0_w0.05.png)
+![Posterior draws for s=1.0, w=0.05](../../figures/posterior_blobs/s1.0_w0.05.png)
 
 **EM estimates** · Weight and per-axis variance at the fixed means.
 
@@ -1070,7 +1070,7 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 | 32 | Network | 4,735 | 0.1478 | 4,731 | 0.1492 | 534 | 0.1310 |
 | 32 | Per-layout | 4,735 | 0.1478 | 4,729 | 0.1490 | 536 | 0.1308 |
 
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s1.0_w0.05.npz)
+[Back to layout table](#layouts) · [Sample arrays](../../results/posterior_blobs/samples/s1.0_w0.05.npz)
 
 <a name="separation-10-and-weight-01"></a>
 
@@ -1080,15 +1080,15 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 
 **4 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 4 steps, s=1.0, w=0.1](../figures/posterior_blobs/s1.0_w0.1_regions_4.png)
+![Separate blobs and nearest-mean boundaries at 4 steps, s=1.0, w=0.1](../../figures/posterior_blobs/s1.0_w0.1_regions_4.png)
 
 **32 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 32 steps, s=1.0, w=0.1](../figures/posterior_blobs/s1.0_w0.1_regions_32.png)
+![Separate blobs and nearest-mean boundaries at 32 steps, s=1.0, w=0.1](../../figures/posterior_blobs/s1.0_w0.1_regions_32.png)
 
 **All blobs together**
 
-![Posterior draws for s=1.0, w=0.1](../figures/posterior_blobs/s1.0_w0.1.png)
+![Posterior draws for s=1.0, w=0.1](../../figures/posterior_blobs/s1.0_w0.1.png)
 
 **EM estimates** · Weight and per-axis variance at the fixed means.
 
@@ -1120,7 +1120,7 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 | 32 | Network | 4,460 | 0.1444 | 4,498 | 0.1458 | 1,042 | 0.1365 |
 | 32 | Per-layout | 4,459 | 0.1443 | 4,499 | 0.1459 | 1,042 | 0.1364 |
 
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s1.0_w0.1.npz)
+[Back to layout table](#layouts) · [Sample arrays](../../results/posterior_blobs/samples/s1.0_w0.1.npz)
 
 <a name="separation-10-and-weight-02"></a>
 
@@ -1130,15 +1130,15 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 
 **4 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 4 steps, s=1.0, w=0.2](../figures/posterior_blobs/s1.0_w0.2_regions_4.png)
+![Separate blobs and nearest-mean boundaries at 4 steps, s=1.0, w=0.2](../../figures/posterior_blobs/s1.0_w0.2_regions_4.png)
 
 **32 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 32 steps, s=1.0, w=0.2](../figures/posterior_blobs/s1.0_w0.2_regions_32.png)
+![Separate blobs and nearest-mean boundaries at 32 steps, s=1.0, w=0.2](../../figures/posterior_blobs/s1.0_w0.2_regions_32.png)
 
 **All blobs together**
 
-![Posterior draws for s=1.0, w=0.2](../figures/posterior_blobs/s1.0_w0.2.png)
+![Posterior draws for s=1.0, w=0.2](../../figures/posterior_blobs/s1.0_w0.2.png)
 
 **EM estimates** · Weight and per-axis variance at the fixed means.
 
@@ -1170,7 +1170,7 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 | 32 | Network | 4,065 | 0.1498 | 3,991 | 0.1460 | 1,944 | 0.1407 |
 | 32 | Per-layout | 4,066 | 0.1531 | 3,988 | 0.1484 | 1,946 | 0.1432 |
 
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s1.0_w0.2.npz)
+[Back to layout table](#layouts) · [Sample arrays](../../results/posterior_blobs/samples/s1.0_w0.2.npz)
 
 <a name="separation-12-and-weight-0005"></a>
 
@@ -1180,15 +1180,15 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 
 **4 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 4 steps, s=1.2, w=0.005](../figures/posterior_blobs/s1.2_w0.005_regions_4.png)
+![Separate blobs and nearest-mean boundaries at 4 steps, s=1.2, w=0.005](../../figures/posterior_blobs/s1.2_w0.005_regions_4.png)
 
 **32 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 32 steps, s=1.2, w=0.005](../figures/posterior_blobs/s1.2_w0.005_regions_32.png)
+![Separate blobs and nearest-mean boundaries at 32 steps, s=1.2, w=0.005](../../figures/posterior_blobs/s1.2_w0.005_regions_32.png)
 
 **All blobs together**
 
-![Posterior draws for s=1.2, w=0.005](../figures/posterior_blobs/s1.2_w0.005.png)
+![Posterior draws for s=1.2, w=0.005](../../figures/posterior_blobs/s1.2_w0.005.png)
 
 **EM estimates** · Weight and per-axis variance at the fixed means.
 
@@ -1220,7 +1220,7 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 | 32 | Network | 4,921 | 0.1481 | 5,005 | 0.1438 | 74 | 0.1246 |
 | 32 | Per-layout | 4,922 | 0.1482 | 5,005 | 0.1437 | 73 | 0.1258 |
 
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s1.2_w0.005.npz)
+[Back to layout table](#layouts) · [Sample arrays](../../results/posterior_blobs/samples/s1.2_w0.005.npz)
 
 <a name="separation-12-and-weight-002"></a>
 
@@ -1230,15 +1230,15 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 
 **4 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 4 steps, s=1.2, w=0.02](../figures/posterior_blobs/s1.2_w0.02_regions_4.png)
+![Separate blobs and nearest-mean boundaries at 4 steps, s=1.2, w=0.02](../../figures/posterior_blobs/s1.2_w0.02_regions_4.png)
 
 **32 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 32 steps, s=1.2, w=0.02](../figures/posterior_blobs/s1.2_w0.02_regions_32.png)
+![Separate blobs and nearest-mean boundaries at 32 steps, s=1.2, w=0.02](../../figures/posterior_blobs/s1.2_w0.02_regions_32.png)
 
 **All blobs together**
 
-![Posterior draws for s=1.2, w=0.02](../figures/posterior_blobs/s1.2_w0.02.png)
+![Posterior draws for s=1.2, w=0.02](../../figures/posterior_blobs/s1.2_w0.02.png)
 
 **EM estimates** · Weight and per-axis variance at the fixed means.
 
@@ -1270,7 +1270,7 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 | 32 | Network | 4,862 | 0.1464 | 4,869 | 0.1444 | 269 | 0.1607 |
 | 32 | Per-layout | 4,862 | 0.1464 | 4,869 | 0.1444 | 269 | 0.1603 |
 
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s1.2_w0.02.npz)
+[Back to layout table](#layouts) · [Sample arrays](../../results/posterior_blobs/samples/s1.2_w0.02.npz)
 
 <a name="separation-12-and-weight-005"></a>
 
@@ -1280,15 +1280,15 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 
 **4 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 4 steps, s=1.2, w=0.05](../figures/posterior_blobs/s1.2_w0.05_regions_4.png)
+![Separate blobs and nearest-mean boundaries at 4 steps, s=1.2, w=0.05](../../figures/posterior_blobs/s1.2_w0.05_regions_4.png)
 
 **32 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 32 steps, s=1.2, w=0.05](../figures/posterior_blobs/s1.2_w0.05_regions_32.png)
+![Separate blobs and nearest-mean boundaries at 32 steps, s=1.2, w=0.05](../../figures/posterior_blobs/s1.2_w0.05_regions_32.png)
 
 **All blobs together**
 
-![Posterior draws for s=1.2, w=0.05](../figures/posterior_blobs/s1.2_w0.05.png)
+![Posterior draws for s=1.2, w=0.05](../../figures/posterior_blobs/s1.2_w0.05.png)
 
 **EM estimates** · Weight and per-axis variance at the fixed means.
 
@@ -1320,7 +1320,7 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 | 32 | Network | 4,660 | 0.1467 | 4,772 | 0.1475 | 568 | 0.1446 |
 | 32 | Per-layout | 4,659 | 0.1466 | 4,773 | 0.1477 | 568 | 0.1443 |
 
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s1.2_w0.05.npz)
+[Back to layout table](#layouts) · [Sample arrays](../../results/posterior_blobs/samples/s1.2_w0.05.npz)
 
 <a name="separation-12-and-weight-01"></a>
 
@@ -1330,15 +1330,15 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 
 **4 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 4 steps, s=1.2, w=0.1](../figures/posterior_blobs/s1.2_w0.1_regions_4.png)
+![Separate blobs and nearest-mean boundaries at 4 steps, s=1.2, w=0.1](../../figures/posterior_blobs/s1.2_w0.1_regions_4.png)
 
 **32 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 32 steps, s=1.2, w=0.1](../figures/posterior_blobs/s1.2_w0.1_regions_32.png)
+![Separate blobs and nearest-mean boundaries at 32 steps, s=1.2, w=0.1](../../figures/posterior_blobs/s1.2_w0.1_regions_32.png)
 
 **All blobs together**
 
-![Posterior draws for s=1.2, w=0.1](../figures/posterior_blobs/s1.2_w0.1.png)
+![Posterior draws for s=1.2, w=0.1](../../figures/posterior_blobs/s1.2_w0.1.png)
 
 **EM estimates** · Weight and per-axis variance at the fixed means.
 
@@ -1370,7 +1370,7 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 | 32 | Network | 4,500 | 0.1477 | 4,433 | 0.1439 | 1,067 | 0.1391 |
 | 32 | Per-layout | 4,500 | 0.1477 | 4,433 | 0.1439 | 1,067 | 0.1390 |
 
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s1.2_w0.1.npz)
+[Back to layout table](#layouts) · [Sample arrays](../../results/posterior_blobs/samples/s1.2_w0.1.npz)
 
 <a name="separation-12-and-weight-02"></a>
 
@@ -1380,15 +1380,15 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 
 **4 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 4 steps, s=1.2, w=0.2](../figures/posterior_blobs/s1.2_w0.2_regions_4.png)
+![Separate blobs and nearest-mean boundaries at 4 steps, s=1.2, w=0.2](../../figures/posterior_blobs/s1.2_w0.2_regions_4.png)
 
 **32 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 32 steps, s=1.2, w=0.2](../figures/posterior_blobs/s1.2_w0.2_regions_32.png)
+![Separate blobs and nearest-mean boundaries at 32 steps, s=1.2, w=0.2](../../figures/posterior_blobs/s1.2_w0.2_regions_32.png)
 
 **All blobs together**
 
-![Posterior draws for s=1.2, w=0.2](../figures/posterior_blobs/s1.2_w0.2.png)
+![Posterior draws for s=1.2, w=0.2](../../figures/posterior_blobs/s1.2_w0.2.png)
 
 **EM estimates** · Weight and per-axis variance at the fixed means.
 
@@ -1420,7 +1420,7 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 | 32 | Network | 3,964 | 0.1417 | 3,972 | 0.1470 | 2,064 | 0.1458 |
 | 32 | Per-layout | 3,964 | 0.1421 | 3,972 | 0.1474 | 2,064 | 0.1458 |
 
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s1.2_w0.2.npz)
+[Back to layout table](#layouts) · [Sample arrays](../../results/posterior_blobs/samples/s1.2_w0.2.npz)
 
 <a name="separation-16-and-weight-0005"></a>
 
@@ -1430,15 +1430,15 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 
 **4 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 4 steps, s=1.6, w=0.005](../figures/posterior_blobs/s1.6_w0.005_regions_4.png)
+![Separate blobs and nearest-mean boundaries at 4 steps, s=1.6, w=0.005](../../figures/posterior_blobs/s1.6_w0.005_regions_4.png)
 
 **32 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 32 steps, s=1.6, w=0.005](../figures/posterior_blobs/s1.6_w0.005_regions_32.png)
+![Separate blobs and nearest-mean boundaries at 32 steps, s=1.6, w=0.005](../../figures/posterior_blobs/s1.6_w0.005_regions_32.png)
 
 **All blobs together**
 
-![Posterior draws for s=1.6, w=0.005](../figures/posterior_blobs/s1.6_w0.005.png)
+![Posterior draws for s=1.6, w=0.005](../../figures/posterior_blobs/s1.6_w0.005.png)
 
 **EM estimates** · Weight and per-axis variance at the fixed means.
 
@@ -1470,7 +1470,7 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 | 32 | Network | 4,893 | 0.1471 | 5,022 | 0.1453 | 85 | 0.1896 |
 | 32 | Per-layout | 4,894 | 0.1472 | 5,023 | 0.1455 | 83 | 0.1877 |
 
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s1.6_w0.005.npz)
+[Back to layout table](#layouts) · [Sample arrays](../../results/posterior_blobs/samples/s1.6_w0.005.npz)
 
 <a name="separation-16-and-weight-002"></a>
 
@@ -1480,15 +1480,15 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 
 **4 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 4 steps, s=1.6, w=0.02](../figures/posterior_blobs/s1.6_w0.02_regions_4.png)
+![Separate blobs and nearest-mean boundaries at 4 steps, s=1.6, w=0.02](../../figures/posterior_blobs/s1.6_w0.02_regions_4.png)
 
 **32 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 32 steps, s=1.6, w=0.02](../figures/posterior_blobs/s1.6_w0.02_regions_32.png)
+![Separate blobs and nearest-mean boundaries at 32 steps, s=1.6, w=0.02](../../figures/posterior_blobs/s1.6_w0.02_regions_32.png)
 
 **All blobs together**
 
-![Posterior draws for s=1.6, w=0.02](../figures/posterior_blobs/s1.6_w0.02.png)
+![Posterior draws for s=1.6, w=0.02](../../figures/posterior_blobs/s1.6_w0.02.png)
 
 **EM estimates** · Weight and per-axis variance at the fixed means.
 
@@ -1520,7 +1520,7 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 | 32 | Network | 4,902 | 0.1462 | 4,872 | 0.1512 | 226 | 0.1503 |
 | 32 | Per-layout | 4,903 | 0.1467 | 4,872 | 0.1516 | 225 | 0.1482 |
 
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s1.6_w0.02.npz)
+[Back to layout table](#layouts) · [Sample arrays](../../results/posterior_blobs/samples/s1.6_w0.02.npz)
 
 <a name="separation-16-and-weight-005"></a>
 
@@ -1530,15 +1530,15 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 
 **4 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 4 steps, s=1.6, w=0.05](../figures/posterior_blobs/s1.6_w0.05_regions_4.png)
+![Separate blobs and nearest-mean boundaries at 4 steps, s=1.6, w=0.05](../../figures/posterior_blobs/s1.6_w0.05_regions_4.png)
 
 **32 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 32 steps, s=1.6, w=0.05](../figures/posterior_blobs/s1.6_w0.05_regions_32.png)
+![Separate blobs and nearest-mean boundaries at 32 steps, s=1.6, w=0.05](../../figures/posterior_blobs/s1.6_w0.05_regions_32.png)
 
 **All blobs together**
 
-![Posterior draws for s=1.6, w=0.05](../figures/posterior_blobs/s1.6_w0.05.png)
+![Posterior draws for s=1.6, w=0.05](../../figures/posterior_blobs/s1.6_w0.05.png)
 
 **EM estimates** · Weight and per-axis variance at the fixed means.
 
@@ -1570,7 +1570,7 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 | 32 | Network | 4,736 | 0.1476 | 4,687 | 0.1467 | 577 | 0.1549 |
 | 32 | Per-layout | 4,736 | 0.1482 | 4,688 | 0.1476 | 576 | 0.1567 |
 
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s1.6_w0.05.npz)
+[Back to layout table](#layouts) · [Sample arrays](../../results/posterior_blobs/samples/s1.6_w0.05.npz)
 
 <a name="separation-16-and-weight-01"></a>
 
@@ -1580,15 +1580,15 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 
 **4 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 4 steps, s=1.6, w=0.1](../figures/posterior_blobs/s1.6_w0.1_regions_4.png)
+![Separate blobs and nearest-mean boundaries at 4 steps, s=1.6, w=0.1](../../figures/posterior_blobs/s1.6_w0.1_regions_4.png)
 
 **32 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 32 steps, s=1.6, w=0.1](../figures/posterior_blobs/s1.6_w0.1_regions_32.png)
+![Separate blobs and nearest-mean boundaries at 32 steps, s=1.6, w=0.1](../../figures/posterior_blobs/s1.6_w0.1_regions_32.png)
 
 **All blobs together**
 
-![Posterior draws for s=1.6, w=0.1](../figures/posterior_blobs/s1.6_w0.1.png)
+![Posterior draws for s=1.6, w=0.1](../../figures/posterior_blobs/s1.6_w0.1.png)
 
 **EM estimates** · Weight and per-axis variance at the fixed means.
 
@@ -1620,7 +1620,7 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 | 32 | Network | 4,542 | 0.1487 | 4,400 | 0.1477 | 1,058 | 0.1523 |
 | 32 | Per-layout | 4,542 | 0.1489 | 4,400 | 0.1478 | 1,058 | 0.1518 |
 
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s1.6_w0.1.npz)
+[Back to layout table](#layouts) · [Sample arrays](../../results/posterior_blobs/samples/s1.6_w0.1.npz)
 
 <a name="separation-16-and-weight-02"></a>
 
@@ -1630,15 +1630,15 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 
 **4 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 4 steps, s=1.6, w=0.2](../figures/posterior_blobs/s1.6_w0.2_regions_4.png)
+![Separate blobs and nearest-mean boundaries at 4 steps, s=1.6, w=0.2](../../figures/posterior_blobs/s1.6_w0.2_regions_4.png)
 
 **32 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 32 steps, s=1.6, w=0.2](../figures/posterior_blobs/s1.6_w0.2_regions_32.png)
+![Separate blobs and nearest-mean boundaries at 32 steps, s=1.6, w=0.2](../../figures/posterior_blobs/s1.6_w0.2_regions_32.png)
 
 **All blobs together**
 
-![Posterior draws for s=1.6, w=0.2](../figures/posterior_blobs/s1.6_w0.2.png)
+![Posterior draws for s=1.6, w=0.2](../../figures/posterior_blobs/s1.6_w0.2.png)
 
 **EM estimates** · Weight and per-axis variance at the fixed means.
 
@@ -1670,7 +1670,7 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 | 32 | Network | 3,851 | 0.1505 | 4,144 | 0.1413 | 2,005 | 0.1506 |
 | 32 | Per-layout | 3,851 | 0.1514 | 4,144 | 0.1421 | 2,005 | 0.1522 |
 
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s1.6_w0.2.npz)
+[Back to layout table](#layouts) · [Sample arrays](../../results/posterior_blobs/samples/s1.6_w0.2.npz)
 
 <a name="separation-20-and-weight-0005"></a>
 
@@ -1680,15 +1680,15 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 
 **4 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 4 steps, s=2.0, w=0.005](../figures/posterior_blobs/s2.0_w0.005_regions_4.png)
+![Separate blobs and nearest-mean boundaries at 4 steps, s=2.0, w=0.005](../../figures/posterior_blobs/s2.0_w0.005_regions_4.png)
 
 **32 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 32 steps, s=2.0, w=0.005](../figures/posterior_blobs/s2.0_w0.005_regions_32.png)
+![Separate blobs and nearest-mean boundaries at 32 steps, s=2.0, w=0.005](../../figures/posterior_blobs/s2.0_w0.005_regions_32.png)
 
 **All blobs together**
 
-![Posterior draws for s=2.0, w=0.005](../figures/posterior_blobs/s2.0_w0.005.png)
+![Posterior draws for s=2.0, w=0.005](../../figures/posterior_blobs/s2.0_w0.005.png)
 
 **EM estimates** · Weight and per-axis variance at the fixed means.
 
@@ -1720,7 +1720,7 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 | 32 | Network | 4,943 | 0.1472 | 4,977 | 0.1528 | 80 | 0.1417 |
 | 32 | Per-layout | 4,943 | 0.1481 | 4,974 | 0.1529 | 83 | 0.1784 |
 
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s2.0_w0.005.npz)
+[Back to layout table](#layouts) · [Sample arrays](../../results/posterior_blobs/samples/s2.0_w0.005.npz)
 
 <a name="separation-20-and-weight-002"></a>
 
@@ -1730,15 +1730,15 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 
 **4 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 4 steps, s=2.0, w=0.02](../figures/posterior_blobs/s2.0_w0.02_regions_4.png)
+![Separate blobs and nearest-mean boundaries at 4 steps, s=2.0, w=0.02](../../figures/posterior_blobs/s2.0_w0.02_regions_4.png)
 
 **32 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 32 steps, s=2.0, w=0.02](../figures/posterior_blobs/s2.0_w0.02_regions_32.png)
+![Separate blobs and nearest-mean boundaries at 32 steps, s=2.0, w=0.02](../../figures/posterior_blobs/s2.0_w0.02_regions_32.png)
 
 **All blobs together**
 
-![Posterior draws for s=2.0, w=0.02](../figures/posterior_blobs/s2.0_w0.02.png)
+![Posterior draws for s=2.0, w=0.02](../../figures/posterior_blobs/s2.0_w0.02.png)
 
 **EM estimates** · Weight and per-axis variance at the fixed means.
 
@@ -1770,7 +1770,7 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 | 32 | Network | 4,961 | 0.1539 | 4,767 | 0.1553 | 272 | 0.1606 |
 | 32 | Per-layout | 4,961 | 0.1546 | 4,767 | 0.1560 | 272 | 0.1643 |
 
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s2.0_w0.02.npz)
+[Back to layout table](#layouts) · [Sample arrays](../../results/posterior_blobs/samples/s2.0_w0.02.npz)
 
 <a name="separation-20-and-weight-005"></a>
 
@@ -1780,15 +1780,15 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 
 **4 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 4 steps, s=2.0, w=0.05](../figures/posterior_blobs/s2.0_w0.05_regions_4.png)
+![Separate blobs and nearest-mean boundaries at 4 steps, s=2.0, w=0.05](../../figures/posterior_blobs/s2.0_w0.05_regions_4.png)
 
 **32 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 32 steps, s=2.0, w=0.05](../figures/posterior_blobs/s2.0_w0.05_regions_32.png)
+![Separate blobs and nearest-mean boundaries at 32 steps, s=2.0, w=0.05](../../figures/posterior_blobs/s2.0_w0.05_regions_32.png)
 
 **All blobs together**
 
-![Posterior draws for s=2.0, w=0.05](../figures/posterior_blobs/s2.0_w0.05.png)
+![Posterior draws for s=2.0, w=0.05](../../figures/posterior_blobs/s2.0_w0.05.png)
 
 **EM estimates** · Weight and per-axis variance at the fixed means.
 
@@ -1820,7 +1820,7 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 | 32 | Network | 4,613 | 0.1484 | 4,784 | 0.1538 | 603 | 0.1768 |
 | 32 | Per-layout | 4,614 | 0.1497 | 4,784 | 0.1549 | 602 | 0.1794 |
 
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s2.0_w0.05.npz)
+[Back to layout table](#layouts) · [Sample arrays](../../results/posterior_blobs/samples/s2.0_w0.05.npz)
 
 <a name="separation-20-and-weight-01"></a>
 
@@ -1830,15 +1830,15 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 
 **4 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 4 steps, s=2.0, w=0.1](../figures/posterior_blobs/s2.0_w0.1_regions_4.png)
+![Separate blobs and nearest-mean boundaries at 4 steps, s=2.0, w=0.1](../../figures/posterior_blobs/s2.0_w0.1_regions_4.png)
 
 **32 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 32 steps, s=2.0, w=0.1](../figures/posterior_blobs/s2.0_w0.1_regions_32.png)
+![Separate blobs and nearest-mean boundaries at 32 steps, s=2.0, w=0.1](../../figures/posterior_blobs/s2.0_w0.1_regions_32.png)
 
 **All blobs together**
 
-![Posterior draws for s=2.0, w=0.1](../figures/posterior_blobs/s2.0_w0.1.png)
+![Posterior draws for s=2.0, w=0.1](../../figures/posterior_blobs/s2.0_w0.1.png)
 
 **EM estimates** · Weight and per-axis variance at the fixed means.
 
@@ -1870,7 +1870,7 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 | 32 | Network | 4,486 | 0.1545 | 4,485 | 0.1562 | 1,029 | 0.1648 |
 | 32 | Per-layout | 4,486 | 0.1578 | 4,485 | 0.1595 | 1,029 | 0.1723 |
 
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s2.0_w0.1.npz)
+[Back to layout table](#layouts) · [Sample arrays](../../results/posterior_blobs/samples/s2.0_w0.1.npz)
 
 <a name="separation-20-and-weight-02"></a>
 
@@ -1880,15 +1880,15 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 
 **4 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 4 steps, s=2.0, w=0.2](../figures/posterior_blobs/s2.0_w0.2_regions_4.png)
+![Separate blobs and nearest-mean boundaries at 4 steps, s=2.0, w=0.2](../../figures/posterior_blobs/s2.0_w0.2_regions_4.png)
 
 **32 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 32 steps, s=2.0, w=0.2](../figures/posterior_blobs/s2.0_w0.2_regions_32.png)
+![Separate blobs and nearest-mean boundaries at 32 steps, s=2.0, w=0.2](../../figures/posterior_blobs/s2.0_w0.2_regions_32.png)
 
 **All blobs together**
 
-![Posterior draws for s=2.0, w=0.2](../figures/posterior_blobs/s2.0_w0.2.png)
+![Posterior draws for s=2.0, w=0.2](../../figures/posterior_blobs/s2.0_w0.2.png)
 
 **EM estimates** · Weight and per-axis variance at the fixed means.
 
@@ -1920,7 +1920,7 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 | 32 | Network | 3,942 | 0.1474 | 4,052 | 0.1586 | 2,006 | 0.1645 |
 | 32 | Per-layout | 3,941 | 0.1560 | 4,054 | 0.1688 | 2,005 | 0.1773 |
 
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s2.0_w0.2.npz)
+[Back to layout table](#layouts) · [Sample arrays](../../results/posterior_blobs/samples/s2.0_w0.2.npz)
 
 <a name="separation-24-and-weight-0005"></a>
 
@@ -1930,15 +1930,15 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 
 **4 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 4 steps, s=2.4, w=0.005](../figures/posterior_blobs/s2.4_w0.005_regions_4.png)
+![Separate blobs and nearest-mean boundaries at 4 steps, s=2.4, w=0.005](../../figures/posterior_blobs/s2.4_w0.005_regions_4.png)
 
 **32 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 32 steps, s=2.4, w=0.005](../figures/posterior_blobs/s2.4_w0.005_regions_32.png)
+![Separate blobs and nearest-mean boundaries at 32 steps, s=2.4, w=0.005](../../figures/posterior_blobs/s2.4_w0.005_regions_32.png)
 
 **All blobs together**
 
-![Posterior draws for s=2.4, w=0.005](../figures/posterior_blobs/s2.4_w0.005.png)
+![Posterior draws for s=2.4, w=0.005](../../figures/posterior_blobs/s2.4_w0.005.png)
 
 **EM estimates** · Weight and per-axis variance at the fixed means.
 
@@ -1970,7 +1970,7 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 | 32 | Network | 4,923 | 0.1560 | 5,015 | 0.1563 | 62 | 0.1843 |
 | 32 | Per-layout | 4,923 | 0.1573 | 5,015 | 0.1576 | 62 | 0.1979 |
 
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s2.4_w0.005.npz)
+[Back to layout table](#layouts) · [Sample arrays](../../results/posterior_blobs/samples/s2.4_w0.005.npz)
 
 <a name="separation-24-and-weight-002"></a>
 
@@ -1980,15 +1980,15 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 
 **4 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 4 steps, s=2.4, w=0.02](../figures/posterior_blobs/s2.4_w0.02_regions_4.png)
+![Separate blobs and nearest-mean boundaries at 4 steps, s=2.4, w=0.02](../../figures/posterior_blobs/s2.4_w0.02_regions_4.png)
 
 **32 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 32 steps, s=2.4, w=0.02](../figures/posterior_blobs/s2.4_w0.02_regions_32.png)
+![Separate blobs and nearest-mean boundaries at 32 steps, s=2.4, w=0.02](../../figures/posterior_blobs/s2.4_w0.02_regions_32.png)
 
 **All blobs together**
 
-![Posterior draws for s=2.4, w=0.02](../figures/posterior_blobs/s2.4_w0.02.png)
+![Posterior draws for s=2.4, w=0.02](../../figures/posterior_blobs/s2.4_w0.02.png)
 
 **EM estimates** · Weight and per-axis variance at the fixed means.
 
@@ -2020,7 +2020,7 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 | 32 | Network | 5,027 | 0.1578 | 4,731 | 0.1571 | 242 | 0.1689 |
 | 32 | Per-layout | 5,027 | 0.1591 | 4,731 | 0.1584 | 242 | 0.1728 |
 
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s2.4_w0.02.npz)
+[Back to layout table](#layouts) · [Sample arrays](../../results/posterior_blobs/samples/s2.4_w0.02.npz)
 
 <a name="separation-24-and-weight-005"></a>
 
@@ -2030,15 +2030,15 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 
 **4 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 4 steps, s=2.4, w=0.05](../figures/posterior_blobs/s2.4_w0.05_regions_4.png)
+![Separate blobs and nearest-mean boundaries at 4 steps, s=2.4, w=0.05](../../figures/posterior_blobs/s2.4_w0.05_regions_4.png)
 
 **32 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 32 steps, s=2.4, w=0.05](../figures/posterior_blobs/s2.4_w0.05_regions_32.png)
+![Separate blobs and nearest-mean boundaries at 32 steps, s=2.4, w=0.05](../../figures/posterior_blobs/s2.4_w0.05_regions_32.png)
 
 **All blobs together**
 
-![Posterior draws for s=2.4, w=0.05](../figures/posterior_blobs/s2.4_w0.05.png)
+![Posterior draws for s=2.4, w=0.05](../../figures/posterior_blobs/s2.4_w0.05.png)
 
 **EM estimates** · Weight and per-axis variance at the fixed means.
 
@@ -2070,7 +2070,7 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 | 32 | Network | 4,750 | 0.1603 | 4,735 | 0.1588 | 515 | 0.1818 |
 | 32 | Per-layout | 4,751 | 0.1617 | 4,735 | 0.1599 | 514 | 0.1819 |
 
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s2.4_w0.05.npz)
+[Back to layout table](#layouts) · [Sample arrays](../../results/posterior_blobs/samples/s2.4_w0.05.npz)
 
 <a name="separation-24-and-weight-01"></a>
 
@@ -2080,15 +2080,15 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 
 **4 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 4 steps, s=2.4, w=0.1](../figures/posterior_blobs/s2.4_w0.1_regions_4.png)
+![Separate blobs and nearest-mean boundaries at 4 steps, s=2.4, w=0.1](../../figures/posterior_blobs/s2.4_w0.1_regions_4.png)
 
 **32 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 32 steps, s=2.4, w=0.1](../figures/posterior_blobs/s2.4_w0.1_regions_32.png)
+![Separate blobs and nearest-mean boundaries at 32 steps, s=2.4, w=0.1](../../figures/posterior_blobs/s2.4_w0.1_regions_32.png)
 
 **All blobs together**
 
-![Posterior draws for s=2.4, w=0.1](../figures/posterior_blobs/s2.4_w0.1.png)
+![Posterior draws for s=2.4, w=0.1](../../figures/posterior_blobs/s2.4_w0.1.png)
 
 **EM estimates** · Weight and per-axis variance at the fixed means.
 
@@ -2120,7 +2120,7 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 | 32 | Network | 4,405 | 0.1589 | 4,511 | 0.1634 | 1,084 | 0.1797 |
 | 32 | Per-layout | 4,405 | 0.1721 | 4,512 | 0.1773 | 1,083 | 0.2035 |
 
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s2.4_w0.1.npz)
+[Back to layout table](#layouts) · [Sample arrays](../../results/posterior_blobs/samples/s2.4_w0.1.npz)
 
 <a name="separation-24-and-weight-02"></a>
 
@@ -2130,15 +2130,15 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 
 **4 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 4 steps, s=2.4, w=0.2](../figures/posterior_blobs/s2.4_w0.2_regions_4.png)
+![Separate blobs and nearest-mean boundaries at 4 steps, s=2.4, w=0.2](../../figures/posterior_blobs/s2.4_w0.2_regions_4.png)
 
 **32 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 32 steps, s=2.4, w=0.2](../figures/posterior_blobs/s2.4_w0.2_regions_32.png)
+![Separate blobs and nearest-mean boundaries at 32 steps, s=2.4, w=0.2](../../figures/posterior_blobs/s2.4_w0.2_regions_32.png)
 
 **All blobs together**
 
-![Posterior draws for s=2.4, w=0.2](../figures/posterior_blobs/s2.4_w0.2.png)
+![Posterior draws for s=2.4, w=0.2](../../figures/posterior_blobs/s2.4_w0.2.png)
 
 **EM estimates** · Weight and per-axis variance at the fixed means.
 
@@ -2170,7 +2170,7 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 | 32 | Network | 3,997 | 0.1620 | 3,961 | 0.1614 | 2,042 | 0.1682 |
 | 32 | Per-layout | 3,997 | 0.1676 | 3,960 | 0.1666 | 2,043 | 0.1765 |
 
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s2.4_w0.2.npz)
+[Back to layout table](#layouts) · [Sample arrays](../../results/posterior_blobs/samples/s2.4_w0.2.npz)
 
 <a name="separation-32-and-weight-0005"></a>
 
@@ -2180,15 +2180,15 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 
 **4 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 4 steps, s=3.2, w=0.005](../figures/posterior_blobs/s3.2_w0.005_regions_4.png)
+![Separate blobs and nearest-mean boundaries at 4 steps, s=3.2, w=0.005](../../figures/posterior_blobs/s3.2_w0.005_regions_4.png)
 
 **32 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 32 steps, s=3.2, w=0.005](../figures/posterior_blobs/s3.2_w0.005_regions_32.png)
+![Separate blobs and nearest-mean boundaries at 32 steps, s=3.2, w=0.005](../../figures/posterior_blobs/s3.2_w0.005_regions_32.png)
 
 **All blobs together**
 
-![Posterior draws for s=3.2, w=0.005](../figures/posterior_blobs/s3.2_w0.005.png)
+![Posterior draws for s=3.2, w=0.005](../../figures/posterior_blobs/s3.2_w0.005.png)
 
 **EM estimates** · Weight and per-axis variance at the fixed means.
 
@@ -2220,7 +2220,7 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 | 32 | Network | 5,025 | 0.1791 | 4,921 | 0.1827 | 54 | 0.1936 |
 | 32 | Per-layout | 5,021 | 0.1566 | 4,919 | 0.1601 | 60 | 0.1808 |
 
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s3.2_w0.005.npz)
+[Back to layout table](#layouts) · [Sample arrays](../../results/posterior_blobs/samples/s3.2_w0.005.npz)
 
 <a name="separation-32-and-weight-002"></a>
 
@@ -2230,15 +2230,15 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 
 **4 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 4 steps, s=3.2, w=0.02](../figures/posterior_blobs/s3.2_w0.02_regions_4.png)
+![Separate blobs and nearest-mean boundaries at 4 steps, s=3.2, w=0.02](../../figures/posterior_blobs/s3.2_w0.02_regions_4.png)
 
 **32 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 32 steps, s=3.2, w=0.02](../figures/posterior_blobs/s3.2_w0.02_regions_32.png)
+![Separate blobs and nearest-mean boundaries at 32 steps, s=3.2, w=0.02](../../figures/posterior_blobs/s3.2_w0.02_regions_32.png)
 
 **All blobs together**
 
-![Posterior draws for s=3.2, w=0.02](../figures/posterior_blobs/s3.2_w0.02.png)
+![Posterior draws for s=3.2, w=0.02](../../figures/posterior_blobs/s3.2_w0.02.png)
 
 **EM estimates** · Weight and per-axis variance at the fixed means.
 
@@ -2270,7 +2270,7 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 | 32 | Network | 4,936 | 0.1900 | 4,836 | 0.1903 | 228 | 0.2677 |
 | 32 | Per-layout | 4,936 | 0.1787 | 4,839 | 0.1805 | 225 | 0.2007 |
 
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s3.2_w0.02.npz)
+[Back to layout table](#layouts) · [Sample arrays](../../results/posterior_blobs/samples/s3.2_w0.02.npz)
 
 <a name="separation-32-and-weight-005"></a>
 
@@ -2280,15 +2280,15 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 
 **4 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 4 steps, s=3.2, w=0.05](../figures/posterior_blobs/s3.2_w0.05_regions_4.png)
+![Separate blobs and nearest-mean boundaries at 4 steps, s=3.2, w=0.05](../../figures/posterior_blobs/s3.2_w0.05_regions_4.png)
 
 **32 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 32 steps, s=3.2, w=0.05](../figures/posterior_blobs/s3.2_w0.05_regions_32.png)
+![Separate blobs and nearest-mean boundaries at 32 steps, s=3.2, w=0.05](../../figures/posterior_blobs/s3.2_w0.05_regions_32.png)
 
 **All blobs together**
 
-![Posterior draws for s=3.2, w=0.05](../figures/posterior_blobs/s3.2_w0.05.png)
+![Posterior draws for s=3.2, w=0.05](../../figures/posterior_blobs/s3.2_w0.05.png)
 
 **EM estimates** · Weight and per-axis variance at the fixed means.
 
@@ -2320,7 +2320,7 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 | 32 | Network | 4,774 | 0.1887 | 4,694 | 0.1887 | 532 | 0.1989 |
 | 32 | Per-layout | 4,774 | 0.1913 | 4,694 | 0.1914 | 532 | 0.2028 |
 
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s3.2_w0.05.npz)
+[Back to layout table](#layouts) · [Sample arrays](../../results/posterior_blobs/samples/s3.2_w0.05.npz)
 
 <a name="separation-32-and-weight-01"></a>
 
@@ -2330,15 +2330,15 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 
 **4 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 4 steps, s=3.2, w=0.1](../figures/posterior_blobs/s3.2_w0.1_regions_4.png)
+![Separate blobs and nearest-mean boundaries at 4 steps, s=3.2, w=0.1](../../figures/posterior_blobs/s3.2_w0.1_regions_4.png)
 
 **32 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 32 steps, s=3.2, w=0.1](../figures/posterior_blobs/s3.2_w0.1_regions_32.png)
+![Separate blobs and nearest-mean boundaries at 32 steps, s=3.2, w=0.1](../../figures/posterior_blobs/s3.2_w0.1_regions_32.png)
 
 **All blobs together**
 
-![Posterior draws for s=3.2, w=0.1](../figures/posterior_blobs/s3.2_w0.1.png)
+![Posterior draws for s=3.2, w=0.1](../../figures/posterior_blobs/s3.2_w0.1.png)
 
 **EM estimates** · Weight and per-axis variance at the fixed means.
 
@@ -2370,7 +2370,7 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 | 32 | Network | 4,452 | 0.1932 | 4,501 | 0.1908 | 1,047 | 0.2207 |
 | 32 | Per-layout | 4,453 | 0.2073 | 4,500 | 0.2035 | 1,047 | 0.2415 |
 
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s3.2_w0.1.npz)
+[Back to layout table](#layouts) · [Sample arrays](../../results/posterior_blobs/samples/s3.2_w0.1.npz)
 
 <a name="separation-32-and-weight-02"></a>
 
@@ -2380,15 +2380,15 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 
 **4 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 4 steps, s=3.2, w=0.2](../figures/posterior_blobs/s3.2_w0.2_regions_4.png)
+![Separate blobs and nearest-mean boundaries at 4 steps, s=3.2, w=0.2](../../figures/posterior_blobs/s3.2_w0.2_regions_4.png)
 
 **32 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 32 steps, s=3.2, w=0.2](../figures/posterior_blobs/s3.2_w0.2_regions_32.png)
+![Separate blobs and nearest-mean boundaries at 32 steps, s=3.2, w=0.2](../../figures/posterior_blobs/s3.2_w0.2_regions_32.png)
 
 **All blobs together**
 
-![Posterior draws for s=3.2, w=0.2](../figures/posterior_blobs/s3.2_w0.2.png)
+![Posterior draws for s=3.2, w=0.2](../../figures/posterior_blobs/s3.2_w0.2.png)
 
 **EM estimates** · Weight and per-axis variance at the fixed means.
 
@@ -2420,7 +2420,7 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 | 32 | Network | 3,965 | 0.1986 | 4,109 | 0.1897 | 1,926 | 0.2085 |
 | 32 | Per-layout | 3,965 | 0.2266 | 4,109 | 0.2161 | 1,926 | 0.2442 |
 
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s3.2_w0.2.npz)
+[Back to layout table](#layouts) · [Sample arrays](../../results/posterior_blobs/samples/s3.2_w0.2.npz)
 
 <a name="separation-40-and-weight-0005"></a>
 
@@ -2430,15 +2430,15 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 
 **4 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 4 steps, s=4.0, w=0.005](../figures/posterior_blobs/s4.0_w0.005_regions_4.png)
+![Separate blobs and nearest-mean boundaries at 4 steps, s=4.0, w=0.005](../../figures/posterior_blobs/s4.0_w0.005_regions_4.png)
 
 **32 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 32 steps, s=4.0, w=0.005](../figures/posterior_blobs/s4.0_w0.005_regions_32.png)
+![Separate blobs and nearest-mean boundaries at 32 steps, s=4.0, w=0.005](../../figures/posterior_blobs/s4.0_w0.005_regions_32.png)
 
 **All blobs together**
 
-![Posterior draws for s=4.0, w=0.005](../figures/posterior_blobs/s4.0_w0.005.png)
+![Posterior draws for s=4.0, w=0.005](../../figures/posterior_blobs/s4.0_w0.005.png)
 
 **EM estimates** · Weight and per-axis variance at the fixed means.
 
@@ -2470,7 +2470,7 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 | 32 | Network | 4,991 | 0.2239 | 4,959 | 0.2212 | 50 | 0.3442 |
 | 32 | Per-layout | 4,990 | 0.1671 | 4,959 | 0.1654 | 51 | 0.2041 |
 
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s4.0_w0.005.npz)
+[Back to layout table](#layouts) · [Sample arrays](../../results/posterior_blobs/samples/s4.0_w0.005.npz)
 
 <a name="separation-40-and-weight-002"></a>
 
@@ -2480,15 +2480,15 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 
 **4 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 4 steps, s=4.0, w=0.02](../figures/posterior_blobs/s4.0_w0.02_regions_4.png)
+![Separate blobs and nearest-mean boundaries at 4 steps, s=4.0, w=0.02](../../figures/posterior_blobs/s4.0_w0.02_regions_4.png)
 
 **32 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 32 steps, s=4.0, w=0.02](../figures/posterior_blobs/s4.0_w0.02_regions_32.png)
+![Separate blobs and nearest-mean boundaries at 32 steps, s=4.0, w=0.02](../../figures/posterior_blobs/s4.0_w0.02_regions_32.png)
 
 **All blobs together**
 
-![Posterior draws for s=4.0, w=0.02](../figures/posterior_blobs/s4.0_w0.02.png)
+![Posterior draws for s=4.0, w=0.02](../../figures/posterior_blobs/s4.0_w0.02.png)
 
 **EM estimates** · Weight and per-axis variance at the fixed means.
 
@@ -2520,7 +2520,7 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 | 32 | Network | 4,928 | 0.2294 | 4,848 | 0.2267 | 224 | 0.2788 |
 | 32 | Per-layout | 4,927 | 0.2179 | 4,848 | 0.2159 | 225 | 0.2697 |
 
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s4.0_w0.02.npz)
+[Back to layout table](#layouts) · [Sample arrays](../../results/posterior_blobs/samples/s4.0_w0.02.npz)
 
 <a name="separation-40-and-weight-005"></a>
 
@@ -2530,15 +2530,15 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 
 **4 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 4 steps, s=4.0, w=0.05](../figures/posterior_blobs/s4.0_w0.05_regions_4.png)
+![Separate blobs and nearest-mean boundaries at 4 steps, s=4.0, w=0.05](../../figures/posterior_blobs/s4.0_w0.05_regions_4.png)
 
 **32 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 32 steps, s=4.0, w=0.05](../figures/posterior_blobs/s4.0_w0.05_regions_32.png)
+![Separate blobs and nearest-mean boundaries at 32 steps, s=4.0, w=0.05](../../figures/posterior_blobs/s4.0_w0.05_regions_32.png)
 
 **All blobs together**
 
-![Posterior draws for s=4.0, w=0.05](../figures/posterior_blobs/s4.0_w0.05.png)
+![Posterior draws for s=4.0, w=0.05](../../figures/posterior_blobs/s4.0_w0.05.png)
 
 **EM estimates** · Weight and per-axis variance at the fixed means.
 
@@ -2570,7 +2570,7 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 | 32 | Network | 4,810 | 0.2273 | 4,657 | 0.2325 | 533 | 0.3024 |
 | 32 | Per-layout | 4,810 | 0.2251 | 4,658 | 0.2313 | 532 | 0.2877 |
 
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s4.0_w0.05.npz)
+[Back to layout table](#layouts) · [Sample arrays](../../results/posterior_blobs/samples/s4.0_w0.05.npz)
 
 <a name="separation-40-and-weight-01"></a>
 
@@ -2580,15 +2580,15 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 
 **4 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 4 steps, s=4.0, w=0.1](../figures/posterior_blobs/s4.0_w0.1_regions_4.png)
+![Separate blobs and nearest-mean boundaries at 4 steps, s=4.0, w=0.1](../../figures/posterior_blobs/s4.0_w0.1_regions_4.png)
 
 **32 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 32 steps, s=4.0, w=0.1](../figures/posterior_blobs/s4.0_w0.1_regions_32.png)
+![Separate blobs and nearest-mean boundaries at 32 steps, s=4.0, w=0.1](../../figures/posterior_blobs/s4.0_w0.1_regions_32.png)
 
 **All blobs together**
 
-![Posterior draws for s=4.0, w=0.1](../figures/posterior_blobs/s4.0_w0.1.png)
+![Posterior draws for s=4.0, w=0.1](../../figures/posterior_blobs/s4.0_w0.1.png)
 
 **EM estimates** · Weight and per-axis variance at the fixed means.
 
@@ -2620,7 +2620,7 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 | 32 | Network | 4,511 | 0.2303 | 4,473 | 0.2331 | 1,016 | 0.2631 |
 | 32 | Per-layout | 4,511 | 0.2185 | 4,473 | 0.2212 | 1,016 | 0.2439 |
 
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s4.0_w0.1.npz)
+[Back to layout table](#layouts) · [Sample arrays](../../results/posterior_blobs/samples/s4.0_w0.1.npz)
 
 <a name="separation-40-and-weight-02"></a>
 
@@ -2630,15 +2630,15 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 
 **4 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 4 steps, s=4.0, w=0.2](../figures/posterior_blobs/s4.0_w0.2_regions_4.png)
+![Separate blobs and nearest-mean boundaries at 4 steps, s=4.0, w=0.2](../../figures/posterior_blobs/s4.0_w0.2_regions_4.png)
 
 **32 steps by blob**
 
-![Separate blobs and nearest-mean boundaries at 32 steps, s=4.0, w=0.2](../figures/posterior_blobs/s4.0_w0.2_regions_32.png)
+![Separate blobs and nearest-mean boundaries at 32 steps, s=4.0, w=0.2](../../figures/posterior_blobs/s4.0_w0.2_regions_32.png)
 
 **All blobs together**
 
-![Posterior draws for s=4.0, w=0.2](../figures/posterior_blobs/s4.0_w0.2.png)
+![Posterior draws for s=4.0, w=0.2](../../figures/posterior_blobs/s4.0_w0.2.png)
 
 **EM estimates** · Weight and per-axis variance at the fixed means.
 
@@ -2670,7 +2670,7 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
 | 32 | Network | 3,935 | 0.2244 | 4,008 | 0.2327 | 2,057 | 0.2422 |
 | 32 | Per-layout | 3,928 | 0.1524 | 4,003 | 0.1594 | 2,069 | 0.1579 |
 
-[Back to layout table](#layouts) · [Sample arrays](../results/posterior_blobs/samples/s4.0_w0.2.npz)
+[Back to layout table](#layouts) · [Sample arrays](../../results/posterior_blobs/samples/s4.0_w0.2.npz)
 
 ## Reproduction
 
@@ -2680,8 +2680,8 @@ From the repository root, with NumPy, SciPy, PyTorch and Matplotlib installed, r
 
 Add `--reuse-samples` to keep the saved denoised coordinates and uniform draws, refit EM, replace labels and regenerate the plots and tables.
 
-The [experiment script](../src/experiments/posterior_blobs_experiment.py) uses seed 940 with separate streams for noisy inputs and posterior draws per layout.
-Each [NPZ archive](../results/posterior_blobs/samples/) contains the original generation parameters, `terminal` inputs, `label_uniforms`, and ten outputs.
+The [experiment script](../../src/experiments/posterior_blobs_experiment.py) uses seed 940 with separate streams for noisy inputs and posterior draws per layout.
+Each [NPZ archive](../../results/posterior_blobs/samples/) contains the original generation parameters, `terminal` inputs, `label_uniforms`, and ten outputs.
 For example, `two_piece_32` is the array of 10,000 denoised coordinate pairs, `two_piece_32_grid` gives its noise variances and `two_piece_32_labels` gives its sampled labels (0 left, 1 right, 2 rare).
 The fixed centers are stored in `two_piece_32_em_means`. The estimates are stored in `two_piece_32_em_variances` and `two_piece_32_em_weights`.
 Use `models.blob_em.posterior(points, means, variances, weights)` with those arrays to recover the probabilities.
