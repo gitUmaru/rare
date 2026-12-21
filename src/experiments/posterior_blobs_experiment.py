@@ -37,6 +37,7 @@ N = 10_000
 SEED = 940
 RESULTS = ROOT / "results" / "posterior_blobs"
 FIGURES = ROOT / "figures" / "posterior_blobs"
+REPORT_FIGURES = ROOT / "report" / "Figures"
 REPORT = ROOT / "docs" / "POSTERIOR_BLOBS.md"
 
 
@@ -233,6 +234,22 @@ def plot_separate(arrays, region_index, s, w, steps):
     plt.close(fig)
 
 
+def draw_combined_blobs(ax, arrays, method, steps):
+    key = f"{method}_{steps}"
+    xy, labels = arrays[key], arrays[key + "_labels"]
+    for i in range(len(BLOBS)):
+        scatter_blob(ax, xy, labels, i)
+    draw_regions(ax, arrays[key + "_em_means"])
+
+
+def add_blob_legend(fig, top=.995):
+    handles = [Line2D([], [], marker="o", color=c, ls="", ms=8) for c in COLORS]
+    handles.append(Line2D([], [], marker="+", color=INK, ls="", ms=10, mew=1.8))
+    fig.legend(handles, ["Left", "Right", "Rare", "Fixed means"], ncol=4, loc="upper right",
+               frameon=False, bbox_to_anchor=(.99, top), fontsize=13, handletextpad=.25,
+               labelcolor=INK, columnspacing=1.5)
+
+
 def plot_layout(arrays, s, w):
     fig, axes = plt.subplots(2, 5, figsize=(15, 7), sharex=True, sharey=True)
     fig.subplots_adjust(left=.069, right=.99, top=.835, bottom=.075, wspace=.14, hspace=.1)
@@ -241,21 +258,28 @@ def plot_layout(arrays, s, w):
     for row, steps in enumerate(BUDGETS):
         for col, method in enumerate(METHODS):
             ax = axes[row, col]
-            key = f"{method}_{steps}"
-            xy, labels = arrays[key], arrays[key + "_labels"]
-            for i in range(len(BLOBS)):
-                scatter_blob(ax, xy, labels, i)
-            draw_regions(ax, arrays[key + "_em_means"])
+            draw_combined_blobs(ax, arrays, method, steps)
             if row == 0:
                 ax.set_title(display_name(method), fontsize=14, weight="bold", color=INK, pad=10)
             if col == 0:
                 ax.set_ylabel(f"{steps} steps", fontsize=14, weight="bold", color=INK, labelpad=8)
-    handles = [Line2D([], [], marker="o", color=c, ls="", ms=8) for c in COLORS]
-    handles.append(Line2D([], [], marker="+", color=INK, ls="", ms=10, mew=1.8))
-    fig.legend(handles, ["Left", "Right", "Rare", "Fixed means"], ncol=4, loc="upper right",
-               frameon=False, bbox_to_anchor=(.99, .995), fontsize=13, handletextpad=.25,
-               labelcolor=INK, columnspacing=1.5)
+    add_blob_legend(fig)
     fig.savefig(FIGURES / f"{layout_name(s, w)}.png", dpi=150)
+    plt.close(fig)
+
+
+def plot_report_layout(arrays, s, w):
+    panels = list(product(BUDGETS, ("uniform", "quadratic")))
+    fig, axes = plt.subplots(1, len(panels), figsize=(14, 4.55), sharex=True, sharey=True)
+    fig.subplots_adjust(left=.04, right=.985, top=.77, bottom=.09, wspace=.11)
+    fig.text(.04, .90, f"Separation {s:.1f}    /    Rare weight {w:.1%}",
+             fontsize=17, color=INK, weight="bold")
+    for ax, (steps, method) in zip(axes, panels):
+        draw_combined_blobs(ax, arrays, method, steps)
+        ax.set_title(f"{display_name(method)} · {steps} steps", fontsize=14, weight="bold", color=INK, pad=10)
+    add_blob_legend(fig, top=.965)
+    REPORT_FIGURES.mkdir(parents=True, exist_ok=True)
+    fig.savefig(REPORT_FIGURES / f"{layout_name(s, w)}_uniform_quadratic.png", dpi=180)
     plt.close(fig)
 
 
@@ -284,46 +308,17 @@ def variance_comparison():
     return rows
 
 
-def plot_overview(index, blob, metric="variance"):
-    if metric == "weight":
-        title = f"{blob.capitalize()} blob fitted EM weight (%)"
-        filename = f"{blob}_weight.png"
-        # Keep the common blobs comparable and resolve sub-percent rare weights.
-        if blob == "rare":
-            norm = LogNorm(.0003, .25)
-            ticks = [.0003, .001, .003, .01, .03, .1, .25]
-            cmap = "YlOrRd"
-        else:
-            norm = Normalize(.36, .52)
-            ticks = np.linspace(.36, .52, 9)
-            cmap = "YlGnBu"
-        tick_labels = [f"{100*x:g}%" for x in ticks]
-    else:
-        title = f"{blob.capitalize()} blob fitted EM variance per axis"
-        filename = f"{blob}_variance.png"
-        variances = [r["variance"] for r in index.values()]
-        low = int(np.floor(np.log2(min(variances))))
-        high = int(np.ceil(np.log2(max(variances))))
-        norm = LogNorm(2 ** low, 2 ** high)
-        ticks = [2 ** k for k in range(low, high + 1)]
-        tick_labels = [f"{x:g}" for x in ticks]
-        cmap = "YlGnBu"
-    methods = METHODS if metric == "weight" else VARIANCE_METHODS
-    fig, axes = plt.subplots(len(BUDGETS), len(methods), figsize=(3 * len(methods), 11),
-                             sharex=True, sharey=True)
-    if metric == "weight":
-        fig.subplots_adjust(left=.075, right=.985, top=.85, bottom=.18, hspace=.24, wspace=.13)
-    else:
-        fig.subplots_adjust(left=.039, right=.99, top=.81, bottom=.16, hspace=.22, wspace=.10)
-        for start, end, label, color in [(0, len(HAND), "Hand-designed schedules", "#2862b8"),
-                                         (len(HAND), len(methods), "Learned schedules", "#008573")]:
-            left = axes[0, start].get_position().x0
-            right = axes[0, end - 1].get_position().x1
-            fig.text((left + right) / 2, .892, label, ha="center", weight="bold", fontsize=16, color=color)
-            fig.add_artist(Line2D([left, right], [.878, .878], transform=fig.transFigure, color=color))
-    fig.text(.025, .935, title, color=INK, weight="bold", fontsize=18)
-    fig.text(.975, .935, "Rows show separation   /   Columns show initial rare weight",
-             color=INK, ha="right", fontsize=13)
+def variance_scale(index):
+    """Use the same logarithmic variance scale for all overview and report panels."""
+    variances = [r["variance"] for r in index.values()]
+    low = int(np.floor(np.log2(min(variances))))
+    high = int(np.ceil(np.log2(max(variances))))
+    norm = LogNorm(2 ** low, 2 ** high)
+    ticks = [2 ** k for k in range(low, high + 1)]
+    return norm, ticks
+
+
+def draw_overview_panels(axes, index, blob, methods, metric, norm, cmap):
     for row, steps in enumerate(BUDGETS):
         for col, method in enumerate(methods):
             ax = axes[row, col]
@@ -342,11 +337,78 @@ def plot_overview(index, blob, metric="variance"):
                 ax.set_ylabel(f"{steps} steps", fontsize=14, weight="bold", color=INK, labelpad=10)
             if row == 0:
                 ax.set_title(display_name(method), fontsize=14, weight="bold", color=INK, pad=10)
-    bar = fig.colorbar(im, cax=fig.add_axes([.29, .075, .42, .019]), orientation="horizontal")
+    return im
+
+
+def draw_colorbar(fig, im, bounds, ticks, tick_labels):
+    bar = fig.colorbar(im, cax=fig.add_axes(bounds), orientation="horizontal")
     bar.set_ticks(ticks, labels=tick_labels)
     bar.ax.minorticks_off()
     bar.ax.tick_params(colors=INK, labelsize=11, length=0, pad=6)
     bar.outline.set_visible(False)
+
+
+def plot_common_variances(index):
+    """Combine the two common blobs for the report using the hand-designed schedules."""
+    norm, ticks = variance_scale(index)
+    fig = plt.figure(figsize=(3.1 * len(HAND), 15.25))
+    groups = fig.add_gridspec(2, 1, left=.06, right=.99, top=.89, bottom=.04, hspace=.12)
+    fig.text(.015, .96, "Common blob variance across eight hand-designed schedules",
+             color=INK, weight="bold", fontsize=21)
+    fig.text(.015, .932, "Rows show separation   /   Columns show initial rare weight",
+             color=INK, fontsize=14)
+    for i, blob in enumerate(("left", "right")):
+        grid = groups[i].subgridspec(len(BUDGETS), len(HAND), hspace=.16, wspace=.07)
+        axes = grid.subplots(sharex=True, sharey=True)
+        im = draw_overview_panels(axes, index, blob, HAND, "variance", norm, "YlGnBu")
+        center = (axes[0, 0].get_position().y1 + axes[-1, 0].get_position().y0) / 2
+        fig.text(.015, center, f"{blob.capitalize()} common blob", rotation=90,
+                 ha="center", va="center", fontsize=16, weight="bold", color=COLORS[i])
+    fig.text(.79, .96, "Fitted EM variance per axis", ha="center", color=INK, fontsize=14)
+    draw_colorbar(fig, im, [.615, .938, .35, .01], ticks, [f"{x:g}" for x in ticks])
+    REPORT_FIGURES.mkdir(parents=True, exist_ok=True)
+    fig.savefig(REPORT_FIGURES / "common_blobs_variance_hand_designed.png", dpi=200)
+    plt.close(fig)
+
+
+def plot_overview(index, blob, metric="variance"):
+    if metric == "weight":
+        title = f"{blob.capitalize()} blob fitted EM weight (%)"
+        filename = f"{blob}_weight.png"
+        # Keep the common blobs comparable and resolve sub-percent rare weights.
+        if blob == "rare":
+            norm = LogNorm(.0003, .25)
+            ticks = [.0003, .001, .003, .01, .03, .1, .25]
+            cmap = "YlOrRd"
+        else:
+            norm = Normalize(.36, .52)
+            ticks = np.linspace(.36, .52, 9)
+            cmap = "YlGnBu"
+        tick_labels = [f"{100*x:g}%" for x in ticks]
+    else:
+        title = f"{blob.capitalize()} blob fitted EM variance per axis"
+        filename = f"{blob}_variance.png"
+        norm, ticks = variance_scale(index)
+        tick_labels = [f"{x:g}" for x in ticks]
+        cmap = "YlGnBu"
+    methods = METHODS if metric == "weight" else VARIANCE_METHODS
+    fig, axes = plt.subplots(len(BUDGETS), len(methods), figsize=(3 * len(methods), 11),
+                             sharex=True, sharey=True)
+    if metric == "weight":
+        fig.subplots_adjust(left=.075, right=.985, top=.85, bottom=.18, hspace=.24, wspace=.13)
+    else:
+        fig.subplots_adjust(left=.039, right=.99, top=.81, bottom=.16, hspace=.22, wspace=.10)
+        for start, end, label, color in [(0, len(HAND), "Hand-designed schedules", "#2862b8"),
+                                         (len(HAND), len(methods), "Learned schedules", "#008573")]:
+            left = axes[0, start].get_position().x0
+            right = axes[0, end - 1].get_position().x1
+            fig.text((left + right) / 2, .892, label, ha="center", weight="bold", fontsize=16, color=color)
+            fig.add_artist(Line2D([left, right], [.878, .878], transform=fig.transFigure, color=color))
+    fig.text(.025, .935, title, color=INK, weight="bold", fontsize=18)
+    fig.text(.975, .935, "Rows show separation   /   Columns show initial rare weight",
+             color=INK, ha="right", fontsize=13)
+    im = draw_overview_panels(axes, index, blob, methods, metric, norm, cmap)
+    draw_colorbar(fig, im, [.29, .075, .42, .019], ticks, tick_labels)
     fig.savefig(FIGURES / filename, dpi=150)
     plt.close(fig)
 
@@ -583,6 +645,8 @@ def main():
         for steps in BUDGETS:
             plot_separate(arrays, region_index, s, w, steps)
         plot_layout(arrays, s, w)
+        if (s, w) == (2.0, 0.02):
+            plot_report_layout(arrays, s, w)
         print(f"Completed {layout_name(s, w)}", flush=True)
     write_csv("em_parameters.csv", fitted)
     write_csv("variances.csv", index)
@@ -592,6 +656,7 @@ def main():
     for blob in BLOBS:
         plot_overview(comparison, blob)
         plot_overview(fitted, blob, "weight")
+    plot_common_variances(comparison)
     write_report(index, region_index, fitted, comparison)
 
 
