@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+import shutil
 from concurrent.futures import ProcessPoolExecutor
 from itertools import product
 from multiprocessing import get_context
@@ -21,6 +22,7 @@ SEPARATIONS = (0.4, 1.0, 2.0, 3.0, 4.0, 5.0)
 LAYOUTS = tuple(product(SEPARATIONS, WEIGHTS))
 RESULTS = ROOT / "results" / "schedule_variance"
 FIGURES = ROOT / "figures" / "schedule_variance"
+REPORT_FIGURES = ROOT / "report" / "Figures"
 REPORT = ROOT / "docs" / "SCHEDULE_VARIANCE.md"
 
 
@@ -224,6 +226,9 @@ From the repository root, run the [experiment](../src/experiments/schedule_varia
 Pass `--reuse` to rebuild the summary, figures and report from the saved fits.
 """)
     REPORT.write_text("\n".join(lines))
+    REPORT_FIGURES.mkdir(parents=True, exist_ok=True)
+    for row in ordered[:5]:
+        shutil.copy(FIGURES / f"{row['schedule']}.png", REPORT_FIGURES)
 
 
 def main():
