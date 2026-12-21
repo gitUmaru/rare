@@ -1,0 +1,10 @@
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/common_componets_decomposed_s2.0w2.0.png}
+    \caption{Decomposed generated sample distribution for Separation 2.0 and Rare weight 20\%}
+    \label{fig:common_componets_decomposed_s2.0w2.0}
+\end{figure}
+
+\subsection{What decomposed clusters show}
+\label{sec:what_decomposed_clusters_show}
+Having figured out the factors responsible for rare region over-representation in the factor sweep experiment, we conduct the experiment in Section ~\ref{sec:decomposing_the_mixtures} to see exactly why the factors are influencing the error. We observe the heatmap of variances of the two common decomposed components for all layouts and schedules using 4(lowest) and 32(highest) NFE. For 4 step generation, the variances are significantly higher than that of 32 NFE. With more variance on the common components, more sample points infiltrate to the rare region, resulting in higher rare region percentage. This phenomenon is visualized in Figure ~\ref{fig:common_componets_decomposed_s2.0w2.0}. As can be seen clearly, for 4 NFE, the variance of the common components are much higher than that of 32 NFE, resulting in higher infiltration into the rare region. This also explains why increasing separation decreasing the over-representation error. With more separation, the samples from the common components have less scope to enter the rare region.
