@@ -284,7 +284,7 @@ def variance_comparison():
     return rows
 
 
-def plot_overview(index, blob, metric="relative_variance"):
+def plot_overview(index, blob, metric="variance"):
     if metric == "weight":
         title = f"{blob.capitalize()} blob fitted EM weight (%)"
         filename = f"{blob}_weight.png"
@@ -299,14 +299,14 @@ def plot_overview(index, blob, metric="relative_variance"):
             cmap = "YlGnBu"
         tick_labels = [f"{100*x:g}%" for x in ticks]
     else:
-        title = f"{blob.capitalize()} blob EM variance relative to the clean target"
+        title = f"{blob.capitalize()} blob fitted EM variance per axis"
         filename = f"{blob}_variance.png"
-        ratios_all = [r["relative_variance"] for r in index.values()]
-        low = int(np.floor(np.log2(min(1, min(ratios_all)))))
-        high = int(np.ceil(np.log2(max(2, max(ratios_all)))))
+        variances = [r["variance"] for r in index.values()]
+        low = int(np.floor(np.log2(min(variances))))
+        high = int(np.ceil(np.log2(max(variances))))
         norm = LogNorm(2 ** low, 2 ** high)
         ticks = [2 ** k for k in range(low, high + 1)]
-        tick_labels = [f"{x:g}×" for x in ticks]
+        tick_labels = [f"{x:g}" for x in ticks]
         cmap = "YlGnBu"
     methods = METHODS if metric == "weight" else VARIANCE_METHODS
     fig, axes = plt.subplots(len(BUDGETS), len(methods), figsize=(3 * len(methods), 11),
@@ -331,8 +331,8 @@ def plot_overview(index, blob, metric="relative_variance"):
                                 for w in WEIGHTS] for s in SEPARATIONS])
             im = ax.imshow(values, norm=norm, cmap=cmap, aspect="auto")
             for (i, j), value in np.ndenumerate(values):
-                number = 100 * value if metric == "weight" else value
-                ax.text(j, i, f"{number:.2f}", fontsize=10, ha="center", va="center",
+                label = f"{100 * value:.2f}" if metric == "weight" else f"{value:.3f}"
+                ax.text(j, i, label, fontsize=10 if metric == "weight" else 8, ha="center", va="center",
                         color="white" if norm(value) > .58 else INK)
             ax.set_xticks(range(len(WEIGHTS)), [f"{100*w:g}%" for w in WEIGHTS])
             ax.set_yticks(range(len(SEPARATIONS)), SEPARATIONS)
@@ -357,7 +357,7 @@ def write_report(index, region_index, fitted, comparison):
 We fit a separate three-component Gaussian mixture by **expectation-maximization (EM)** to each set of 10,000 denoised points.
 Ten separations and five rare weights give 50 layouts. The variance comparison covers 11 schedules at 4 and 32 steps (1,100 fits). The weight plots, region counts and layout tables cover five of those schedules (500 fits). We **fix the three means at their ground-truth positions** and estimate only the weights and variances.
 
-[Fitted weights](#fitted-weights-by-blob) · [Browse layouts](#layouts) · [Variance heatmaps](#relative-variance-by-blob) · [Variance data](../results/posterior_blobs/variance_comparison.csv) · [EM parameters](../results/posterior_blobs/em_parameters.csv) · [Region counts](../results/posterior_blobs/regions.csv) · [Sample variances](../results/posterior_blobs/variances.csv) · [Reproduction](#reproduction)
+[Fitted weights](#fitted-weights-by-blob) · [Browse layouts](#layouts) · [Variance heatmaps](#absolute-variance-by-blob) · [Variance data](../results/posterior_blobs/variance_comparison.csv) · [EM parameters](../results/posterior_blobs/em_parameters.csv) · [Region counts](../results/posterior_blobs/regions.csv) · [Sample variances](../results/posterior_blobs/variances.csv) · [Reproduction](#reproduction)
 
 ## Interpreting the fits
 
@@ -420,8 +420,7 @@ At [separation 0.4 and weight 0.005](#separation-04-and-weight-0005), the 32-ste
     lines.append(r"""
 ## Median EM variance
 
-Each cell reports the median fitted variance over 50 layouts and its ratio to the clean variance **0.1225**.
-The clean variance serves as a benchmark here. Each fitted component has its own estimated variance per axis.
+Each cell reports the median fitted per-axis variance across 50 layouts. The clean per-axis variance is **0.1225**.
 EM uses posterior probabilities and squared distances from the fixed center. The sample variances use randomly drawn labels and deviations from each group's sample mean. Both quantities appear in the layout tables.
 
 | Steps | Schedule | Left variance | Right variance | Rare variance |
@@ -431,27 +430,27 @@ EM uses posterior probabilities and squared distances from the fixed center. The
         for blob in BLOBS:
             value = np.median([comparison[s, w, steps, method, blob]["variance"]
                                for s, w in product(SEPARATIONS, WEIGHTS)])
-            values.append(f"{value:.4f} ({value / SIGMA ** 2:.2f}×)")
+            values.append(f"{value:.4f}")
         lines.append(f"| {steps} | {display_name(method)} | " + " | ".join(values) + " |")
 
     lines.append(r"""
-## Relative variance by blob
+## Absolute variance by blob
 
 Each heatmap compares [eight hand-designed and three learned schedules](FACTOR_SWEEP.md#hand-designed-and-learned-step-schedules) at **4 and 32 steps**.
-Within each panel, rows show separation and columns show initial rare weight. Each cell divides the fitted EM variance by **0.1225**, so **1.00×** matches the clean variance.
+Each cell shows the fitted EM variance per axis, rounded to three decimal places. Rows show separation and columns show initial rare weight.
 All three figures use the same logarithmic color scale. Select a figure to see it at full resolution or [download the values](../results/posterior_blobs/variance_comparison.csv).
 
 ### Left common blob
 
-[![Left common blob relative variance across 11 schedules at 4 and 32 steps](../figures/posterior_blobs/left_variance.png)](../figures/posterior_blobs/left_variance.png)
+[![Left common blob absolute variance across 11 schedules at 4 and 32 steps](../figures/posterior_blobs/left_variance.png)](../figures/posterior_blobs/left_variance.png)
 
 ### Right common blob
 
-[![Right common blob relative variance across 11 schedules at 4 and 32 steps](../figures/posterior_blobs/right_variance.png)](../figures/posterior_blobs/right_variance.png)
+[![Right common blob absolute variance across 11 schedules at 4 and 32 steps](../figures/posterior_blobs/right_variance.png)](../figures/posterior_blobs/right_variance.png)
 
 ### Rare blob
 
-[![Rare blob relative variance across 11 schedules at 4 and 32 steps](../figures/posterior_blobs/rare_variance.png)](../figures/posterior_blobs/rare_variance.png)
+[![Rare blob absolute variance across 11 schedules at 4 and 32 steps](../figures/posterior_blobs/rare_variance.png)](../figures/posterior_blobs/rare_variance.png)
 
 ## How a point gets its color
 
@@ -513,11 +512,11 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
                           f"(../figures/posterior_blobs/{name}_regions_{steps}.png)", ""])
         lines.extend(["**All blobs together**", "",
                       f"![Posterior draws for s={s}, w={w}](../figures/posterior_blobs/{name}.png)", "",
-                      "**EM estimates** · Weight and variance (multiple of target) at the fixed means.", "",
+                      "**EM estimates** · Weight and per-axis variance at the fixed means.", "",
                       "| Steps | Schedule | Left | Right | Rare |", "|---:|:---|:---|:---|:---|"])
         for steps, method in product(BUDGETS, METHODS):
             groups = [fitted[s, w, steps, method, blob] for blob in BLOBS]
-            values = " | ".join(f"{r['weight']:.3%} · {r['variance']:.4f} ({r['relative_variance']:.2f}×)" for r in groups)
+            values = " | ".join(f"{r['weight']:.3%} · {r['variance']:.4f}" for r in groups)
             lines.append(f"| {steps} | {display_name(method)} | {values} |")
         lines.extend(["", "**Sampled labels** · Count and average of the x and y sample variances "
                       "with denominator $n-1$.", "",
@@ -526,7 +525,7 @@ The combined figure colors all 10,000 points by sampled blob (blue left, teal ri
         for steps, method in product(BUDGETS, METHODS):
             groups = [index[s, w, steps, method, blob] for blob in BLOBS]
             values = " | ".join(
-                f"{r['count']:,} | {r['mean_variance']:.4f} ({r['relative_variance']:.2f}×)"
+                f"{r['count']:,} | {r['mean_variance']:.4f}"
                 if r["count"] > 1 else f"{r['count']} | Undefined (n < 2)"
                 for r in groups)
             lines.append(f"| {steps} | {display_name(method)} | {values} |")
