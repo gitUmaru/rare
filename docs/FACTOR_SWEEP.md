@@ -52,7 +52,7 @@ The relative error $(q - p)/p$ is reported in percent, or equivalently via the r
 - **Rarity barely changes the absolute error until $w$ is large.** At $s = 1.0$ with 8 NFE, going from $w = 0.005$ to $w = 0.05$ moves the error from 15.1 to 12.8 pp, while $p$ grows 2.6-fold, from 2.6% to 6.8%.
 - **Rarity matters a lot for the ratio $q/p$.** The absolute error is nearly flat in $w$ while $p$ shrinks with $w$, so the sampler's rate becomes many times the true rate. With 8 NFE the ratio is 19.2 at $w = 0.005$ and $s = 1.6$, and never exceeds 1.28 at $w = 0.2$.
 - **Step spacing helps more than a moderate increase in the budget.** The worst error over the 60 geometries is 2.2 pp with equal spacing in $\sigma$ at 32 NFE, against 2.9 pp with equal spacing in $v$ at 128 NFE. At 128 NFE with equal spacing in $\sigma$, no geometry has an error above 1 pp, while 29 do with equal spacing in $v$.
-- **The placement of the low-noise steps matters.** Six hand-designed schedules lower the worst error at 32 NFE from 2.2 pp for equal spacing in $\sigma$ to between 1.4 and 2.1 pp. Small separations tend to favor more steps at low noise.
+- **The placement of the low-noise steps matters.** Six hand-designed schedules lower the worst error at 32 NFE from 2.2 pp for equal spacing in $\sigma$ to between 1.4 and 2.1 pp.
 - **The learned schedules reduce the worst error at all four fitted budgets.** At 8 NFE the best hand-designed schedule reaches 5.42 pp, the shared schedule reaches 4.90 pp, and the network and per-layout schedules both reach about 4.77 pp. The shared schedule has the lowest median sliced Wasserstein distance at every fitted budget.
 
 ## Figure 1. Where the error is large
@@ -174,23 +174,6 @@ Worst absolute error over the 60 geometries, in pp.
 | 32 | 1.42 (`geometric`) | 1.30 | 1.29 | 1.29 |
 
 The network and per-layout schedules differ by less than 0.02 pp in mean absolute error at each budget. The shared schedule has the lowest median sliced Wasserstein distance, reaching 0.030 at 32 NFE against a clean-sample floor of 0.009. At 4 NFE the network and per-layout schedules reach about 0.287 on that metric, compared with 0.263 for `two_piece`, alongside their smaller rare-region errors.
-
-## Figure 6: the best schedule depends on the geometry
-
-![Schedule with the smallest error in each geometry at 8 and 32 NFE](../figures/factor_sweep/factor_sweep_schedule_best.png)
-
-Each cell is colored by the hand-designed schedule with the smallest absolute error in that geometry.
-No single schedule wins everywhere.
-At 8 NFE `two_piece` wins 28 of 60 geometries, mostly at separation 1.6 or below, and equal spacing in $\sigma$ wins 16, mostly at separation 2.4 or above.
-At 32 NFE `geometric` wins 25, `quadratic` wins 18, and equal spacing in $v$ wins 4, all at separation 4.0, where every schedule is within 0.1 pp of the others.
-The pattern is that small separations favor schedules with many steps at low noise, and large separations favor the milder equal spacing in $\sigma$.
-Measured against equal spacing in $\sigma$, the winner beats it by more than 2 standard errors of one cell in 38 of 60 geometries at 8 NFE and 32 of 60 at 32 NFE.
-In the rest, 22 and 28 geometries respectively, the winner is within noise of it.
-The winners at neighboring cells differ in ways that look like noise, for example `two_piece` against `geometric` at 32 NFE, so read the colored regions and not individual cells.
-
-Choosing the best schedule geometry by geometry would need to know the geometry.
-A single schedule loses little against that oracle at 32 NFE, with `two_piece` at 0.07 pp on average and 0.18 pp at worst, and `geometric` at 0.11 pp on average and 0.38 pp at worst.
-Equal spacing in $\sigma$ loses 0.28 pp on average and 0.84 pp at worst, and equal spacing in $v$ loses 2.56 pp and 6.89 pp.
 
 ## What the schedules show
 

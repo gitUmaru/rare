@@ -5,8 +5,6 @@ from pathlib import Path
 import numpy as np
 import torch
 import matplotlib
-import matplotlib.patches
-import matplotlib.colors
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -83,12 +81,6 @@ SCHEDULE_LABELS = {
     "shared": "Shared learned",
     "network": "Network learned",
     "per_layout": "Per-layout learned",
-}
-
-
-SCHEDULE_SHORT = {
-    "uniform": "v-eq", "quadratic": "s-eq", "power_1.5": "p1.5", "power_2": "p2",
-    "power_4": "p4", "edm_7": "edm", "geometric": "log", "two_piece": "2pc",
 }
 
 
@@ -654,34 +646,6 @@ class FactorSweepExperiment(Experiment):
         fig.tight_layout(rect=(0, 0.09, 1, 1))
         return self._save_figure(fig, "factor_sweep_schedule_performance.png")
 
-    def figure_schedule_best(self, sched):
-        names = self.schedules + self.extra_schedules
-        cmap = plt.get_cmap("tab10")
-        budgets = [b for b in (8, 32) if b in sched["budgets"]]
-        if not budgets:
-            return None
-        fig, axes = plt.subplots(1, len(budgets), figsize=(7.5 * len(budgets), 5.5), squeeze=False)
-        for ax, b in zip(axes[0], budgets):
-            grid = np.zeros((len(self.weights), len(self.separations)))
-            for i, s_ in enumerate(self.separations):
-                for j, w_ in enumerate(self.weights):
-                    grid[j, i] = names.index(sched["best"][str(b)][f"{s_}|{w_}"])
-            ax.imshow(grid, origin="lower", aspect="auto", interpolation="nearest", cmap=matplotlib.colors.ListedColormap(
-                [cmap(k) for k in range(len(names))]), vmin=-0.5, vmax=len(names) - 0.5)
-            for i in range(len(self.separations)):
-                for j in range(len(self.weights)):
-                    ax.text(i, j, SCHEDULE_SHORT[names[int(grid[j, i])]],
-                            ha="center", va="center", fontsize=7, color="white")
-            ax.set_title(f"schedule with the smallest error in each geometry, N = {b}")
-            self._axes(ax)
-        handles = [matplotlib.patches.Patch(color=cmap(k), label=f"{SCHEDULE_SHORT[n]}: {SCHEDULE_LABELS[n]}") for k, n in enumerate(names)]
-        fig.legend(handles=handles, loc="lower center", ncol=4, fontsize=8)
-        fig.tight_layout(rect=(0, 0.1, 1, 1))
-        out = self.fig_dir / "factor_sweep_schedule_best.png"
-        fig.savefig(out)
-        plt.close(fig)
-        return out
-
     def run(self):
         self.setup()
         self.train()
@@ -695,8 +659,7 @@ class FactorSweepExperiment(Experiment):
                    self.figure_curves(records), self.figure_curves(records, relative=True),
                    self.figure_curves(records, ratio=True),
                    self.figure_budget(analysis),
-                   self.figure_schedule_placement(), self.figure_schedule_performance(sched),
-                   self.figure_schedule_best(sched))
+                   self.figure_schedule_placement(), self.figure_schedule_performance(sched))
         for fig in figures:
             if fig is not None:
                 print("wrote", fig.name)
