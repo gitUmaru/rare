@@ -1,0 +1,149 @@
+{
+  "source": "Synthetic 5-component Gaussian mixtures (4 common + 1 rare).",
+  "cases": [
+    {
+      "name": "dev5_r0.02_s0.8_seed940",
+      "split": "development",
+      "seed": 940,
+      "rare_weight": 0.02,
+      "separation": 0.8,
+      "n_train": 6000,
+      "n_reference": 50000,
+      "n_terminal": 5000,
+      "n_components": 5,
+      "rare_index": 4
+    },
+    {
+      "name": "dev5_r0.02_s0.8_seed941",
+      "split": "development",
+      "seed": 941,
+      "rare_weight": 0.02,
+      "separation": 0.8,
+      "n_train": 6000,
+      "n_reference": 50000,
+      "n_terminal": 5000,
+      "n_components": 5,
+      "rare_index": 4
+    },
+    {
+      "name": "dev5_r0.02_s0.8_seed942",
+      "split": "development",
+      "seed": 942,
+      "rare_weight": 0.02,
+      "separation": 0.8,
+      "n_train": 6000,
+      "n_reference": 50000,
+      "n_terminal": 5000,
+      "n_components": 5,
+      "rare_index": 4
+    },
+    {
+      "name": "dev5_r0.02_s2.0_seed940",
+      "split": "development",
+      "seed": 940,
+      "rare_weight": 0.02,
+      "separation": 2.0,
+      "n_train": 6000,
+      "n_reference": 50000,
+      "n_terminal": 5000,
+      "n_components": 5,
+      "rare_index": 4
+    },
+    {
+      "name": "dev5_r0.02_s2.0_seed941",
+      "split": "development",
+      "seed": 941,
+      "rare_weight": 0.02,
+      "separation": 2.0,
+      "n_train": 6000,
+      "n_reference": 50000,
+      "n_terminal": 5000,
+      "n_components": 5,
+      "rare_index": 4
+    },
+    {
+      "name": "dev5_r0.02_s2.0_seed942",
+      "split": "development",
+      "seed": 942,
+      "rare_weight": 0.02,
+      "separation": 2.0,
+      "n_train": 6000,
+      "n_reference": 50000,
+      "n_terminal": 5000,
+      "n_components": 5,
+      "rare_index": 4
+    },
+    {
+      "name": "dev5_r0.08_s0.8_seed940",
+      "split": "development",
+      "seed": 940,
+      "rare_weight": 0.08,
+      "separation": 0.8,
+      "n_train": 6000,
+      "n_reference": 50000,
+      "n_terminal": 5000,
+      "n_components": 5,
+      "rare_index": 4
+    },
+    {
+      "name": "dev5_r0.08_s0.8_seed941",
+      "split": "development",
+      "seed": 941,
+      "rare_weight": 0.08,
+      "separation": 0.8,
+      "n_train": 6000,
+      "n_reference": 50000,
+      "n_terminal": 5000,
+      "n_components": 5,
+      "rare_index": 4
+    },
+    {
+      "name": "dev5_r0.08_s0.8_seed942",
+      "split": "development",
+      "seed": 942,
+      "rare_weight": 0.08,
+      "separation": 0.8,
+      "n_train": 6000,
+      "n_reference": 50000,
+      "n_terminal": 5000,
+      "n_components": 5,
+      "rare_index": 4
+    },
+    {
+      "name": "dev5_r0.08_s2.0_seed940",
+      "split": "development",
+      "seed": 940,
+      "rare_weight": 0.08,
+      "separation": 2.0,
+      "n_train": 6000,
+      "n_reference": 50000,
+      "n_terminal": 5000,
+      "n_components": 5,
+      "rare_index": 4
+    },
+    {
+      "name": "dev5_r0.08_s2.0_seed941",
+      "split": "development",
+      "seed": 941,
+      "rare_weight": 0.08,
+      "separation": 2.0,
+      "n_train": 6000,
+      "n_reference": 50000,
+      "n_terminal": 5000,
+      "n_components": 5,
+      "rare_index": 4
+    },
+    {
+      "name": "dev5_r0.08_s2.0_seed942",
+      "split": "development",
+      "seed": 942,
+      "rare_weight": 0.08,
+      "separation": 2.0,
+      "n_train": 6000,
+      "n_reference": 50000,
+      "n_terminal": 5000,
+      "n_components": 5,
+      "rare_index": 4
+    }
+  ]
+}

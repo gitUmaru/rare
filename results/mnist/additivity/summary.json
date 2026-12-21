@@ -1,0 +1,116 @@
+{
+  "truth_pct": 0.32,
+  "floors_pp": {
+    "strong": 0.0,
+    "mid": -0.18000000000000002,
+    "weak": 5.84
+  },
+  "schedule": "two_piece",
+  "rows": [
+    {
+      "score": "strong",
+      "steps": 4,
+      "signed_error_pp": 2.18
+    },
+    {
+      "score": "strong",
+      "steps": 8,
+      "signed_error_pp": 0.9600000000000001
+    },
+    {
+      "score": "strong",
+      "steps": 16,
+      "signed_error_pp": 0.25999999999999995
+    },
+    {
+      "score": "strong",
+      "steps": 32,
+      "signed_error_pp": 0.09999999999999996
+    },
+    {
+      "score": "strong",
+      "steps": 128,
+      "signed_error_pp": 0.0
+    },
+    {
+      "score": "mid",
+      "steps": 4,
+      "signed_error_pp": 1.3599999999999999
+    },
+    {
+      "score": "mid",
+      "steps": 8,
+      "signed_error_pp": 0.56
+    },
+    {
+      "score": "mid",
+      "steps": 16,
+      "signed_error_pp": 0.19999999999999996
+    },
+    {
+      "score": "mid",
+      "steps": 32,
+      "signed_error_pp": -0.02000000000000001
+    },
+    {
+      "score": "mid",
+      "steps": 128,
+      "signed_error_pp": -0.16
+    },
+    {
+      "score": "weak",
+      "steps": 4,
+      "signed_error_pp": 7.920000000000001
+    },
+    {
+      "score": "weak",
+      "steps": 8,
+      "signed_error_pp": 7.12
+    },
+    {
+      "score": "weak",
+      "steps": 16,
+      "signed_error_pp": 6.580000000000001
+    },
+    {
+      "score": "weak",
+      "steps": 32,
+      "signed_error_pp": 6.099999999999999
+    },
+    {
+      "score": "weak",
+      "steps": 128,
+      "signed_error_pp": 5.88
+    }
+  ],
+  "residual_minus_floor": {
+    "strong": {
+      "4": 2.18,
+      "8": 0.9600000000000001,
+      "16": 0.25999999999999995,
+      "32": 0.09999999999999996,
+      "128": 0.0
+    },
+    "mid": {
+      "4": 1.5399999999999998,
+      "8": 0.7400000000000001,
+      "16": 0.38,
+      "32": 0.16,
+      "128": 0.020000000000000018
+    },
+    "weak": {
+      "4": 2.080000000000001,
+      "8": 1.2800000000000002,
+      "16": 0.7400000000000011,
+      "32": 0.2599999999999989,
+      "128": 0.040000000000000036
+    }
+  },
+  "additivity_spread_pp": {
+    "4": 0.6400000000000003,
+    "8": 0.5400000000000001,
+    "16": 0.48000000000000115,
+    "32": 0.15999999999999892,
+    "128": 0.040000000000000036
+  }
+}

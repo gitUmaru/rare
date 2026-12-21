@@ -218,3 +218,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Downloaded MNIST (re-downloadable via torchvision)
+data_mnist/
+
+
+.obsidian/

@@ -1,40 +1,145 @@
-# Project 03 starter: do fast diffusion samplers lose rare outcomes?
+# RARE
 
-## Question
-A generative model may represent a rare kind of example correctly, yet a fast sampling procedure may produce that kind too often or too rarely. Is the error caused by how rare it is, how close it is to other kinds, or where the sampler spends its steps?
+<p align="center">
+    <img align="center" alt="RARE: rare-event analysis of reverse-diffusion error" src="assets/rare.jpeg" width="35%" height="auto"/>
+</p>
 
-Real images make these explanations hard to separate. Here, points come from a known two-dimensional distribution, so its correct score is available. The score tells the sampler which direction increases probability. Using the exact score first lets you study numerical sampling error without confusing it with a poorly trained network.
+<p align="center">
+A controlled study of how fast diffusion samplers distort rare outcomes.
+</p>
 
-## Shared data
-Each distribution is a mixture of three circular Gaussians, with standard deviation 0.35. Two components are common; the third has small mixture weight. Development cases cross rare weights 2% and 8% with separations 0.8 and 2.0, using seeds 940–942. Final cases use weight/separation pairs (4%, 1.4) and (1%, 2.8), again with three seeds. All 18 cases are fixed and shared across groups.
+## About
 
-Each file includes 6,000 clean training points, 50,000 independent reference points and 5,000 fixed starting points for sampling. It also includes exact distribution parameters. The starting distribution is sampled exactly after adding Gaussian variance 16; it is not approximated by one large Gaussian. Development and final cases use independent random streams.
+RARE asks a simple question:
 
-A generated point has no observed latent component label. The starter therefore measures a concrete event: the point is closest to the rare component's mean. **This event's probability is not generally the rare component's mixture weight**, especially when components overlap. We estimate its correct probability from the reference points. State this distinction in your report.
+> If a diffusion sampler uses very few steps, does a rare kind of generated sample appear at the correct rate?
 
-## First afternoon
-Use Python 3.11 or later. In Colab, upload and unzip this entire package, then change into its directory.
+The project studies this question on distributions where the answer can be checked exactly. We begin with mixtures of Gaussian blobs, whose score function is known in closed form. This lets us separate numerical sampling error from neural-network error. We then train learned score networks, generalize the geometry to five Gaussian components, and repeat the core experiment on an MNIST-derived latent space where digit 7 is rare.
 
-    pip install -r requirements.txt
-    python check_data.py
-    python starter.py --quick
-    python starter.py --steps 8 16 32
-    python starter.py --steps 8 16 32 --schedule quadratic --output quadratic.json
+The main finding is:
 
-The starter follows a deterministic probability-flow ordinary differential equation from Gaussian noise variance 16 down to zero. Its derivative is minus one-half the score. Explicit Euler integration is deliberately simple: it uses the current direction to take each step. The supplied formula and code are a bridge from the course's diffusion models; no stochastic-calculus derivation is required.
+> Rare-event error separates into two parts: discretization error from taking too few sampler steps, and model bias from an inaccurate score. The two parts are approximately additive. More steps remove the first part, but cannot remove the second.
 
-The two schedules use identical numbers of score evaluations. The quadratic schedule spends more of its steps at small noise variance; it is a comparison, not a promised improvement. All schedules reuse the same starting points. The output includes rare-region frequency, reference and generated Wilson intervals, and basic overall mean/covariance errors. Intervals concern sampling variation; they are not numerical-error bounds. The starter does not provide an interval for the paired difference between schedules.
+The project also derives a ground-truth-free budget predictor and constructs a cancellation regime where a biased fast sampler reports the correct rare rate for the wrong reasons.
 
-## Your research work
-The starter comparison alone is insufficient. State one explanation of when rare-region error becomes large, and design a controlled experiment distinguishing it from another explanation. For example, change rare weight while holding geometry fixed, then change geometry while holding weight fixed. A result based only on plots of error against step count does not isolate a mechanism.
+## Results at a glance
 
-Develop a step-allocation rule, an error diagnostic, or a supported condition under which faster sampling is safe or fails. Compare methods at the same total number of score evaluations, including extra calls used to choose steps. If pilot samples or reference data inform a schedule, account for that information and its cost. Include at least one overall distribution-quality measure beyond rare frequency; a sampler could hit the target rare frequency while distorting everything else. The supplied mean/covariance errors are only basic checks, not a complete distance between distributions.
+- A fast Euler sampler over-produces a rare region when it uses too few steps.
+- Step placement matters as much as step count. Schedules that place more steps near low noise work better at the same score-evaluation budget.
+- A learned schedule improves over hand-designed schedules.
+- A regular learned score behaves almost like the exact score in this controlled setting.
+- A deliberately weak score network leaves a model-bias floor that more sampler steps cannot remove.
+- A sensitivity detector ranks sampler mistakes, but does not pay for itself at matched cost.
+- The same rare-rate effect appears with four common Gaussians plus one rare Gaussian.
+- On an MNIST-derived 2D latent, fast sampling produces digit 7 nearly eight times too often at four steps: 2.54% versus a 0.32% many-step reference.
 
-After establishing a result with the exact score, train a small noise-conditioned network on the supplied training points and repeat a limited comparison using its learned score. For additive variance v, generate noisy inputs x+sqrt(v)*epsilon and use target -epsilon/sqrt(v) for denoising-score training, with v bounded away from zero. Define how your network handles the smallest variance and keep the same trained network across sampler comparisons. This extension tests whether model error changes your conclusion; it need not reproduce a large image diffusion model.
+## Start reading
 
-Freeze your claim, method and settings before using final-case outcomes. Use all three seeds, report Monte Carlo uncertainty, and include a condition that could contradict your claim. A credible limitation or failure boundary is acceptable. Small apparent rare-frequency errors may simply be within sampling noise; quantify that instead of claiming success from a visually close plot.
+The documentation is organized by reading order. Start here:
 
-## Background
-Song et al. (2021), *Score-Based Generative Modeling through Stochastic Differential Equations*, for score models and the probability-flow ODE. Course connection: diffusion models, Gaussian noise and numerical sampling. The ODE bridge is provided in this package.
+1. [`docs/VISUAL_TOUR.md`](docs/VISUAL_TOUR.md), the illustrated overview.
+2. [`docs/RELATED_WORK.md`](docs/RELATED_WORK.md), an honest discussion of prior work and the project's contribution.
+3. [`docs/THE_DETECTOR_ARC.md`](docs/THE_DETECTOR_ARC.md), the complete detector story in simple terms.
+4. [`docs/README.md`](docs/README.md), the full documentation map.
 
-Code and synthetic data were created for this course; see `LICENSE.txt`.
+The final contribution is developed through these notes:
+
+- [`docs/1_sensitivity/CONFOUND_TWO_AXIS.md`](docs/1_sensitivity/CONFOUND_TWO_AXIS.md)
+- [`docs/1_sensitivity/SAFE_BUDGET_AND_CANCELLATION.md`](docs/1_sensitivity/SAFE_BUDGET_AND_CANCELLATION.md)
+- [`docs/2_generalization/MNIST_ADDITIVITY.md`](docs/2_generalization/MNIST_ADDITIVITY.md)
+
+## Quick start
+
+The starter experiment uses NumPy and SciPy and runs on Python 3.7 or newer:
+
+```bash
+pip install -r requirements.txt
+python src/starter/check_data.py
+python src/starter/starter.py --quick
+python src/starter/starter.py --steps 8 16 32
+python src/starter/starter.py --steps 8 16 32 --schedule quadratic --output quadratic.json
+```
+
+The starter creates a deterministic probability-flow ODE sample from noise variance 16
+down to zero. The two starter schedules use the same number of score evaluations:
+
+- `uniform`: equal spacing in noise variance $v$.
+- `quadratic`: equal spacing in noise standard deviation $\sqrt{v}$, which places more steps near the clean end.
+
+## Running the research experiments
+
+The PyTorch experiments expect `src` on `PYTHONPATH`:
+
+```bash
+PYTHONPATH=src python -m experiments.factor_sweep_experiment
+PYTHONPATH=src python -m experiments.learned_schedule_experiment
+PYTHONPATH=src python -m experiments.learned_score_experiment
+PYTHONPATH=src python -m experiments.sensitivity_experiment
+```
+
+The main research runners write JSON results to `results/` and figures to `figures/`. Final cases remain locked in the experiment code until the protocol is deliberately frozen.
+
+## MNIST experiment
+
+The MNIST replication uses a small GPU-friendly stack:
+
+1. An autoencoder maps MNIST images into a 2D latent space.
+2. A class-center objective makes each digit form a latent blob.
+3. Only 2% of digit 7 examples are retained, making 7 the rare class.
+4. A small score network is trained in the latent space.
+5. The latent diffusion sampler is evaluated at multiple step counts.
+6. Samples are decoded back to images for inspection.
+
+The raw MNIST download is ignored by Git and is downloaded automatically by torchvision.
+
+```bash
+# Use the Python environment with torch and torchvision installed.
+PYTHONPATH=src python -m experiments.mnist_latent --epochs 12
+PYTHONPATH=src python -m experiments.latent_diffusion
+PYTHONPATH=src python -m experiments.mnist_additivity
+```
+
+See [`docs/2_generalization/MNIST_REPLICATION.md`](docs/2_generalization/MNIST_REPLICATION.md) and [`docs/2_generalization/MNIST_ADDITIVITY.md`](docs/2_generalization/MNIST_ADDITIVITY.md) for the protocol and results.
+
+## Project structure
+
+```text
+rare/
+├── data/                  Course-provided three-component Gaussian cases
+├── data5/                 Four-common-plus-one-rare Gaussian cases
+├── docs/                  Numbered documentation and research notes
+├── figures/               Generated figures
+├── report/                LaTeX report template and report material
+├── results/               Reproducible JSON results and checkpoints
+├── src/
+│   ├── models/            Mixtures, score networks, schedules, and MNIST autoencoder
+│   ├── experiments/       Experiment runners and data-generation scripts
+│   ├── starter/           Course-provided starter code
+│   └── utils/             Plotting and evaluation utilities, including TID
+├── assets/                Project artwork
+├── requirements.txt
+└── LICENSE.txt
+```
+
+## Technical foundations
+
+The project uses:
+
+- score-based diffusion and the probability-flow ODE from Song et al. (2021),
+- explicit Euler integration as the deliberately simple baseline,
+- denoising score matching for learned scores,
+- Wilson intervals and bootstrap intervals for uncertainty,
+- sliced Wasserstein distance for overall distribution quality,
+- Tail Index Difference as a cross-check against the collapse-error literature.
+
+The code also includes deliberate negative results. In particular, the detector can rank suspicious samples while still losing economically to spending the same budget on more sampler steps. Those results remain part of the project rather than being omitted.
+
+## Reproducibility
+
+The Gaussian experiments use fixed datasets, fixed starting points, fixed seeds, and saved JSON outputs. The MNIST experiments save the learned autoencoder, latent arrays, score-network checkpoints, and summaries under `results/mnist/`.
+
+The repository uses multiple Python environments because the original starter code and the GPU MNIST experiment have different requirements. The CPU starter path only needs the packages in `requirements.txt`; the MNIST GPU path uses Python 3.11 with a CUDA-compatible PyTorch installation.
+
+## License
+
+See [`LICENSE.txt`](LICENSE.txt).
