@@ -1,0 +1,12 @@
+\textbf{Choosing a sampling budget.}
+The sensitivity score helps us choose which rare labels to revisit.
+Its cost, however, changes the decision: spending the same evaluations on ordinary sampling leaves fewer disagreements, both with the exact score and with M5.
+The batch-level pilot estimates the smallest sufficient budget more often than a fixed rule, but its cost would need to be spread across several batches to offer a saving.
+Our six evaluation cases share layouts with the cases used for fitting, so this result does not establish transfer to new geometries.
+
+\textbf{Convergence and correctness.}
+The cancellation experiment shows why a single accurate rare rate is insufficient evidence of a good sampler.
+At 32 steps the biased score appears preferable precisely because taking too few steps offsets some of its error.
+We therefore recommend reporting two comparisons: how much the rate changes when the budget increases, and how far it lies from an independent reference when one is available.
+The first measures stability; the second measures accuracy.
+Our results concern first-order Euler sampling, and the cancellation example uses deliberately altered weights rather than a trained network.

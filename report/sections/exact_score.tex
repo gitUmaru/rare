@@ -1,0 +1,35 @@
+\subsection{Shared data and evaluation}
+The starter provides 12 development cases and six final cases.
+The development layouts cross rare component weights $w$ of 2\% and 8\% with separation parameters $s$ of 0.8 and 2.0.
+Here $s$ scales the layout: the common means are $2s$ apart and each is $\sqrt{2}s$ from the rare mean.
+The final layouts use $(w,s)=(1\%,2.8)$ and $(4\%,1.4)$.
+Each layout has seeds 940, 941 and 942, with independent random streams for the two splits.
+Each case provides 6,000 training points, 50,000 independent clean reference points and 5,000 starting points drawn from the mixture after adding Gaussian noise of variance 16.
+We reuse the starting points when comparing samplers.
+
+We label a point rare if its closest mean is the rare mean.
+For example, at separation 0.8 and rare weight 2\%, about 6.7\% of clean points receive this label because the common components extend into the rare region.
+For the supplied cases we estimate the target rate from the clean reference points.
+We report the generated rate minus the target in percentage points (pp), so positive values mean overproduction.
+A change from 5\% to 7\% is an excess of 2 pp, or 40\% relative to the target.
+
+The Euler sampler starts at variance $v=16$ and ends at zero.
+One step costs one evaluation of the diffusion score.
+The \texttt{uniform} schedule spaces the steps evenly in $v$; \texttt{quadratic} spaces them evenly in $\sqrt v$.
+The latter takes smaller steps in variance near the end.
+The \texttt{two\_piece} schedule divides its steps equally between the ranges $4$ to $1$ and $1$ to $0$ in $\sqrt v$, with equal spacing within each range.
+
+\paragraph{Protocol fixed before final evaluation.}
+Before using the final outcomes, we recorded our claims, method and settings in \texttt{docs/FREEZE.md} (commit \texttt{5e82b13}).
+We predicted that fast sampling would overproduce rare labels, that eight quadratic steps would reduce this excess relative to eight uniform steps, and that substituting the learned score would change the mean eight-step uniform rate by less than 1 pp.
+We also predicted that subtracting the learned sampler's 1,024-step error from its error at each budget would bring it within 1 pp of the exact-score error.
+A growing discrepancy beyond this tolerance would contradict that explanation.
+We tested both starter schedules at 4, 8, 16, 32, 64, 128 and 1,024 steps.
+The original final sensitivity run used the exact score and \texttt{two\_piece}.
+We report the later learned-schedule evaluation separately and use development cases only for the new diagnostic experiments.
+
+\paragraph{Uncertainty.}
+We use 95\% Wilson intervals for individual rates and paired differences for comparisons that reuse starting points.
+For errors against the independent clean reference, we include sampling variation from both samples.
+We report the mean across the three seeds and distinguish Monte Carlo uncertainty from variation across seeds (Appendix~\ref{app:uncertainty}).
+These intervals do not bound numerical error.

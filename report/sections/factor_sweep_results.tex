@@ -1,16 +1,17 @@
-\begin{figure}[!tp]
+\subsection{Factors behind rare over-representation}
+\label{sec:factors_behind_rare_over_representation}
+\begin{figure}[!htbp]
     \centering
-    \includegraphics[width=\textwidth]{figures/rare_signed_error_quadratic.png}
-    \caption{Signed percentage error of rare region representation using quadratic schedule}
+    \includegraphics[width=\textwidth]{../figures/rare_signed_error_quadratic.pdf}
+    \caption{Signed rare-rate error for the quadratic schedule at 4, 8 and 32 steps, from left to right.
+Each curve holds the rare component weight fixed while separation varies.}
     \label{fig:rare_signed_error_quadratic}
 \end{figure}
 
-\subsection{Factors behind rare over-representation}
-\label{sec:factors_behind_rare_over_representation}
-The results for quadratic schedules in factor sweep is depicted in ~\ref{fig:rare_signed_error_quadratic}. We see that each curve corresponding to a rare weight is bell-shaped. The error starts rising initially until reaching its peak near separation $1.0$ and then going forward in a downward slope. We also observe that higher weight curves mostly lies below lesser weight curves. Also noticeable is that the curves are flattening out as NFE increases which is expected as in diffusion-based models, generated samples get closer to the actual distribution as NFE is increased. We also observe similar pattern for all other hand-designed schedules. We also notice that uniform schedule is performing the worst among all hand-designed schedules. For all results for all of the schedules, refer to the Appendix ~\ref{}. In summary, we find the following primary factors behind rare-region over-representation:
-\begin{itemize}
-    \item The rarity of the rare region i.e. the weight
-    \item Separation of the components
-    \item NFE
-    \item Scheduling time steps
-\end{itemize}
+The results for the quadratic schedule in the factor sweep are depicted in Figure~\ref{fig:rare_signed_error_quadratic}.
+We see that the curves corresponding to different rare weights are generally bell-shaped.
+The error initially rises, peaking near separation $1.0$, and then decreases.
+We also observe that higher weight curves mostly lie below lower weight curves.
+The curves flatten as NFE increases.
+We observe a similar pattern for the other hand-designed schedules, with the uniform schedule performing worst on average at eight steps (Appendix~\ref{app:factor_sweep}).
+In summary, the four factors we examine are the weight of the rare component, separation of the components, NFE and step placement.

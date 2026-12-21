@@ -1,0 +1,112 @@
+\subsection{Selecting individual samples for refinement}
+\label{sec:sensitivity-results}
+The learned schedule reduces the rare-rate error, but it still produces extra rare labels.
+Across 60,000 development starts, the eight-step exact-score sampler labels 6,328 points rare.
+Of these, 1,903 are common in the fine run, and none changes in the opposite direction.
+The practical task is therefore to identify which of the rare labels will disappear with more steps.
+
+Sensitivity gives a useful ranking.
+Among fast rare labels, a spurious label scores higher than an agreeing label about 80\% of the time, counting ties as half a success (mean AUROC 0.795).
+Refining the same number of points at random leaves 127.0 disagreements per 5,000 starts, compared with 93.5 when we select by sensitivity.
+
+The comparison changes when we charge for the ranking.
+The gate spends 21.79 evaluations per start, including 8.44 just to measure sensitivity.
+At the same total cost, ordinary sampling leaves 61.2 disagreements (Figure~\ref{fig:diagnostics}, left).
+That is 32.3 fewer than the gate, with a paired 95\% interval of 28.6 to 36.1.
+With M5, the gate leaves 94.3 disagreements and ordinary sampling leaves 60.5, a difference of 33.8 [30.0, 37.6] at 21.86 evaluations per start.
+Ordinary sampling wins in all 12 development cases for each score.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{../figures/learned_grid_diagnostics/triptych.pdf}
+\caption{Three development experiments with the learned schedule.
+\textbf{Left:} The gate improves on eight steps but loses to ordinary sampling at equal cost.
+\textbf{Middle:} Five of six predicted budgets lie on the diagonal; counts indicate overlapping cases.
+\textbf{Right:} Multiplying the rare weight in the score by $0.5$ or $0.25$ before normalization changes the sign of the error as steps increase.
+Shading shows pointwise 95\% Monte Carlo intervals across three seeds.}
+\label{fig:diagnostics}
+\end{figure}
+
+\subsection{Predicting when the rare rate stabilizes}
+\label{sec:pilot}
+The cost of scoring individual points motivates a simpler decision: choose one budget for the whole batch.
+Even when the target probability is unknown, we can observe how much the generated rate changes between two short runs.
+We test whether that change predicts how many steps the batch needs.
+
+Let $r_N$ be the percentage of starts labelled rare after $N$ steps.
+We call a budget \emph{safe for convergence} if $r_N$ and all larger tested budgets lie within 0.5 pp of $r_{256}$.
+We seek the smallest such budget among 4, 8, 16, 32, 64, 128 and 256 steps.
+This definition concerns agreement with the sampler's own long run, not agreement with the data.
+
+We use six exact-score development cases to estimate how the gap $r_N-r_{256}$ typically decreases.
+Across these cases, the mean gap falls from 3.00 pp at eight steps to 1.41 at 16, 0.59 at 32 and 0.24 at 64.
+This suggests a fixed budget of 64 steps.
+To adapt the budget to a new case, we rescale this curve to match the observed drop from eight to 16 steps, then select the first budget whose predicted gap is at most 0.5 pp in magnitude (Appendix~\ref{app:pilot}).
+The prediction uses neither the clean reference rate nor the new case's 256-step rate.
+
+On the six remaining cases, the pilot predicts the smallest qualifying budget five times, compared with three for the fixed rule (Figure~\ref{fig:diagnostics}, middle).
+Both rules supply enough steps in five cases.
+In the remaining case both select 64 instead of 128 steps.
+The measured gap at 64 steps is 0.52 pp [0.32, 0.72], so the data do not clearly distinguish it from our 0.50 pp threshold.
+
+The pilot reduces the mean selected budget from 64 to 53.3 steps, but its two runs cost another 24 evaluations per pilot start.
+For one fresh batch of the same size, the total rises to 77.3 evaluations per generated point.
+A more precise budget prediction therefore did not save computation for a single batch.
+
+\subsection{When two errors cancel}
+\label{sec:cancellation}
+A stable estimate can still be wrong.
+Conversely, an estimate close to the target can change substantially as the sampler takes more steps.
+To see how this happens, let $p$ be the clean reference rate in percent and use 512 steps as a long run.
+Adding and subtracting $r_{512}$ gives
+\[
+ r_N-p=\underbrace{(r_N-r_{512})}_{\text{change with more steps}}
+       +\underbrace{(r_{512}-p)}_{\text{remaining discrepancy}}.
+\]
+If a short run produces too many rare labels relative to the long run, while the long run produces too few relative to the data, the two terms offset each other.
+This identity does not assume that changing the score leaves numerical error unchanged.
+
+We construct this situation using all three seeds at $w=2\%$ and $s=0.8$.
+We keep the original starting points, reference data and learned grids fixed.
+Only the score changes: we multiply the rare component weight by $0.5$ or $0.25$ and renormalize the mixture weights.
+The resulting score is exact for a different mixture, not for the one we want to sample.
+
+With the half-weight score, the 32-step error is $+0.29$ pp [$-0.14,0.71$], compared with $+1.15$ pp [$0.70,1.60$] for the correct score.
+Judged only at 32 steps, the biased score appears closer to the target.
+Yet its rate drops by 1.25 pp [1.07, 1.42] between 32 and 512 steps, leaving an error of $-0.96$ pp [$-1.36,-0.57$].
+The correct score finishes within 0.01 pp of the reference, with an interval of $[-0.42,0.42]$ pp.
+The mean error changes sign between 32 and 64 steps for the half-weight score and between 16 and 32 for the quarter-weight score (Figure~\ref{fig:diagnostics}, right).
+We observe a reversal in sign, not an exact zero at any tested budget.
+
+\subsection{Evaluation on the final cases}
+\label{sec:final}
+We return to the protocol fixed before examining the final outcomes.
+In both layouts, the eight-step uniform sampler overproduces rare labels with the exact score (Table~\ref{tab:final}).
+Moving the same eight evaluations to the quadratic grid reduces the excess by more than half.
+Replacing the exact score with M5 changes the mean eight-step uniform rate by less than 0.15 pp in either layout.
+
+\begin{table}[!htbp]
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\hline
+Weight, $s$ & Uniform, exact & Quadratic, exact & M5 minus exact, uniform \\
+\hline
+1\%, 2.8 & $2.98\ [2.66,3.29]$ & $1.36\ [1.12,1.61]$ & $-0.14\ [-0.24,-0.04]$ \\
+4\%, 1.4 & $10.82\ [10.24,11.40]$ & $4.80\ [4.33,5.27]$ & $-0.05\ [-0.20,0.09]$ \\
+\hline
+\end{tabular*}
+\caption{Eight-step final results in percentage points, averaged over seeds 940, 941 and 942, with 95\% Monte Carlo intervals.
+The first two columns of estimates compare generated and clean reference rates; the last is a paired difference on shared starts.}
+\label{tab:final}
+\end{table}
+
+Across the seven budgets and both schedules, the largest discrepancy after subtracting M5's 1,024-step error is 0.28 pp, within the prespecified 1 pp tolerance.
+Some small learned-minus-exact differences change sign, so a literal constant offset does not hold.
+The original \texttt{two\_piece} sensitivity check also favours ordinary sampling in all six final cases: 69.3 disagreements versus 102.2 for the gate at about 15.3 evaluations per start (Appendix~\ref{app:sensitivity-details}).
+
+\paragraph{Later schedule comparison.}
+After the original evaluation, we applied the previously trained schedule networks to the same final layouts.
+At eight steps, mean absolute error falls from 3.08 pp with the quadratic schedule to 2.26 with the network for the exact score, and from 2.98 to 2.30 for M5.
+The paired reductions in generated rare rates are 0.82 pp [0.72, 0.93] and 0.69 pp [0.59, 0.78], respectively.
+These layouts were not used to train the schedules, but this comparison was added after the freeze.
+The pilot and cancellation experiments were not evaluated on the final split.

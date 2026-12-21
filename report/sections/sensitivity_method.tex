@@ -1,0 +1,50 @@
+\subsection{Transfer and distribution quality}
+We also examine mixtures with four common components and one rare component, and a two-dimensional representation of MNIST digits.
+For MNIST we keep 2\% of the training examples of digit 7, leaving 125 sevens among 53,860 images.
+A convolutional autoencoder learns to reconstruct each digit while clustering its representation around its class centre.
+Its encoder uses three convolutional layers followed by a 128-unit layer and a two-coordinate output; the decoder reverses this mapping.
+We train it for 12 epochs using Adam.
+We label a generated point rare if its nearest centre belongs to digit 7.
+Since the ten clusters do not have a unique three-component separation and weight, we retain the original MNIST comparisons rather than inventing inputs for the new diagnostic runs.
+The MNIST sampling reference is the latent model's own 512-step run, not the true frequency of generated images depicting a seven.
+
+\paragraph{Checks beyond the rare rate.}
+Sliced Wasserstein distance measures how far two point clouds differ when projected onto several lines.
+We also use a version of TID~\cite{zhang2025collapseerrorsinduceddeterministic} to check for local concentration without using rare labels.
+For each point we count nearby neighbours and estimate how frequently unusually large counts occur.
+We subtract the generated sample's estimated tail index from the reference sample's index.
+A larger positive difference indicates greater local concentration in the generated sample.
+Appendix~\ref{app:diagnostic-details} specifies our estimator.
+
+\subsection{Sensitivity of individual labels}
+\label{sec:sensitivity-method}
+For the following three-component development experiments, the schedule network chooses the step positions and either the exact score or M5 determines the direction at each step.
+For 4, 8, 16 and 32 steps we use the separately trained grids.
+For larger budgets we subdivide each interval of the 32-step grid equally in $\sqrt v$.
+We compare each eight-step label with a fine run from the same start using the same diffusion score and 1,024 uniform steps.
+A \emph{spurious} rare label is rare only in the fast run; a \emph{missed} rare label is rare only in the fine run.
+These terms describe disagreement between two numerical solutions, not membership in a particular mixture component.
+
+We expect labels that change under finer integration to be especially sensitive to small changes in the path.
+We save the point $x$ after step four at variance $v_0$, which depends on the layout.
+Let $\ell$ be the final rare label and let $\operatorname{finish}$ continue a point from $v_0$ to zero in 16 steps.
+\par\noindent We compare the unmodified continuation with $K$ perturbed copies:\nopagebreak
+\begin{equation}
+\begin{aligned}
+ \Phi_{v_0}(x)&=\ell(\operatorname{finish}(x)),\\
+ S(x,v_0)&=\frac{1}{K}\sum_{k=1}^{K}\big|\Phi_{v_0}(x)-\Phi_{v_0}(x+\delta_k)\big|,\qquad
+ \delta_k\sim\mathcal{N}\!\left(0,\,0.2^2(\sigma^2+v_0)I\right).
+\end{aligned}
+\label{eq:sensitivity}
+\end{equation}
+Here $K=4$ counts independent perturbations, $\sigma=0.35$, and $\Phi_{v_0}$ denotes a binary label, unlike the normal CDF in Eq.~\eqref{eq:rare-rate}.
+If two copies change label relative to the unmodified 16-step finish, Eq.~\eqref{eq:sensitivity} gives $S=0.5$.
+Neither the fast label nor the fine reference enters this calculation.
+
+We compute sensitivity only for points labelled rare after eight steps.
+Our selection rule, called the \emph{gate}, recomputes the final label from the saved, unmodified point in 128 steps if at least one copy changes label.
+Both continuations subdivide the four remaining intervals of the original learned grid.
+If fractions $f$ and $g$ of all starts are scored and refined, respectively, the average cost is $8+80f+128g$ evaluations per start.
+The 80 evaluations come from five 16-step continuations.
+We compare against ordinary runs that spend exactly the same total number of evaluations, assigning adjacent budgets at random without using individual labels.
+The fine reference is used only for evaluation.

@@ -1,23 +1,31 @@
 % Introduction (Anas).
-Diffusion models generate data from noise by solving a reverse time equation with the score (the gradient of the log density of the noised data) as drift \cite{ho2020denoising,song2021score}.
-To reduce the computational cost (one score network evaluation per step), the number of function evaluations (NFE) is reduced to tens or even fewer \cite{karras2022elucidating,lu2022dpm}.
-These few step methods are analysed in terms of global properties like FID \cite{heusel2017gans}, and their convergence bounds control total variation \cite{chen2022sampling}.
-But they do not give insight into the correctness of the generation rates of low probability events, which is an important aspect, e.g.,\ for rare medical cases or under-represented classes \cite{um2024minority}.
+A diffusion sampler starts from noise and moves each sample as it removes noise~\cite{ho2020denoising,song2021score}.
+In our sampler, the direction of each move comes from the \emph{diffusion score}, the gradient of the log density at the current noise level.
+We use Euler's method, which evaluates the score once and then moves the point in that direction over the step.
+We compare sampling cost by the number of these function evaluations (NFE).
+Fast samplers aim to produce good samples with fewer evaluations~\cite{karras2022elucidating,lu2022dpm}.
+Overall measures such as Fr\'echet Inception Distance (FID) compare two distributions rather than tracking the frequency of a particular outcome~\cite{heusel2017gans}.
+Even a total variation bound, which limits the absolute error in event probabilities, can allow a large error relative to the probability of a rare event~\cite{chen2022sampling}.
+This matters when the rare outcomes are the ones we care about, such as rare medical cases or under-represented classes~\cite{um2024minority}.
 
-The goal of this paper is to address the question raised by the project: if we use fewer steps, will we get over- or under-representation of low weight components, and what might be the causes of this (the rarity of the component, its distance to the others, or the placement of the steps)?
-Due to the difficulty of studying this on real data (unknown real rate of the rare event, mixing of score learning error and solver error), we consider two dimensional Gaussian mixtures where the score can be calculated analytically and the probability of the rare region (points closest to the rare mean) can be calculated exactly.
-(Note that this probability is different from the weight of the rare component, since in the case of overlapping blobs there are common points in the rare region, and thus it can be several times bigger.)
+We ask how taking fewer steps changes the frequency of rare outcomes, and whether that error depends on rarity, separation between components, or the placement of the steps.
+We work with two-dimensional Gaussian mixtures, where we can calculate the exact score and the probability of the rare region.
+A point is in the rare region if it lies closest to the rare mean, even if it was drawn from a common component.
+The frequency of this label can therefore differ from the weight of the rare component.
 
 We follow four steps:
-i) Using a factor sweep over different parameters (number of steps, position of steps, rarity, separation etc.) and the analytical score, we are able to separate the discretization error of the probability-flow Euler sampler.
-ii) We investigate the effect of model error on the result and measure both types of errors independently using a learnt score network (using only given training points).
-iii) Two potential improvements for a fixed number of steps are investigated: a per sample sensitivity score which identifies samples that may be misclassified as rare, and the \bric\ method, which finds a step schedule by gradient descent through the sampler.
-iv) We check our results on held-out final cases (claims frozen before using those cases), a five component mixture and a two dimensional MNIST latent space with rare digit 7.
+i) We vary the separation, rare component weight, number of steps, and placement of the steps across a grid of settings, which we call a factor sweep.
+Using the exact score lets us study the effects of the steps without error from estimating the score.
+ii) We measure what changes when we replace the exact score with a score learned from the given training data while keeping the step grid fixed.
+iii) We compare hand-designed step schedules with \bric, a method that learns where to place the steps by gradient descent through the sampler.
+We test the frozen claims on separate final cases and test schedule transfer to a five-component mixture and to a two-dimensional representation of MNIST images in which the digit 7 is rare.
+iv) After fixing a step schedule, we test a sensitivity score that counts how often small changes partway through sampling change the final label.
+We ask whether that score can tell us which points to give more steps.
 
-Summary of results: The rare region is over-produced by fast sampling.
-Blob separation and rarity determine the size of the absolute error and the error relative to the true rate, respectively.
-Location of steps is as important as the number of steps.
-Error due to a learnt score network affects the rare rate by at most 0.31 percentage points, and discretization error is in several points.
-The two errors are additive.
-The sensitivity score provides a better ranking of errors than random selection but is more expensive than just re-running all samples classified as rare.
-\bric\ outperforms all eight hand made schedules with the same NFE.
+Summary of results: Fast sampling over-produces the rare region in the tested mixtures.
+In the three-component sweep, separation has a larger effect on errors measured in percentage points, while rarity matters more for errors measured relative to the target rate.
+Moving the steps can reduce the error without increasing their number.
+On the final cases, replacing the exact score with the learned score changes the mean rare rate by at most 0.31 percentage points in either geometry across the tested settings.
+By comparison, eight uniform steps with the exact score over-produce rare labels by about 3 to 11 percentage points.
+On the three-component sweep, \bric\ reduces mean error relative to the eight tested hand-designed schedules at matched NFE.
+With a fixed schedule, the sensitivity score helps rank which fast rare labels disagree with a fine run, but a longer run without the diagnostic leaves fewer disagreements at similar cost.

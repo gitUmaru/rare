@@ -1,0 +1,11 @@
+The probability-flow ordinary differential equation gives a deterministic way to sample once the starting point is fixed~\cite{song2021score}.
+Previous work improves efficiency by changing the noise schedule or the numerical solver~\cite{karras2022elucidating,lu2022dpm}.
+We keep the solver fixed and evaluate step placement by the frequency of a specific event.
+This differs from minority guidance, which deliberately changes the sampling process to favour underrepresented outcomes~\cite{um2024minority}.
+Our goal is to reproduce their original frequency.
+
+Zhang et al.~\cite{zhang2025collapseerrorsinduceddeterministic} study how deterministic sampling can concentrate generated points in small regions.
+We use a version of their Tail Index Difference (TID) to check whether the distribution changes beyond the rare region.
+For individual samples, we adapt the idea of measuring sensitivity to perturbations at intermediate stages~\cite{ICLR2026_86ddf354}.
+Whereas \href{https://arxiv.org/abs/2610.05645}{Khilar (2026)} studies class probabilities under repeated stochastic continuations, we perturb a saved point and then follow deterministic paths.
+We charge the cost of these paths to the diagnostic.
