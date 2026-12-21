@@ -1,0 +1,135 @@
+\subsection{Computing the target rare-region rate}
+\label{app:rare-rate}
+Comparing squared distances to the three means gives the rare region $x_2>|x_1|$.
+Rotate to coordinates $(x_2+x_1)/\sqrt{2}$ and $(x_2-x_1)/\sqrt{2}$.
+The rare label requires both to be positive.
+Within each circular Gaussian these coordinates are independent with variance $\sigma_0^2$.
+The rare component has mean $s/\sqrt{2}$ in both coordinates, while each common component has one positive and one negative mean of this magnitude.
+With $a=s/(\sqrt{2}\sigma_0)$ the respective probabilities of a rare label are $\Phi(a)^2$ and $\Phi(a)\Phi(-a)$.
+Weighting by $w$ and $1-w$ gives Eq.~\eqref{eq:rare-rate}.
+
+\subsection{Monte Carlo uncertainty on the final cases}
+\label{app:uncertainty}
+Table~\ref{tab:seed-rates} reports Wilson intervals for the two proportions in each case.
+For independent generated and reference proportions $q$ and $p$, the estimated standard error of their difference in percentage points is
+\[
+100\sqrt{q(1-q)/5000+p(1-p)/50000}.
+\]
+For two runs from shared starts, we subtract their binary labels at each start and divide the sample standard deviation of these differences by $\sqrt{5000}$.
+For the gate comparison we instead subtract the two disagreement indicators and express the mean difference as a count per 5,000 starts.
+For $m$ independent cases with estimated standard errors $e_i$, the standard error of their equally weighted mean is $\sqrt{\sum_i e_i^2}/m$.
+We use the mean plus or minus 1.96 standard errors for pointwise 95\% intervals.
+These calculations condition on the fitted models, layouts and realized comparison budgets; they do not measure uncertainty about performance on new layouts.
+
+\begin{table}[!htbp]
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\hline
+Weight, $s$ & Seed & Reference (\%) & Generated (\%) & Error (pp) \\
+\hline
+1\%, 2.8 & 940 & $1.02\ [0.94,1.11]$ & $4.24\ [3.72,4.83]$ & 3.22 \\
+& 941 & $1.02\ [0.93,1.11]$ & $3.76\ [3.27,4.32]$ & 2.74 \\
+& 942 & $0.95\ [0.87,1.04]$ & $3.92\ [3.42,4.49]$ & 2.97 \\
+\hline
+4\%, 1.4 & 940 & $4.22\ [4.05,4.40]$ & $16.44\ [15.44,17.49]$ & 12.22 \\
+& 941 & $4.27\ [4.10,4.45]$ & $13.96\ [13.03,14.95]$ & 9.69 \\
+& 942 & $4.28\ [4.10,4.46]$ & $14.84\ [13.88,15.85]$ & 10.56 \\
+\hline
+\end{tabular*}
+\caption{Final cases with the exact score and eight uniform steps, with 95\% Wilson intervals.
+The sample standard deviations of the errors across seeds are 0.24 and 1.28 pp, respectively.}
+\label{tab:seed-rates}
+\end{table}
+
+\subsection{Original final sensitivity comparison}
+\label{app:sensitivity-details}
+The original gate uses the fourth checkpoint at $v_0=1$ on the eight-step \texttt{two\_piece} grid.
+The longer plain run rounds the average cost to a whole number of steps in each case.
+Across 30,000 starts there are 856 spurious labels and no missed labels.
+Table~\ref{tab:sensitivity-seeds} reports the probability that a spurious label ranks above an agreeing rare label (AUROC), with half credit for ties.
+Intervals resample fast rare points within each case 100 times; they are not intervals across seeds.
+
+\begin{table}[!htbp]
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrlrr@{}}
+\hline
+Weight, $s$ & Seed & Rare at 8 & Spurious & AUROC [95\% interval] & Gate & Plain \\
+\hline
+1\%, 2.8 & 940 & 155 & 92 & $0.774\ [0.718,0.832]$ & 82 (11.9) & 58 (12) \\
+& 941 & 123 & 76 & $0.829\ [0.774,0.882]$ & 69 (11.2) & 60 (11) \\
+& 942 & 134 & 81 & $0.746\ [0.686,0.801]$ & 75 (11.3) & 59 (11) \\
+\hline
+4\%, 1.4 & 940 & 452 & 231 & $0.822\ [0.782,0.851]$ & 136 (20.8) & 75 (21) \\
+& 941 & 392 & 185 & $0.784\ [0.754,0.823]$ & 124 (18.6) & 82 (19) \\
+& 942 & 383 & 191 & $0.784\ [0.739,0.827]$ & 127 (18.3) & 82 (18) \\
+\hline
+\end{tabular*}
+\caption{Original final evaluation, separate from the learned-grid development experiments.
+The last two columns give disagreements per 5,000 starts and mean evaluations per start in parentheses.}
+\label{tab:sensitivity-seeds}
+\end{table}
+
+\subsection{Development diagnostics and computational costs}
+\label{app:diagnostic-details}
+For TID we use 5,000 points per sample and set the neighbourhood radius to the fifth percentile of pairwise distances among 1,500 reference points.
+We exclude self-neighbours and use a standard Hill estimator on the largest 10\% of positive neighbour counts.
+We treat this as an adaptation, not a verified reproduction of the precise estimator in Zhang et al.~\cite{zhang2025collapseerrorsinduceddeterministic}.
+For the schedule sweep, sliced Wasserstein distance averages absolute differences between sorted projected coordinates along 32 directions, using 20,000 points per distribution.
+
+Table~\ref{tab:policies} compares the learned-grid policies.
+The cached four-step prefix is part of the eight-step cost and is not recomputed.
+For example, one gate costs 22.9024 evaluations per start.
+We assign 2,843 starts to the 16-step grid and 2,157 to the 32-step grid, matching exactly $114{,}512$ evaluations over all starts.
+Random selection instead matches only the number of refinements.
+The reference uses each score's own long run, so the comparison measures convergence rather than accuracy against the clean data.
+The gate cannot correct a missed rare label; M5 misses six across the 12 cases.
+
+\begin{table}[!htbp]
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\hline
+& \multicolumn{2}{c}{Exact score} & \multicolumn{2}{c}{M5} \\
+Policy & NFE & Disagreements & NFE & Disagreements \\
+\hline
+4 steps & 4 & 311.25 & 4 & 303.00 \\
+8 steps & 8 & 158.58 & 8 & 159.33 \\
+16 steps & 16 & 76.50 & 16 & 76.08 \\
+32 steps & 32 & 31.83 & 32 & 34.42 \\
+128 steps & 128 & 5.17 & 128 & 4.67 \\
+\hline
+Random selection & 13.35 & 127.00 & 13.38 & 127.50 \\
+Sensitivity gate & 21.79 & 93.50 & 21.86 & 94.33 \\
+Refine every fast rare & 21.50 & 82.92 & 21.56 & 83.17 \\
+Matched ordinary runs & 21.79 & 61.17 & 21.86 & 60.50 \\
+\hline
+\end{tabular*}
+\caption{Mean evaluations per start and disagreements per 5,000 starts over 12 development cases.
+Each trained grid is reused without further training.}
+\label{tab:policies}
+\end{table}
+
+\subsection{Estimating the smallest stable budget}
+\label{app:pilot}
+We alternate cases in the development manifest to form a fitting set and a check set of six cases each.
+On the fitting set let $D_N$ be the mean of $r_N-r_{256}$, and normalize by $h_N=D_N/D_8$.
+For a new case we assume only for prediction that its gap follows the shape $h_N$ multiplied by an unknown scale $a$.
+Subtracting the predicted gaps at eight and 16 steps removes the unknown long-run rate.
+This gives the rule
+\[
+ a=\frac{r_8-r_{16}}{h_8-h_{16}},\qquad
+ \widehat N=\min\{N: |a h_N|\leq 0.5\}.
+\]
+For example, a pilot drop of 2.00 pp gives $a=2.00/(1-0.469)=3.77$ pp.
+The predicted gaps at 32 and 64 steps are 0.75 and 0.30 pp, so we select 64.
+We check predictions against every measured budget at or above the proposed minimum, using the case's own 256-step rate.
+The fitting sweep costs $6\times5{,}000\times508=15.24$ million evaluations once, excluding schedule training.
+Each new pilot costs $5{,}000\times24=120{,}000$ evaluations.
+This exploratory check reuses development layouts and does not constitute an independent final evaluation.
+
+\paragraph{Reproduction.}
+With the archived M5 and schedule checkpoints, the following commands regenerate the development results, summarize them alongside the archived final records and draw the diagnostic figure without sampling the final cases again.
+\begin{verbatim}
+PYTHONPATH=src python -m experiments.learned_grid_diagnostics
+PYTHONPATH=src python -m utils.summarize_learned_grid_diagnostics
+PYTHONPATH=src python -m utils.plot_diagnostic_triptych
+\end{verbatim}

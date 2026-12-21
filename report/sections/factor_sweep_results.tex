@@ -1,0 +1,17 @@
+\subsection{Factors behind rare over-representation}
+\label{sec:factors_behind_rare_over_representation}
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{../figures/rare_signed_error_quadratic.pdf}
+    \caption{Signed rare-rate error for the quadratic schedule at 4, 8 and 32 steps, from left to right.
+Each curve holds the rare component weight fixed while separation varies.}
+    \label{fig:rare_signed_error_quadratic}
+\end{figure}
+
+The results for the quadratic schedule in the factor sweep are depicted in Figure~\ref{fig:rare_signed_error_quadratic}.
+We see that the curves corresponding to different rare weights are generally bell-shaped.
+The error initially rises, peaking near separation $1.0$, and then decreases.
+We also observe that higher weight curves mostly lie below lower weight curves.
+The curves flatten as NFE increases.
+We observe a similar pattern for the other hand-designed schedules, with the uniform schedule performing worst on average at eight steps (Appendix~\ref{app:factor_sweep}).
+In summary, the four factors we examine are the weight of the rare component, separation of the components, NFE and step placement.

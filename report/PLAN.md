@@ -3,19 +3,38 @@
 
 
 
-Introduction:
+Introduction & Related Works:
+> VERY BRIEF
+- What is the problem?
+- What is the context?
 
-Methods:
+- What have people tried and found? 
+    - TID
+- What is most promising?
 
-- Exact score equation and dataset (talk about development vs final data accross 3 seeds)
+- What are we doing?
+
+
+Methods (no plots mostly equations):
+
+> VERY BRIEF, WHAT THE STARTING CODE GAVE US
+- Exact score equation and dataset (talk about development vs final data across 3 seeds)
 - Reporting rare rate, Monte Carlo uncertainty, contridiction cases
-- How to solve, schedulers used (talk about uniform, quadratic, and how we learned scheduler using NN) 
+- How to solve (Euler), schedulers used (talk about uniform, quadratic, and how we learned scheduler using NN) 
 
 - Ahmed's part
+    - Include settings for factor sweep
 - Anas' part
+    - Include architecture for learned scheduler 
+    - Include architecture for M5 
+    - Include architecture for MNIST AE
+    - Training settings
 - Umar's part
+    - How is sensitivity defined
+    - Network architecture for weak M5 network
 
-Results:
+Results & Discussion:
+
 
 - First we talk about Ahmed's part on factor sweep 
     - There are different factors that influence rare outcome (shown on gaussian model)
@@ -23,6 +42,7 @@ Results:
     - Why fewer steps & schedule result in overrepresentation of rare outcomes
         - fewer steps makes individual gaussian variance bigger => more rare outcomes
         - For close seperations, this explanation doesn't work since hard to statistically disntiguish between two gaussians
+        - SHOW FIGURE FOR THIS
     - The variance of error for a fixed scheduler does not depend on geometry of data (variance of variance is low)
         - Evidence for this is the fact that shared scheduler (doesn't know geometry) performs comperably to NN scheduler (which does know/learn geometry)
 
@@ -33,13 +53,20 @@ Results:
     - Learned step scheduler
         - Ahmed wants to include that learned scheduler matches factor sweep trends
         - "We do the same experiments in factor sweep and observer they do better than hand designed ones"
+        - SHOW FIGURE FOR THIS
     - Do these results generalize to non-exact models and non-toy datasets?
     - Learned score network (non-exact models)
         - Compare exact vs learned score (see if perfomance stays consistent & factor sweep findings matches)
-        - Include [](/figures/learned_score_error_vs_steps.png)
-    - ~~5 gaussian and~~ MNIST (non-toy datasets)
+        - SHOW FIGURE FOR THIS
+    - MNIST (non-toy datasets)
 
+- Also show the results using TID instead of rare rate and say it matches. 
 - Now that we've optmized for factors and know that it generalizes, can we come up with a good diagnostic to predict rare outcomes (no we cannot...)
-    - Sensitivity score
-        - Tried on exact, learned network, and weak network
+    - Sensitivity score (SHORT)
+        - Tried on exact and learned network
+        - SHOW FIGURE FOR THIS
     - THis is a negative result (we know this **doesn't** work)
+    - Introduce SAFE BUDGET and CANCELLATION work  (main thing)
+    - SHOW FIGURE FOR THIS
+
+Conclusion.

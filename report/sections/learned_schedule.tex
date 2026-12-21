@@ -1,55 +1,20 @@
-% Learned step schedules (BRIC): method, analysis and results together (Anas).
+% Learned step schedules (BRIC): method from Anas's draft.
 \subsection{Learned step schedules (\bric)}
 \label{sec:bric}
+Rather than choosing the step positions by hand, we learn a schedule for each budget $N\in\{4,8,16,32\}$.
+We start with $N$ adjustable numbers and apply a softmax to convert them into positive weights that sum to one.
+Multiplying those weights by $4$ gives the step sizes in noise standard deviation $\sqrt{v}$, so the schedule decreases from $\sqrt{v}=4$ to $0$.
+Equal numbers give the \texttt{quadratic} schedule, which we use as the starting point for training.
 
-The factor sweep indicates that the position of the $N$ steps is as important as the number of steps, however it only compares manually created schedules.
-\bric\ learns the positions.
-The schedule is defined by $N$ free logits $\theta$, which via softmax give $N$ step sizes in $\sigma = \sqrt{v}$ summing to $\sigma_{\max} = 4$, allowing a correct schedule from $v = 16$ to $0$ to be constructed for any $\theta$, and $\theta = 0$ corresponds to the \texttt{quadratic} schedule (initialisation of training).
-The Euler sampler with the exact score is differentiable w.r.t.\ $\theta$.
-Since the hard label for the rare region is not differentiable, a soft label is employed for training (a sigmoid of the distance to the rare mean relative to the closest common mean, which gets sharper during training).
-The hard label is used for all reported results.
-The loss function is $(\tilde q_\theta - p)^2$, the square difference between the smooth fraction of samples falling into the rare region and the closed-form rare-region probability.
+The Euler sampler is differentiable with respect to the step sizes, but the final rare-region label is not.
+For training, we replace the label by a smooth value between zero and one that rises as the point becomes closer to the rare mean than to the common means.
+The objective is the squared difference between the mean of these soft labels and the exact rare-region probability in Eq.~\eqref{eq:rare-rate}.
+For evaluation, we return to the hard nearest-mean label.
 
-For each number of steps $N \in \{4, 8, 16, 32\}$ there are two types of schedules studied (results at every budget are in Appendix~\ref{app:bric}).
-The \emph{shared} schedule is obtained by learning a $\theta$ on random configurations (random separation between 0.4 and 4 and rare weight between 0.005 and 0.2) without knowledge of the configuration.
-The \emph{network} is an MLP which takes (separation, rare weight) as input and outputs $\theta$ and is trained similarly.
-The upper bound is obtained by optimising a $\theta$ for each of the 60 layouts in the sweep.
-Either shared schedule or network optimisation requires approximately $2\times10^{8}$ score evaluations once for 8 steps.
-A learned schedule requires $N$ score evaluations per sample like any other schedule.
-
-\begin{table}[h]
-\centering
-\small
-\begin{tabularx}{\linewidth}{X c c c c c}
-\hline
-Evaluation set, 8 steps & \texttt{quadratic} & \texttt{two\_piece} & Shared & Network & Upper bound \\
-\hline
-60 sweep layouts, exact score & 3.55 & 2.91 & 2.67 & 2.43 & 2.42 \\
-12 development cases, exact score & 4.77 & 3.94 & 3.60 & 3.39 & -- \\
-12 development cases, learned score & 4.80 & 4.03 & 3.68 & 3.44 & -- \\
-6 final cases, exact score & 3.08 & 2.84 & 2.49 & 2.26 & -- \\
-12 five-component cases, exact score & 2.33 & 1.47 & 1.32 & 1.60 & 1.18 \\
-MNIST latent, 3 seeds, learned score & 0.47 & 1.03 & 0.52 & 0.46 & -- \\
-\hline
-\end{tabularx}
-\caption{Mean absolute rare-region error (percentage points) at 8 steps. No schedule was trained on any row but the first. The upper bound is a schedule tuned on each layout; on five-component data it is tuned there. The MNIST reference is the learned model's own 512-step run.}
-\label{tab:bric}
-\end{table}
-
-\textbf{Results.}
-Both approaches outperform all eight manually created schedules for all budgets on the 60 sweep layouts.
-The network reduces the average error of the best manually created schedule \texttt{two\_piece} by 17\% at 8 steps and the maximal error over layouts from 5.51 to 4.88 percentage points at 8 steps, and is within 0.02 points of the upper bound for all budgets (i.e.,\ substitutes 60 separate optimisations by a neural network).
-Also, the improvement generalises to new cases not seen during training: the network is significantly better than \texttt{quadratic} in 12 of 12 development cases with both scores and in 5 of 6 final cases with the exact score, and never worse.
-A visualisation of what the network has learnt is presented in Figure~\ref{fig:bric}: it puts most steps at small noise for overlapping blobs and distributes them over the initial noisy distribution for separated blobs, which matches where the sensitivity analysis finds the damage.
-
-\begin{figure}[h]
-\centering
-\includegraphics[width=0.62\linewidth]{../figures/learned_schedule_grids.png}
-\caption{Noise level $\sigma$ at each of the 8 steps: hand-made schedules (dashed), the shared schedule (black) and the network for three layouts.}
-\label{fig:bric}
-\end{figure}
-
-Only the shared schedule generalises without further training; the network does not.
-Of the untuned schedules (Appendix~\ref{app:transfer}, Figures~\ref{fig:five} and~\ref{fig:mnist}), the shared schedule performs best at 4, 8 and 32 steps on five component data and at 8 steps is significantly better than \texttt{two\_piece} in 7 of 12 cases and never worse, whereas the network lags behind \texttt{two\_piece} in 8 of 12 cases at 8 steps due to getting information about another geometry than it was trained on.
-On the MNIST latent space, when extended to bigger initial noises, both are significantly better than \texttt{two\_piece} in all 3 seeds at all budgets but only equal \texttt{quadratic}, which is better than the shared schedule at 4 steps.
-It should be noted that different manual schedules were best for different datasets, but that the shared schedule is close to them.
+We train the \emph{shared} schedule on random three-component layouts and use the same output grid for every layout.
+The \emph{network} schedule instead uses a small neural network that takes separation and rare weight as inputs and returns a grid for that layout.
+The schedule network has two hidden layers of 64 units with SiLU activations.
+We train it with Adam for 1,500 updates, using four layouts and 4,096 starts per layout at each update.
+As a comparison, we also tune a separate schedule for each layout.
+For eight steps, learning a shared or network schedule costs about $2\times10^{8}$ score evaluations once.
+After training, a learned schedule uses $N$ score evaluations per sample, just like a hand-designed schedule.

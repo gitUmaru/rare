@@ -1,0 +1,50 @@
+\paragraph{Separating the effects of weight and geometry.}
+We hold the rare weight at 2\% and change only separation.
+With eight uniform steps, increasing $s$ from 0.8 to 2.0 reduces the excess rare rate from 13.7 to 6.7 pp.
+Next we hold separation at $s=1.6$ and increase the weight tenfold, from 0.5\% to 5\%.
+The excess changes by less than one point, from 10.2 to 9.4 pp, yet the generated rate changes from 19.2 times the target to 2.9 times the target.
+In these comparisons, separation has the larger effect on the number of extra rare labels, while rarity determines how large that excess looks relative to the target.
+
+\subsection{Learning where to spend eight evaluations}
+\label{sec:learned-schedule-results}
+We next change only the step positions.
+Across the 60 sweep layouts, the worst absolute error falls from 15.1 pp with \texttt{uniform} to 7.6 with \texttt{quadratic} and 5.5 with \texttt{two\_piece}.
+The latter has the lowest mean absolute error among the eight hand-designed schedules at this budget.
+Learning a schedule for each layout reduces the mean from 2.91 to 2.42 pp.
+The network achieves 2.43 pp without fitting a new schedule for each layout (Table~\ref{tab:bric}).
+
+\begin{table}[!htbp]
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\hline
+Evaluation & Uniform & Quadratic & Two-piece & Shared & Network \\
+\hline
+60 layouts, exact score & 7.13 & 3.55 & 2.91 & 2.67 & 2.43 \\
+12 development cases, exact & 9.23 & 4.77 & 3.94 & 3.60 & 3.39 \\
+12 development cases, M5 & 9.34 & 4.80 & 4.03 & 3.68 & 3.44 \\
+\hline
+\end{tabular*}
+\caption{Mean absolute rare-rate error in percentage points at eight score evaluations per start.
+The sweep uses the analytic target; development cases use the independent reference sample.
+Training costs are reported separately in Section~\ref{sec:bric}.}
+\label{tab:bric}
+\end{table}
+
+\paragraph{Replacing the exact score with M5.}
+% Anas's results, moved from learned_score.tex.
+The difference in the probability in the rare region for 1,024 \texttt{quadratic} steps between the learned score and the exact score lies in the interval $-0.11$ to $+0.13$ percentage points across the four development layouts.
+For both scores the discretization error for 8 \texttt{uniform} steps is 5.6 to 13.5 points, and the maximum difference between the two scores for any number of steps is 0.31 points.
+Moreover, the relative quality of the schedules is preserved for the learned score (the \texttt{quadratic} schedule gives a better result than the \texttt{uniform} schedule for all cases and seeds from 4 to 128 steps).
+Thus in this case the error in the rare region is almost entirely due to the discretization error, and the conclusions drawn with the exact score are valid also for the learned score.
+
+\paragraph{Transfer to other distributions.}
+The advantage of conditioning the schedule on geometry is less consistent outside the three-component family.
+At eight steps the shared schedule improves on the network in the five-component comparison, while the network and quadratic schedule give similar errors in the MNIST comparison (Appendix~\ref{app:transfer}).
+In a separate MNIST run with 5,000 starts, four uniform steps place 127 points (2.54\%) in the digit-7 region, compared with 16 (0.32\%) after 512 steps.
+This measures how the latent sampler changes with step count, not how often a human would classify a decoded image as a seven.
+
+\subsection{Distribution quality beyond the rare rate}
+On the 60 layouts, the network reduces mean rare-rate error relative to the shared schedule, but the shared schedule has the lower median sliced Wasserstein distance at eight steps (0.118 versus 0.128).
+The best schedule for one event need not be best for the full distribution.
+In all 12 three-component development cases, TID is higher at four learned steps than at 128 subdivided steps, with means of $4.32$ and $-1.97$, respectively.
+The negative value means that concentration falls below the reference by this measure, not that the distributions coincide.

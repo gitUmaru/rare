@@ -7,6 +7,7 @@
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage{titlesec}
 \usepackage{placeins}
+\DeclareMathAlphabet{\mathcal}{OMS}{cmsy}{m}{n}
 \titleformat{\section}{\normalfont\fontsize{14}{16}\selectfont\bfseries}{\thesection}{0.6em}{}
 \titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.6em}{}
 \titlespacing*{\section}{0pt}{12pt}{6pt}
@@ -14,8 +15,9 @@
 \setlength{\parskip}{6pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\prompt}[1]{{\interlinepenalty=10000\textit{[#1]}\par}}
-\providecommand{\bric}{BRIC} % TODO: spell out what BRIC stands for at first use
-\hypersetup{pdftitle={STAT 940 Final Project},pdfauthor={}}
+\providecommand{\bric}{BRIC}
+\newcommand{\reporttitle}{Rare Outcomes in Fast Diffusion Sampling}
+\hypersetup{pdftitle={Rare Outcomes in Fast Diffusion Sampling},pdfauthor={Anas Abushaikha, Ahmed Hossain, Umar Ali}}
 
 \begin{document}
 \pagestyle{empty}
@@ -24,46 +26,60 @@
 \clearpage
 \pagestyle{plain}
 \setcounter{page}{1}
-{\fontsize{16}{18}\selectfont\bfseries [Project title]}\par
+{\fontsize{16}{18}\selectfont\bfseries \reporttitle}\par
 STAT 940 \quad | \quad Fall 2026 \quad | \quad 06
 
 Anas Abushaikha, Ahmed Hossain, and Umar Ali
 
-\prompt{Template instructions: Replace all bracketed prompts with your own content and remove unused member rows. Retain the common headings; add subsections as useful. Maximum eight pages of main text, including figures and tables. Exclude the cover sheet, references, AI Use Statement and supplementary appendices. Keep the central reasoning and decisive evidence in the main report. Section lengths are flexible. Submit two separate files to two separate Learn dropboxes: Group\textless{}number\textgreater{}.pdf to the final-project report dropbox, and Group\textless{}number\textgreater{}.zip to the final-project code dropbox. Use the registered group number, with no spaces or leading zeros; for example, Group5.pdf and Group5.zip. Include the completed cover sheet once, as the first page of the PDF. The ZIP contains project code and a README with run commands. Word and LaTeX are authoring templates; submit the report as a PDF. Both files are due Monday, December 21, 2026, at 11:59 p.m. Toronto time.}
+% \prompt{Template instructions: Replace all bracketed prompts with your own content and remove unused member rows. Retain the common headings; add subsections as useful. Maximum eight pages of main text, including figures and tables. Exclude the cover sheet, references, AI Use Statement and supplementary appendices. Keep the central reasoning and decisive evidence in the main report. Section lengths are flexible. Submit two separate files to two separate Learn dropboxes: Group\textless{}number\textgreater{}.pdf to the final-project report dropbox, and Group\textless{}number\textgreater{}.zip to the final-project code dropbox. Use the registered group number, with no spaces or leading zeros; for example, Group5.pdf and Group5.zip. Include the completed cover sheet once, as the first page of the PDF. The ZIP contains project code and a README with run commands. Word and LaTeX are authoring templates; submit the report as a PDF. Both files are due Monday, December 21, 2026, at 11:59 p.m. Toronto time.}
 
 \section*{Abstract}
-\prompt{Briefly summarize the question, approach and main finding. Replace this prompt with your abstract.}
+\input{sections/abstract}
+% \prompt{Briefly summarize the question, approach and main finding. Replace this prompt with your abstract.}
 
 \section{Introduction}
 \input{sections/introduction}
 
 \section{Related Work}
-\prompt{Discuss the closest relevant work. Explain what you adopted, what was already known, and how your approach or investigation differs.}
+\input{sections/related_sensitivity}
+% \prompt{Discuss the closest relevant work. Explain what you adopted, what was already known, and how your approach or investigation differs.}
 
 \section{Method \& Analysis}
-\prompt{Explain your approach and the reasoning behind it. Include definitions, assumptions, algorithms, mathematical arguments or other technical details as relevant. Clearly distinguish established results from your own work.}
-
+% \prompt{Explain your approach and the reasoning behind it. Include definitions, assumptions, algorithms, mathematical arguments or other technical details as relevant. Clearly distinguish established results from your own work.}
+\input{sections/exact_score}
+\input{sections/factor_sweep_method} % Ahmed
+% \input{sections/decomposing_mixture_method} % Pending corresponding EM results.
+\input{sections/learned_schedule} % Anas
 \input{sections/learned_score} % Anas
-
-\input{sections/learned_schedule} % Anas: method and results together, as Ahmed is doing for his parts
+\input{sections/sensitivity_method}
 
 \section{Results}
-\prompt{Present and explain the evidence supporting your claims. Include experimental results, theoretical results, worked examples or a combination, as appropriate. For experiments, describe the data, settings, measures and comparisons. Include the benchmark comparisons and computational checks required by your chosen project.}
+\input{sections/factor_sweep_results} % Ahmed
+\input{sections/schedule_results}
+\FloatBarrier
+\input{sections/sensitivity_results}
+\FloatBarrier
+% \prompt{Present and explain the evidence supporting your claims. Include experimental results, theoretical results, worked examples or a combination, as appropriate. For experiments, describe the data, settings, measures and comparisons. Include the benchmark comparisons and computational checks required by your chosen project.}
 
 \section{Discussion and Conclusion}
-\prompt{Explain what your findings establish and answer your project question. Discuss a meaningful limitation, failure case or condition under which your explanation does not apply. A carefully supported negative result is valid.}
+% \prompt{Explain what your findings establish and answer your project question. Discuss a meaningful limitation, failure case or condition under which your explanation does not apply. A carefully supported negative result is valid.}
 
 \input{sections/discussion_learned_schedule} % Anas
+\input{sections/discussion_sensitivity}
+\clearpage
 
 \section{AI Use Statement}
-\prompt{This section is mandatory and ungraded. Identify the AI tools used, the tasks and parts of the project they assisted with, and how you checked their outputs. If none were used, state: ``No generative AI tools were used in preparing this project.''}
+OpenAI's coding assistant helped draft and revise the report, review code, implement experiments, generate figures and check the numerical comparisons.
+Checks included reproducing archived rates from saved checkpoints, verifying evaluation counts for paired runs and comparing reported values with the experiment records.
+We also used the assistant to review the compiled document for unclear explanations and missing references.
+% \prompt{This section is mandatory and ungraded. Identify the AI tools used, the tasks and parts of the project they assisted with, and how you checked their outputs. If none were used, state: ``No generative AI tools were used in preparing this project.''}
 
 
 \section*{Bibliography}
 \begingroup
 \renewcommand{\section}[2]{}%
 {\small\bibliographystyle{plainnat}
-\bibliography{report/references}}
+\bibliography{references}}
 
 \endgroup
 
@@ -78,10 +94,14 @@ Anas Abushaikha, Ahmed Hossain, and Umar Ali
 % \bibitem{um2024minority} Um, S., Lee, S., and Ye, J.~C. (2024). Don't play favorites: minority guidance for diffusion models. ICLR 2024. arXiv:2301.12334.
 % \end{thebibliography}
 
+\clearpage
 \appendix
 \section{Supplementary material}
-\prompt{Optional. Include longer proofs, additional results or implementation details here. Keep the central reasoning and decisive evidence in the main text. Remove this appendix if it is not needed.}
+% \prompt{Optional. Include longer proofs, additional results or implementation details here. Keep the central reasoning and decisive evidence in the main text. Remove this appendix if it is not needed.}
 
+\input{sections/appendix_ahshafi}
+\FloatBarrier
 \input{sections/appendix_anas} % Anas
+\input{sections/appendix_sensitivity}
 
 \end{document}
