@@ -3,7 +3,7 @@
 > [!NOTE]
 > Regenerate every number and figure here with `PYTHONPATH=src python -m experiments.factor_sweep_experiment`.
 > Pass `--reuse` to reuse evaluation records for the same settings and compute any missing runs.
-> The sweep loads the fitted schedules from `results/learned_schedule/` and writes evaluation results to `results/factor_sweep/` and plots to `figures/`.
+> The sweep loads the fitted schedules from `results/learned_schedule/` and writes evaluation results to `results/factor_sweep/` and plots to `figures/factor_sweep/`.
 
 > [!WARNING]
 > Every sampler uses the exact Gaussian-mixture score and explicit Euler steps, with 2D data, $\sigma = 0.35$, and starting noise variance 16.
@@ -59,9 +59,9 @@ The relative error $(q - p)/p$ is reported in percent, or equivalently via the r
 
 ### Uniform and learned schedules
 
-![Signed error with labeled values over separation and weight at 8 and 32 NFE for uniform and the three learned schedules](../figures/factor_sweep_heatmaps.png)
+![Signed error with labeled values over separation and weight at 8 and 32 NFE for uniform and the three learned schedules](../figures/factor_sweep/factor_sweep_heatmaps.png)
 
-![Relative error with labeled values over separation and weight at 8 and 32 NFE for uniform and the three learned schedules](../figures/factor_sweep_heatmaps_relative.png)
+![Relative error with labeled values over separation and weight at 8 and 32 NFE for uniform and the three learned schedules](../figures/factor_sweep/factor_sweep_heatmaps_relative.png)
 
 Columns show $N = 8$ and $N = 32$. Rows show `uniform`, shared, network, and per-layout.
 The first grid shows $q - p$ in pp. The second shows $(q - p)/p$ in percent on a symmetric log color scale that is linear within $\pm 1\%$.
@@ -73,9 +73,9 @@ All three learned schedules shrink this band. Their largest errors at 8 NFE stil
 
 The columns again show 8 and 32 NFE. The first grid shows signed error in pp and the second shows relative error in percent. Both use the same color scales as the corresponding grids above.
 
-![Signed error in percentage points by separation and rare weight for all eight hand-designed schedules at 8 and 32 NFE](../figures/factor_sweep_heatmaps_hand.png)
+![Signed error in percentage points by separation and rare weight for all eight hand-designed schedules at 8 and 32 NFE](../figures/factor_sweep/factor_sweep_heatmaps_hand.png)
 
-![Relative error in percent by separation and rare weight for all eight hand-designed schedules at 8 and 32 NFE](../figures/factor_sweep_heatmaps_hand_relative.png)
+![Relative error in percent by separation and rare weight for all eight hand-designed schedules at 8 and 32 NFE](../figures/factor_sweep/factor_sweep_heatmaps_hand_relative.png)
 
 At 8 NFE, the largest signed error occurs at $w = 0.005$ for every schedule, at $s = 1.0$ for `uniform` and $s = 0.8$ for the other seven.
 All eight reach their largest relative error at $s = 1.6$, $w = 0.005$, ranging from 404.8% for `two_piece` to 1822.0% for `uniform`.
@@ -87,7 +87,7 @@ Columns show $N = 4, 8, 16, 32$. Each color represents one rare weight $w$. Dash
 
 ### Signed error in percentage points
 
-![Signed error against separation by weight for all eight hand-designed and three learned schedules](../figures/factor_sweep_curves.png)
+![Signed error against separation by weight for all eight hand-designed and three learned schedules](../figures/factor_sweep/factor_sweep_curves.png)
 
 With `uniform` at 8 NFE, the signed error for $w \le 0.05$ peaks at 12.8 to 15.1 pp near $s = 1.0$.
 For $w = 0.02$ at 8 NFE, the `uniform` error is 13.7 pp at $s = 0.8$, 6.7 pp at $s = 2.0$, and 4.6 pp at $s = 2.4$.
@@ -95,7 +95,7 @@ At 32 NFE and $w = 0.005$, all 11 schedules reach their largest signed error at 
 
 ### Relative error in percent
 
-![Relative error against separation by weight for all eight hand-designed and three learned schedules](../figures/factor_sweep_curves_relative.png)
+![Relative error against separation by weight for all eight hand-designed and three learned schedules](../figures/factor_sweep/factor_sweep_curves_relative.png)
 
 The relative error $(q - p)/p$ uses a symmetric log scale that is linear within $\pm 1\%$.
 At 32 NFE and $w = 0.005$, relative error peaks at $s = 1.2$ for `quadratic` and `power_1.5` and at $s = 1.6$ for the other nine schedules.
@@ -103,7 +103,7 @@ The peaks range from 70.1% to 473.0% for the hand-designed schedules and from 58
 
 ### Probability ratio
 
-![Ratio of sampled to true rare-region probability against separation by weight for all eight hand-designed and three learned schedules](../figures/factor_sweep_curves_ratio.png)
+![Ratio of sampled to true rare-region probability against separation by weight for all eight hand-designed and three learned schedules](../figures/factor_sweep/factor_sweep_curves_ratio.png)
 
 The ratio $q/p$ uses a log scale.
 At 8 NFE the `uniform` ratio peaks at $s = 1.2$ for $w \ge 0.02$ and at $s = 1.6$ for $w \le 0.01$.
@@ -111,7 +111,7 @@ For $w = 0.005$, all 11 schedules peak at $s = 1.6$ at 8 NFE. The peak ratios ar
 
 ## Figure 3. How many NFE are enough
 
-![NFE needed to stay within the margin of error for uniform, quadratic, shared, network, and per-layout schedules](../figures/factor_sweep_budget.png)
+![NFE needed to stay within the margin of error for uniform, quadratic, shared, network, and per-layout schedules](../figures/factor_sweep/factor_sweep_budget.png)
 
 For each geometry the figure shows the smallest tested budget from which $|q - p|$ stays within the 95% margin $1.96\sqrt{p(1-p)/5000}$ for every larger tested budget.
 The 5,000 is the number of starting points in the course data files, so this asks when the error is no bigger than the noise of a course-sized estimate.
@@ -148,7 +148,7 @@ Sliced Wasserstein distance measures the distribution of the sampler's output ag
 
 ## Figure 4. Where the steps go
 
-![Noise at each step for hand-designed and learned schedules at 8 and 32 NFE](../figures/factor_sweep_schedules.png)
+![Noise at each step for hand-designed and learned schedules at 8 and 32 NFE](../figures/factor_sweep/factor_sweep_schedules.png)
 
 The left panel shows 8 steps and the right shows 32. Both panels overlay the hand-designed and learned schedules on the same log scale for $\sigma$ at the start of a step, beginning at $10^{-5}$. Dashed lines show the hand-designed grids and solid lines show the learned grids. For the network and per-layout schedules, the lines show the stepwise medians across the 60 geometries and the shaded bands span the minimum to maximum starting noise at each step.
 With 8 steps, equal spacing in $v$ takes its last step from $\sigma = 1.41$ straight to 0, and none of its steps starts below $\sigma = 1$.
@@ -158,7 +158,7 @@ The shared schedule starts four of its eight steps below $\sigma=1$. At $s=0.8$,
 
 ## Figure 5. Error and distribution quality by budget
 
-![Worst, median and mean absolute errors and median sliced Wasserstein distance for all schedules from 4 to 32 NFE](../figures/factor_sweep_schedule_performance.png)
+![Worst, median and mean absolute errors and median sliced Wasserstein distance for all schedules from 4 to 32 NFE](../figures/factor_sweep/factor_sweep_schedule_performance.png)
 
 All 11 schedules are shown at 4, 8, 16 and 32 NFE. The top row shows the worst and median absolute rare-region errors across the 60 geometries. The bottom row shows the mean absolute error (left) and median sliced Wasserstein distance (right).
 With 8 NFE the worst error falls from 15.1 pp for equal spacing in $v$ to 7.7 pp for equal spacing in $\sigma$, and to between 5.4 and 6.3 pp for `two_piece`, `geometric`, `power_1.5` and `power_2`.
@@ -182,7 +182,7 @@ The network and per-layout schedules differ by less than 0.02 pp in mean absolut
 
 ## Figure 6: the best schedule depends on the geometry
 
-![Schedule with the smallest error in each geometry at 8 and 32 NFE](../figures/factor_sweep_schedule_best.png)
+![Schedule with the smallest error in each geometry at 8 and 32 NFE](../figures/factor_sweep/factor_sweep_schedule_best.png)
 
 Each cell is colored by the hand-designed schedule with the smallest absolute error in that geometry.
 No single schedule wins everywhere.

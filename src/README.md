@@ -12,7 +12,7 @@
   Final cases stay locked until `frozen=True`. See `docs/SENSITIVITY_DIAGNOSTIC.md`.
 - `experiments/factor_sweep_experiment.py` — sweeps separation, rare weight, step budget and
   step spacing (eight schedules) with the exact score and no network. Writes `results/factor_sweep/` and
-  `figures/factor_sweep_*.png`. See `docs/FACTOR_SWEEP.md`.
+  `figures/factor_sweep/`. See `docs/FACTOR_SWEEP.md`.
 - `experiments/posterior_blobs_experiment.py` — fits a three-component Gaussian mixture to
   each denoised output with `models/blob_em.py`. EM starts from the ground-truth mixture,
   keeps the means fixed and estimates weights and variances for posterior label draws.

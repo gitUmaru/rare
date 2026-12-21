@@ -130,7 +130,7 @@ class FactorSweepExperiment(Experiment):
         self.model_factory = config.get("model_factory", default_model_factory)
         self.learned_schedules = ()
         self.out_dir = Path(config.get("out_dir", ROOT / "results" / "factor_sweep"))
-        self.fig_dir = Path(config.get("fig_dir", ROOT / "figures"))
+        self.fig_dir = Path(config.get("fig_dir", ROOT / "figures" / "factor_sweep"))
 
     def setup(self):
         self.out_dir.mkdir(parents=True, exist_ok=True)
