@@ -7,6 +7,7 @@
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage{titlesec}
 \usepackage{placeins}
+\usepackage{float}
 \DeclareMathAlphabet{\mathcal}{OMS}{cmsy}{m}{n}
 \titleformat{\section}{\normalfont\fontsize{14}{16}\selectfont\bfseries}{\thesection}{0.6em}{}
 \titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.6em}{}
@@ -48,13 +49,14 @@ Anas Abushaikha, Ahmed Hossain, and Umar Ali
 % \prompt{Explain your approach and the reasoning behind it. Include definitions, assumptions, algorithms, mathematical arguments or other technical details as relevant. Clearly distinguish established results from your own work.}
 \input{sections/exact_score}
 \input{sections/factor_sweep_method} % Ahmed
-% \input{sections/decomposing_mixture_method} % Pending corresponding EM results.
+\input{sections/decomposing_mixture_method} % Ahmed
 \input{sections/learned_schedule} % Anas
 \input{sections/learned_score} % Anas
 \input{sections/sensitivity_method}
 
 \section{Results}
 \input{sections/factor_sweep_results} % Ahmed
+\input{sections/decomposing_mixture_results} % Ahmed
 \input{sections/schedule_results}
 \FloatBarrier
 \input{sections/sensitivity_results}
