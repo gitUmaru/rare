@@ -57,28 +57,23 @@ The relative error $(q - p)/p$ is reported in percent, or equivalently via the r
 
 ## Figure 1. Where the error is large
 
-### Uniform and learned schedules
+The two grids show all 11 schedules at 8 and 32 NFE. The first eight rows show the hand-designed schedules, followed by the shared, network, and per-layout learned schedules.
+Each panel shows how error varies with separation $s$ and rare weight $w$. Each grid uses a single color scale centered on zero.
 
-![Signed error with labeled values over separation and weight at 8 and 32 NFE for uniform and the three learned schedules](../figures/factor_sweep/factor_sweep_heatmaps.png)
+### Signed error in percentage points
 
-![Relative error with labeled values over separation and weight at 8 and 32 NFE for uniform and the three learned schedules](../figures/factor_sweep/factor_sweep_heatmaps_relative.png)
+![Signed error by separation and rare weight for all 11 schedules at 8 and 32 NFE](../figures/factor_sweep/factor_sweep_heatmaps.png)
 
-Columns show $N = 8$ and $N = 32$. Rows show `uniform`, shared, network, and per-layout.
-The first grid shows $q - p$ in pp. The second shows $(q - p)/p$ in percent on a symmetric log color scale that is linear within $\pm 1\%$.
-Each cell displays its signed error to two decimal places in pp or one decimal place in percent. Each grid uses one color scale across its panels, centered on zero.
-At 8 NFE with `uniform`, large signed errors form a band at $0.8 \le s \le 1.2$ for $w \le 0.05$. The largest relative errors appear at lower weights and larger separations.
-All three learned schedules shrink this band. Their largest errors at 8 NFE still occur at $s = 0.8$, $w = 0.005$.
+At 8 NFE, `uniform` has a band of large signed errors $q - p$ at $0.8 \le s \le 1.2$ for $w \le 0.05$. All three learned schedules reduce the error in this band.
+Every schedule reaches its largest signed error at $w = 0.005$. The peak occurs at $s = 1.0$ for `uniform` and $s = 0.8$ for the other ten schedules.
 
-### All eight hand-designed schedules
+### Relative error in percent
 
-The columns again show 8 and 32 NFE. The first grid shows signed error in pp and the second shows relative error in percent. Both use the same color scales as the corresponding grids above.
+![Relative error by separation and rare weight for all 11 schedules at 8 and 32 NFE](../figures/factor_sweep/factor_sweep_heatmaps_relative.png)
 
-![Signed error in percentage points by separation and rare weight for all eight hand-designed schedules at 8 and 32 NFE](../figures/factor_sweep/factor_sweep_heatmaps_hand.png)
-
-![Relative error in percent by separation and rare weight for all eight hand-designed schedules at 8 and 32 NFE](../figures/factor_sweep/factor_sweep_heatmaps_hand_relative.png)
-
-At 8 NFE, the largest signed error occurs at $w = 0.005$ for every schedule, at $s = 1.0$ for `uniform` and $s = 0.8$ for the other seven.
-All eight reach their largest relative error at $s = 1.6$, $w = 0.005$, ranging from 404.8% for `two_piece` to 1822.0% for `uniform`.
+Relative error $(q - p)/p$ uses a symmetric log color scale that is linear within $\pm 1\%$.
+At 8 NFE, all 11 schedules reach their largest relative error at $s = 1.6$, $w = 0.005$.
+The peaks range from 404.8% for `two_piece` to 1,822.0% for `uniform` among the hand-designed schedules and from 345.8% to 348.8% among the learned schedules.
 
 ## Figure 2. How the error varies with separation
 

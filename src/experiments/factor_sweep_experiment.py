@@ -450,13 +450,13 @@ class FactorSweepExperiment(Experiment):
         values = np.stack([self._array(index, b, metric, schedules).numpy() for b in budgets])
         return budgets, values
 
-    def figure_heatmaps(self, records, relative=False, hand_designed=False):
-        schedules = self.schedules + self.extra_schedules if hand_designed else ["uniform", *self.learned_schedules]
+    def figure_heatmaps(self, records, relative=False):
+        schedules = [*self.schedules, *self.extra_schedules, *self.learned_schedules]
         budgets = [b for b in (8, 32) if b in self.comparison_budgets]
         budgets, values = self._comparison_panels(records, schedules, budgets, relative=relative)
         if not budgets:
             return None
-        filename = "factor_sweep_heatmaps_hand" if hand_designed else "factor_sweep_heatmaps"
+        filename = "factor_sweep_heatmaps"
         if relative:
             title, units = "Relative error (q − p) / p", "percent"
             filename += "_relative"
@@ -471,7 +471,6 @@ class FactorSweepExperiment(Experiment):
                                  figsize=(5.25 * len(budgets) + 0.9, 1.9 * len(schedules) + 0.6),
                                  constrained_layout=True)
         for row, schedule in enumerate(schedules):
-            label = schedule if hand_designed else SCHEDULE_LABELS[schedule]
             for col, budget in enumerate(budgets):
                 ax = axes[row, col]
                 grid = values[col, :, :, row].T
@@ -484,12 +483,11 @@ class FactorSweepExperiment(Experiment):
                             color="white" if brightness < 0.5 else "black")
                 self._axes(ax)
                 ax.set_xlabel("separation s" if row == len(schedules) - 1 else "")
-                ax.set_ylabel(f"{label}\nrare weight w" if col == 0 else "")
+                ax.set_ylabel(f"{schedule}\nrare weight w" if col == 0 else "")
                 ax.tick_params(labelsize=8)
-                if row == 0:
+                if row == 0 or row == len(schedules) - len(self.learned_schedules):
                     ax.set_title(f"N = {budget}")
-                    if hand_designed:
-                        ax.tick_params(top=True, labeltop=True)
+                    ax.tick_params(top=True, labeltop=True)
         fig.suptitle(title)
         fig.colorbar(im, ax=axes, label=units, shrink=0.85)
         return self._save_figure(fig, filename + ".png")
@@ -694,8 +692,6 @@ class FactorSweepExperiment(Experiment):
         analysis = self.analyze(records)
         sched = self.analyze_schedules(records)
         figures = (self.figure_heatmaps(records), self.figure_heatmaps(records, relative=True),
-                   self.figure_heatmaps(records, hand_designed=True),
-                   self.figure_heatmaps(records, relative=True, hand_designed=True),
                    self.figure_curves(records), self.figure_curves(records, relative=True),
                    self.figure_curves(records, ratio=True),
                    self.figure_budget(analysis),
