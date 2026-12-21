@@ -1,9 +1,9 @@
 # Blob membership and spread after denoising
 
 We fit a separate three-component Gaussian mixture by **expectation-maximization (EM)** to each set of 10,000 denoised points.
-Ten separations and five rare weights give 50 layouts. With five schedules and two step counts, we fit 500 mixtures. We **fix the three means at their ground-truth positions** and estimate only the weights and variances.
+Ten separations and five rare weights give 50 layouts. The variance comparison covers 11 schedules at 4 and 32 steps (1,100 fits). The weight plots, region counts and layout tables cover five of those schedules (500 fits). We **fix the three means at their ground-truth positions** and estimate only the weights and variances.
 
-[Fitted weights](#fitted-weights-by-blob) · [Browse layouts](#layouts) · [Relative variance](#relative-variance-by-blob) · [EM parameters](../results/posterior_blobs/em_parameters.csv) · [Region counts](../results/posterior_blobs/regions.csv) · [Sample variances](../results/posterior_blobs/variances.csv) · [Reproduction](#reproduction)
+[Fitted weights](#fitted-weights-by-blob) · [Browse layouts](#layouts) · [Variance heatmaps](#relative-variance-by-blob) · [Variance data](../results/posterior_blobs/variance_comparison.csv) · [EM parameters](../results/posterior_blobs/em_parameters.csv) · [Region counts](../results/posterior_blobs/regions.csv) · [Sample variances](../results/posterior_blobs/variances.csv) · [Reproduction](#reproduction)
 
 ## Interpreting the fits
 
@@ -77,30 +77,44 @@ EM uses posterior probabilities and squared distances from the fixed center. The
 |---:|:---|---:|---:|---:|
 | 4 | Uniform | 1.3178 (10.76×) | 1.3125 (10.71×) | 1.1697 (9.55×) |
 | 4 | Quadratic | 0.6679 (5.45×) | 0.6632 (5.41×) | 0.7198 (5.88×) |
+| 4 | Power 1.5 | 0.5395 (4.40×) | 0.5419 (4.42×) | 0.6382 (5.21×) |
+| 4 | Power 2 | 0.6133 (5.01×) | 0.6121 (5.00×) | 0.6988 (5.70×) |
+| 4 | Power 4 | 1.0476 (8.55×) | 1.0494 (8.57×) | 1.1872 (9.69×) |
+| 4 | EDM 7 | 1.5236 (12.44×) | 1.5453 (12.61×) | 1.7560 (14.33×) |
+| 4 | Geometric | 0.8909 (7.27×) | 0.8850 (7.22×) | 0.9988 (8.15×) |
 | 4 | Two-piece | 0.5242 (4.28×) | 0.5188 (4.23×) | 0.6280 (5.13×) |
+| 4 | Shared | 0.5081 (4.15×) | 0.5020 (4.10×) | 0.5776 (4.71×) |
 | 4 | Network | 0.5788 (4.72×) | 0.5725 (4.67×) | 0.8653 (7.06×) |
 | 4 | Per-layout | 0.5906 (4.82×) | 0.5742 (4.69×) | 0.8448 (6.90×) |
 | 32 | Uniform | 0.2844 (2.32×) | 0.2860 (2.33×) | 0.3098 (2.53×) |
 | 32 | Quadratic | 0.1591 (1.30×) | 0.1589 (1.30×) | 0.1730 (1.41×) |
+| 32 | Power 1.5 | 0.1535 (1.25×) | 0.1532 (1.25×) | 0.1637 (1.34×) |
+| 32 | Power 2 | 0.1547 (1.26×) | 0.1541 (1.26×) | 0.1653 (1.35×) |
+| 32 | Power 4 | 0.1687 (1.38×) | 0.1690 (1.38×) | 0.1837 (1.50×) |
+| 32 | EDM 7 | 0.1707 (1.39×) | 0.1719 (1.40×) | 0.1856 (1.52×) |
+| 32 | Geometric | 0.1531 (1.25×) | 0.1537 (1.25×) | 0.1627 (1.33×) |
 | 32 | Two-piece | 0.1513 (1.24×) | 0.1510 (1.23×) | 0.1616 (1.32×) |
+| 32 | Shared | 0.1480 (1.21×) | 0.1482 (1.21×) | 0.1539 (1.26×) |
 | 32 | Network | 0.1500 (1.22×) | 0.1517 (1.24×) | 0.1713 (1.40×) |
 | 32 | Per-layout | 0.1525 (1.25×) | 0.1536 (1.25×) | 0.1773 (1.45×) |
 
 ## Relative variance by blob
 
-Each heatmap shows all 500 runs on the same logarithmic color scale. Each cell divides the fitted variance by 0.1225. A value of 1.00× matches the clean variance.
+Each heatmap compares [eight hand-designed and three learned schedules](FACTOR_SWEEP.md#hand-designed-and-learned-step-schedules) at **4 and 32 steps**.
+Within each panel, rows show separation and columns show initial rare weight. Each cell divides the fitted EM variance by **0.1225**, so **1.00×** matches the clean variance.
+All three figures use the same logarithmic color scale. Select a figure to see it at full resolution or [download the values](../results/posterior_blobs/variance_comparison.csv).
 
 ### Left common blob
 
-![Left common blob relative variance for all 500 runs](../figures/posterior_blobs/left_variance.png)
+[![Left common blob relative variance across 11 schedules at 4 and 32 steps](../figures/posterior_blobs/left_variance.png)](../figures/posterior_blobs/left_variance.png)
 
 ### Right common blob
 
-![Right common blob relative variance for all 500 runs](../figures/posterior_blobs/right_variance.png)
+[![Right common blob relative variance across 11 schedules at 4 and 32 steps](../figures/posterior_blobs/right_variance.png)](../figures/posterior_blobs/right_variance.png)
 
 ### Rare blob
 
-![Rare blob relative variance for all 500 runs](../figures/posterior_blobs/rare_variance.png)
+[![Rare blob relative variance across 11 schedules at 4 and 32 steps](../figures/posterior_blobs/rare_variance.png)](../figures/posterior_blobs/rare_variance.png)
 
 ## How a point gets its color
 
@@ -129,13 +143,14 @@ EM parameters use the full probabilities. A fitted component is an estimate from
 
 The [starter generator](../src/starter/generate_data.py) draws from the mixture with variance $0.35^2+16$ per axis.
 The [starter sampler](../src/starter/starter.py) uses the exact score and explicit Euler steps from added variance 16 to 0.
-Within a layout all ten runs share the noisy inputs and one independent uniform draw per point for sampling the label from each run's posterior.
+All 22 runs within a layout share the same 10,000 noisy inputs. The ten runs in the layout tables also share one independent uniform draw per point for sampling posterior labels.
+The variance comparison reuses those ten EM fits and fits the other six schedules at both step counts using the same fixed means.
 
 The [factor sweep](FACTOR_SWEEP.md) defines the schedules. Uniform spaces steps equally in variance, quadratic spaces them equally in noise standard deviation, and two-piece splits the steps equally between noise levels 4 to 1 and 1 to 0.
-Network predicts the grid from the layout. Per-layout fits one grid for each layout and step count.
-Both learned methods trained against a smoothed nearest-mean region objective. The labels here come from the fitted EM posterior.
+Shared uses one learned grid per step count across all layouts. Network predicts the grid from the layout. Per-layout fits one grid for each layout and step count.
+All three learned methods trained against a smoothed nearest-mean region objective. The labels here come from the fitted EM posterior.
 
-We reused the saved networks and [100 per-layout grids](../results/learned_schedule/schedules.json) from the factor sweep, one grid for each layout and step count.
+We reused the saved networks and the [shared and per-layout grids](../results/learned_schedule/schedules.json) from the factor sweep.
 
 <a name="layouts"></a>
 

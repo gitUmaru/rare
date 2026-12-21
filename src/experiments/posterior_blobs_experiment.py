@@ -21,12 +21,13 @@ from models.blob_em import fit_blobs, posterior
 from models.learned_schedule import SIGMA, TERMINAL_VARIANCE, build_mixture, fit_layout
 from starter.generate_data import draw
 from starter.starter import sample
-from .learned_schedule_experiment import LearnedScheduleExperiment
+from .learned_schedule_experiment import HAND, LEARNED, LearnedScheduleExperiment
 
 SEPARATIONS = (0.4, 0.6, 0.8, 1.0, 1.2, 1.6, 2.0, 2.4, 3.2, 4.0)
 WEIGHTS = (0.005, 0.02, 0.05, 0.1, 0.2)
 BUDGETS = (4, 32)
 METHODS = ("uniform", "quadratic", "two_piece", "network", "per_layout")
+VARIANCE_METHODS = HAND + LEARNED
 BLOBS = ("left", "right", "rare")
 COLORS = ("#2862b8", "#008573", "#ee491c")
 INK = "#172d44"
@@ -149,6 +150,10 @@ def statistics(arrays, s, w):
 
 
 def display_name(method):
+    if method.startswith("power_"):
+        return "Power " + method.split("_")[1]
+    if method == "edm_7":
+        return "EDM 7"
     return method.replace("_", "-").capitalize()
 
 
@@ -254,6 +259,31 @@ def plot_layout(arrays, s, w):
     plt.close(fig)
 
 
+def variance_comparison():
+    """Use archived EM fits where available and the same noisy starts for the other grids."""
+    schedules = LearnedScheduleExperiment({"budgets": BUDGETS})
+    schedules.params = json.loads((schedules.out_dir / "schedules.json").read_text())
+    # The extra hand-designed and shared grids can be reused across all layouts.
+    grids = {(steps, method): schedules.grid(method, steps).numpy()
+             for steps, method in product(BUDGETS, VARIANCE_METHODS) if method not in METHODS}
+    rows = {}
+    for s, w in product(SEPARATIONS, WEIGHTS):
+        with np.load(RESULTS / "samples" / f"{layout_name(s, w)}.npz") as data:
+            terminal, means, weights = data["terminal"], data["means"], data["weights"]
+            base = float(data["base_variance"])
+            for steps, method in product(BUDGETS, VARIANCE_METHODS):
+                if method in METHODS:
+                    variances = data[f"{method}_{steps}_em_variances"]
+                else:
+                    points = sample(terminal, grids[steps, method], means, weights, base)
+                    variances = fit_blobs(points, means, np.full(len(BLOBS), base), weights).variances
+                for blob, value in zip(BLOBS, variances):
+                    rows[s, w, steps, method, blob] = dict(
+                        separation=s, rare_weight=w, steps=steps, schedule=method, blob=blob,
+                        variance=value, relative_variance=value / base)
+    return rows
+
+
 def plot_overview(index, blob, metric="relative_variance"):
     if metric == "weight":
         title = f"{blob.capitalize()} blob fitted EM weight (%)"
@@ -276,15 +306,26 @@ def plot_overview(index, blob, metric="relative_variance"):
         high = int(np.ceil(np.log2(max(2, max(ratios_all)))))
         norm = LogNorm(2 ** low, 2 ** high)
         ticks = [2 ** k for k in range(low, high + 1)]
-        tick_labels = [f"{x}×" for x in ticks]
+        tick_labels = [f"{x:g}×" for x in ticks]
         cmap = "YlGnBu"
-    fig, axes = plt.subplots(2, 5, figsize=(15, 11), sharex=True, sharey=True)
-    fig.subplots_adjust(left=.075, right=.985, top=.85, bottom=.18, hspace=.24, wspace=.13)
+    methods = METHODS if metric == "weight" else VARIANCE_METHODS
+    fig, axes = plt.subplots(len(BUDGETS), len(methods), figsize=(3 * len(methods), 11),
+                             sharex=True, sharey=True)
+    if metric == "weight":
+        fig.subplots_adjust(left=.075, right=.985, top=.85, bottom=.18, hspace=.24, wspace=.13)
+    else:
+        fig.subplots_adjust(left=.039, right=.99, top=.81, bottom=.16, hspace=.22, wspace=.10)
+        for start, end, label, color in [(0, len(HAND), "Hand-designed schedules", "#2862b8"),
+                                         (len(HAND), len(methods), "Learned schedules", "#008573")]:
+            left = axes[0, start].get_position().x0
+            right = axes[0, end - 1].get_position().x1
+            fig.text((left + right) / 2, .892, label, ha="center", weight="bold", fontsize=16, color=color)
+            fig.add_artist(Line2D([left, right], [.878, .878], transform=fig.transFigure, color=color))
     fig.text(.025, .935, title, color=INK, weight="bold", fontsize=18)
     fig.text(.975, .935, "Rows show separation   /   Columns show initial rare weight",
              color=INK, ha="right", fontsize=13)
     for row, steps in enumerate(BUDGETS):
-        for col, method in enumerate(METHODS):
+        for col, method in enumerate(methods):
             ax = axes[row, col]
             values = np.array([[index[s, w, steps, method, blob][metric]
                                 for w in WEIGHTS] for s in SEPARATIONS])
@@ -310,13 +351,13 @@ def plot_overview(index, blob, metric="relative_variance"):
     plt.close(fig)
 
 
-def write_report(index, region_index, fitted):
+def write_report(index, region_index, fitted, comparison):
     lines = [r"""# Blob membership and spread after denoising
 
 We fit a separate three-component Gaussian mixture by **expectation-maximization (EM)** to each set of 10,000 denoised points.
-Ten separations and five rare weights give 50 layouts. With five schedules and two step counts, we fit 500 mixtures. We **fix the three means at their ground-truth positions** and estimate only the weights and variances.
+Ten separations and five rare weights give 50 layouts. The variance comparison covers 11 schedules at 4 and 32 steps (1,100 fits). The weight plots, region counts and layout tables cover five of those schedules (500 fits). We **fix the three means at their ground-truth positions** and estimate only the weights and variances.
 
-[Fitted weights](#fitted-weights-by-blob) · [Browse layouts](#layouts) · [Relative variance](#relative-variance-by-blob) · [EM parameters](../results/posterior_blobs/em_parameters.csv) · [Region counts](../results/posterior_blobs/regions.csv) · [Sample variances](../results/posterior_blobs/variances.csv) · [Reproduction](#reproduction)
+[Fitted weights](#fitted-weights-by-blob) · [Browse layouts](#layouts) · [Variance heatmaps](#relative-variance-by-blob) · [Variance data](../results/posterior_blobs/variance_comparison.csv) · [EM parameters](../results/posterior_blobs/em_parameters.csv) · [Region counts](../results/posterior_blobs/regions.csv) · [Sample variances](../results/posterior_blobs/variances.csv) · [Reproduction](#reproduction)
 
 ## Interpreting the fits
 
@@ -385,10 +426,10 @@ EM uses posterior probabilities and squared distances from the fixed center. The
 
 | Steps | Schedule | Left variance | Right variance | Rare variance |
 |---:|:---|---:|---:|---:|""")
-    for steps, method in product(BUDGETS, METHODS):
+    for steps, method in product(BUDGETS, VARIANCE_METHODS):
         values = []
         for blob in BLOBS:
-            value = np.median([fitted[s, w, steps, method, blob]["variance"]
+            value = np.median([comparison[s, w, steps, method, blob]["variance"]
                                for s, w in product(SEPARATIONS, WEIGHTS)])
             values.append(f"{value:.4f} ({value / SIGMA ** 2:.2f}×)")
         lines.append(f"| {steps} | {display_name(method)} | " + " | ".join(values) + " |")
@@ -396,19 +437,21 @@ EM uses posterior probabilities and squared distances from the fixed center. The
     lines.append(r"""
 ## Relative variance by blob
 
-Each heatmap shows all 500 runs on the same logarithmic color scale. Each cell divides the fitted variance by 0.1225. A value of 1.00× matches the clean variance.
+Each heatmap compares [eight hand-designed and three learned schedules](FACTOR_SWEEP.md#hand-designed-and-learned-step-schedules) at **4 and 32 steps**.
+Within each panel, rows show separation and columns show initial rare weight. Each cell divides the fitted EM variance by **0.1225**, so **1.00×** matches the clean variance.
+All three figures use the same logarithmic color scale. Select a figure to see it at full resolution or [download the values](../results/posterior_blobs/variance_comparison.csv).
 
 ### Left common blob
 
-![Left common blob relative variance for all 500 runs](../figures/posterior_blobs/left_variance.png)
+[![Left common blob relative variance across 11 schedules at 4 and 32 steps](../figures/posterior_blobs/left_variance.png)](../figures/posterior_blobs/left_variance.png)
 
 ### Right common blob
 
-![Right common blob relative variance for all 500 runs](../figures/posterior_blobs/right_variance.png)
+[![Right common blob relative variance across 11 schedules at 4 and 32 steps](../figures/posterior_blobs/right_variance.png)](../figures/posterior_blobs/right_variance.png)
 
 ### Rare blob
 
-![Rare blob relative variance for all 500 runs](../figures/posterior_blobs/rare_variance.png)
+[![Rare blob relative variance across 11 schedules at 4 and 32 steps](../figures/posterior_blobs/rare_variance.png)](../figures/posterior_blobs/rare_variance.png)
 
 ## How a point gets its color
 
@@ -437,13 +480,14 @@ EM parameters use the full probabilities. A fitted component is an estimate from
 
 The [starter generator](../src/starter/generate_data.py) draws from the mixture with variance $0.35^2+16$ per axis.
 The [starter sampler](../src/starter/starter.py) uses the exact score and explicit Euler steps from added variance 16 to 0.
-Within a layout all ten runs share the noisy inputs and one independent uniform draw per point for sampling the label from each run's posterior.
+All 22 runs within a layout share the same 10,000 noisy inputs. The ten runs in the layout tables also share one independent uniform draw per point for sampling posterior labels.
+The variance comparison reuses those ten EM fits and fits the other six schedules at both step counts using the same fixed means.
 
 The [factor sweep](FACTOR_SWEEP.md) defines the schedules. Uniform spaces steps equally in variance, quadratic spaces them equally in noise standard deviation, and two-piece splits the steps equally between noise levels 4 to 1 and 1 to 0.
-Network predicts the grid from the layout. Per-layout fits one grid for each layout and step count.
-Both learned methods trained against a smoothed nearest-mean region objective. The labels here come from the fitted EM posterior.
+Shared uses one learned grid per step count across all layouts. Network predicts the grid from the layout. Per-layout fits one grid for each layout and step count.
+All three learned methods trained against a smoothed nearest-mean region objective. The labels here come from the fitted EM posterior.
 
-We reused the saved networks and [100 per-layout grids](../results/learned_schedule/schedules.json) from the factor sweep, one grid for each layout and step count.
+We reused the saved networks and the [shared and per-layout grids](../results/learned_schedule/schedules.json) from the factor sweep.
 
 <a name="layouts"></a>
 
@@ -544,10 +588,12 @@ def main():
     write_csv("em_parameters.csv", fitted)
     write_csv("variances.csv", index)
     write_csv("regions.csv", region_index)
+    comparison = variance_comparison()
+    write_csv("variance_comparison.csv", comparison)
     for blob in BLOBS:
-        plot_overview(fitted, blob)
+        plot_overview(comparison, blob)
         plot_overview(fitted, blob, "weight")
-    write_report(index, region_index, fitted)
+    write_report(index, region_index, fitted, comparison)
 
 
 if __name__ == "__main__":
