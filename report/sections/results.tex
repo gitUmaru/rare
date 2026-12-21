@@ -5,11 +5,11 @@ Here separation matters more for absolute error, while rarity magnifies relative
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=.93\linewidth]{../figures/factor-sweep-signed-error-quadratic.png}\par
-\includegraphics[width=.93\linewidth]{../figures/s2.0_w0.02_uniform_quadratic.png}\par
-\caption{\textbf{Top:} Generated minus target rare frequency ($q-p$) at 4, 8 and 32 score evaluations (NFE).
-\textbf{Bottom:} Fitted components at $s=2$, $w=2\%$ (10,000 samples per panel).
-The upper wedge defines the rare label regardless of colour.}
+\includegraphics[width=.97\linewidth]{../figures/rare_signed_error_quadratic.pdf}\par
+\includegraphics[width=\linewidth]{plots/toy.pdf}\par
+\caption{\textbf{Top:} Quadratic sampling across 60 geometries, one curve per rare weight.
+\textbf{Bottom:} Clean and generated samples at $s=2$, $w=2\%$ (10,000 per panel).
+Colours denote component draws (blue and green common, red rare); the shaded wedge alone defines the rare label.}
 \label{fig:toy}
 \end{figure}
 

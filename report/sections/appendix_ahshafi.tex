@@ -1,25 +1,19 @@
 \subsection{Factor sweep}
 \label{app:factor_sweep}
-Figure~\ref{fig:factor-sweep-signed-error-hand-designed} extends the quadratic comparison in Figure~\ref{fig:toy} to all eight hand-designed schedules and four step counts.
+Figure~\ref{fig:toy} varies the step count for the quadratic schedule.
+Figure~\ref{fig:factor-sweep-signed-error-hand-designed} instead holds the budget at eight steps and varies the schedule.
 \begin{figure}[H]
 \centering
-\includegraphics[width=.90\linewidth]{../figures/factor-sweep-signed-error-hand-designed.png}\par
-\caption{Signed rare-region error in percentage points for all eight hand-designed schedules.
+\includegraphics[width=\linewidth]{../figures/factor-sweep-signed-error-hand-designed.pdf}\par
+\caption{Signed rare-region error in percentage points at eight steps for all eight hand-designed schedules.
 Each curve holds the rare weight fixed as separation varies.}
 \label{fig:factor-sweep-signed-error-hand-designed}
 \end{figure}
 \clearpage
 \subsection{Fitted variance across geometries}
 \label{app:variance_heatmap_hand_designed}
-Figure~\ref{fig:clean-comparison} compares the generated samples with clean data on a common scale.
+Figure~\ref{fig:toy} compares generated samples with clean data at one geometry.
 Figure~\ref{fig:common_blobs_variance_hand_designed} shows how the fitted variances change across schedules and geometries.
-\begin{figure}[H]
-\centering
-\includegraphics[width=\linewidth]{plots/toy.pdf}\par
-\caption{Clean and generated samples at $s=2$ and $w=2\%$, with 10,000 points per panel.
-The shaded wedge determines the rare label independently of the sampled component colour.}
-\label{fig:clean-comparison}
-\end{figure}
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{../figures/common_blobs_variance_hand_designed.png}\par
