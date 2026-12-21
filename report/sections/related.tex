@@ -1,0 +1,10 @@
+Earlier work showed how to follow a deterministic path from each initial sample~\cite{song2021score,song2021ddim}.
+Fast samplers improve how each move is computed, optimize step positions or adapt the step size during sampling~\cite{lu2022dpm,sabour2024,jolicoeur2021}.
+Overall measures of image quality do not directly track the frequency of a particular class~\cite{heusel2017gans}.
+\citet{roos2025} observed that fewer steps can overrepresent rare groups, leaving open how much of the effect is due to rarity rather than overlap.
+
+We adopt the probability flow of \citet{song2021score} and hold the numerical method fixed.
+Unlike minority guidance~\cite{um2024minority}, our objective is to recover the original frequency rather than increase it.
+We adapt Tail Index Difference (TID) from \citet{zhang2025collapseerrorsinduceddeterministic} to measure local crowding.
+\citet{khilar2026doesdiffusionmodeldecide} estimates class probabilities by repeatedly restarting generation from one intermediate image.
+We instead perturb that state~\cite{ICLR2026_86ddf354} and follow deterministic paths to test label stability.

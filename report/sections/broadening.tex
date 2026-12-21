@@ -1,0 +1,39 @@
+\clearpage
+\subsection{Analytical illustration of Euler-induced broadening}
+\label{app:broadening}
+For one isotropic Gaussian, take $16=v_0>v_1>\cdots>v_N=0$.
+Here $v_0$ denotes initial noise variance, not the sensitivity checkpoint.
+The density and score are
+\[
+ p_v=\mathcal N\!\left(\mu,(\sigma_0^2+v)I\right),\qquad
+ \nabla_x\log p_v(x)=-\frac{x-\mu}{\sigma_0^2+v}.
+\]
+Substituting into the Euler update gives a contraction towards $\mu$:
+\[
+ x_{i+1}-\mu=\left(1-\frac{r_i}{2}\right)(x_i-\mu),\qquad
+ r_i=\frac{v_i-v_{i+1}}{\sigma_0^2+v_i}.
+\]
+Multiplying a centred coordinate by a constant multiplies its variance by the square of that constant.
+Starting with variance $\sigma_0^2+v_0$ and applying this rule $N$ times gives
+\begin{equation}
+ \widehat\sigma_N^2=(\sigma_0^2+v_0)
+ \prod_{i=0}^{N-1}\left(1-\frac{v_i-v_{i+1}}{2(\sigma_0^2+v_i)}\right)^2.
+ \label{eq:euler-var}
+\end{equation}
+The exact flow scales centred coordinates by the ratio of successive standard deviations, since $(x-\mu)/\sqrt{\sigma_0^2+v}$ is constant along the exact path.
+Thus $c_{\rm exact}=\sqrt{1-r_i}$, whereas $c_{\rm Euler}=1-r_i/2$.
+The difference between their squares is
+\[
+ c_{\rm Euler}^2-c_{\rm exact}^2=(1-r_i/2)^2-(1-r_i)=r_i^2/4\geq0.
+\]
+Every nonzero step therefore contracts too little.
+The exact variance ratios telescope, leaving $\sigma_0^2$ after the last step, while Eq.~\eqref{eq:euler-var} gives a larger value (Figure~\ref{fig:broadening}).
+\begin{figure}[H]
+\centering
+\includegraphics[width=.965\linewidth]{plots/broadening.pdf}\par
+\caption{Single-coordinate densities on identical axes, with $\sigma_0=0.35$ and initial noise variance 16.
+Dashed curves repeat the true density.
+Multipliers compare variances, not standard deviations.}
+\label{fig:broadening}
+\end{figure}
+\clearpage

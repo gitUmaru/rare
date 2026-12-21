@@ -1,31 +1,39 @@
-\subsection{Factor Sweep}
+\subsection{Factor sweep}
 \label{app:factor_sweep}
-Factor sweep results for all hand-designed schedules are depicted in Figure ~\ref{fig:factor-sweep-signed-error-hand-designed}.
-\begin{figure}[!h]
-    \centering
-    \includegraphics[width=\textwidth]{../figures/factor-sweep-signed-error-hand-designed.pdf}
-    \caption{Signed rare-region error in percentage points at eight steps for all eight hand-designed schedules.}
-    \label{fig:factor-sweep-signed-error-hand-designed}
+Figure~\ref{fig:toy} varies step count for one schedule; Figure~\ref{fig:schedules} varies step positions at a fixed count.
+Each curve holds the rare weight fixed.
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{../figures/factor-sweep-signed-error-hand-designed.pdf}
+\caption{Signed rare-rate error in percentage points across the eight hand-designed schedules at eight steps.}
+\label{fig:schedules}
 \end{figure}
-
-\subsection{Variance Heatmaps for Hand-designed Schedules}
+\FloatBarrier
+\subsection{Fitted variance across geometries}
 \label{app:variance_heatmap_hand_designed}
-Figure ~\ref{fig:common_blobs_variance_hand_designed} depicts the variances of decomposed common components across all 60 layouts for hand-designed schedules using 4 and 32 NFE.
-\begin{figure}[!h]
-    \centering
-    \includegraphics[width=\textwidth]{../figures/common_blobs_variance_hand_designed.png}
-    \caption{Variance Heatmap}
-    \label{fig:common_blobs_variance_hand_designed}
+The hand-designed schedules use the 60 sweep geometries.
+For random schedules, the displayed grid instead crosses six separations (0.4, 1, 2, 3, 4 and 5) with five weights (0.5, 2, 5, 10 and 20 percent).
+Each row of three heatmaps uses one schedule; its noise standard deviations appear above the row.
+The ranges in the main text refer to schedules S008 and S087.
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{../figures/common_blobs_variance_hand_designed.png}
+\caption{Variance of the two fitted common components relative to their clean variance, $0.35^2$, for four and 32 evaluations (NFE) per sample.}
 \end{figure}
-
-\subsection{Variance Heatmaps for Random Schedules}
+\clearpage
+\subsection{Random four-step schedules}
 \label{app:variance_heatmap_random_schedule}
-\begin{figure}[!h]
-    \centering
-    \includegraphics[width=\textwidth]{figures/S008.png}
-    \includegraphics[width=\textwidth]{figures/S068.png}
-    \includegraphics[width=\textwidth]{figures/S074.png}
-    \includegraphics[width=\textwidth]{figures/S083.png}
-    \includegraphics[width=\textwidth]{figures/S087.png}
-    \caption{Variance Heatmap for Random Schedules}
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.96\linewidth]{../figures/S008.png}
+\includegraphics[width=.96\linewidth]{../figures/S068.png}
+\includegraphics[width=.96\linewidth]{../figures/S074.png}
+\caption{Fitted variances under three random schedules, with the left, right and rare components in separate columns.
+Darker cells mean higher variance within a panel; colour scales differ.}
+\end{figure}
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.96\linewidth]{../figures/S083.png}
+\includegraphics[width=.96\linewidth]{../figures/S087.png}
+\caption{Two further random schedules on the same geometries, with the same columns.}
 \end{figure}

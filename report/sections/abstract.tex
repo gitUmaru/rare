@@ -1,9 +1,5 @@
-A diffusion model can assign the right probability to a rare outcome while a fast sampler produces it too often.
-We isolate this effect in Gaussian mixtures whose score and rare-region probability are known.
-On two held-out layouts, eight equally spaced steps in noise variance overproduce rare labels by 2.98 and 10.82 percentage points.
-Changing only the spacing reduces these errors to 1.36 and 4.80 points.
-We then test whether a sampler can spend extra steps selectively.
-Small perturbations help identify unstable labels, but ordinary sampling at the same cost leaves fewer disagreements with a fine run in all 12 development cases.
-Two short runs predict the smallest budget at which the rare rate stabilizes in five of six held-back development cases, without reducing the total cost for one batch.
-Finally, we construct a biased score for which taking more steps moves the rate farther from the target.
-This separates two goals: following a model accurately and reproducing the data accurately.
+Even a correct diffusion model can produce too many rare outcomes when sampled in few steps.
+On two held-out Gaussian mixtures, eight uniform steps overproduce rare labels by 2.98 and 10.82 percentage points.
+Changing only the spacing more than halves both errors.
+Learning the spacing reduces the average error further, while checking individual samples for instability costs more than it saves.
+We also show how sampling error can hide an inaccurate model.

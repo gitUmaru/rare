@@ -1,0 +1,164 @@
+\subsection{How geometry and rarity change the error}
+At $w=2\%$, increasing $s$ from 0.8 to 2.0 cuts the excess with eight uniform steps from 13.7 to 6.7 pp.
+At $s=1.6$, increasing $w$ tenfold from 0.5\% to 5\% changes the excess from 10.2 to 9.4 pp, yet the generated rate falls from 19.2 times the target to 2.9 times the target.
+Here separation matters more for absolute error, while rarity magnifies relative error.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.97\linewidth]{../figures/rare_signed_error_quadratic.pdf}\par
+\includegraphics[width=\linewidth]{plots/toy.pdf}\par
+\caption{\textbf{Top:} Quadratic sampling across 60 geometries, one curve per rare weight.
+\textbf{Bottom:} Clean and generated samples at $s=2$, $w=2\%$ (10,000 per panel).
+Colours denote component draws (blue and green common, red rare); the shaded wedge alone defines the rare label.}
+\label{fig:toy}
+\end{figure}
+
+With quadratic spacing, the excess generally peaks near $s=1$ (Figure~\ref{fig:toy}, top).
+At $w=2\%$ and $s=1$, it falls from 12.55 pp at four steps to 7.00 at eight and 1.89 at 32.
+
+The bottom row shows why spread matters.
+At four uniform steps, 1,385 points lie in the wedge, of which 1,128 are assigned to the fitted common components.
+At 32 steps those counts fall to 382 and 93.
+The fitted variance of the left component falls from 1.43 to 0.30, compared with 0.12 in the clean data.
+For a single Gaussian, Euler steps provably leave too much variance: four uniform steps give $10.60$ times the clean variance, versus $5.29$ with quadratic spacing (Appendix~\ref{app:broadening}).
+The mixture evidence is empirical because the components interact.
+
+\subsection{Variation across geometries at fixed step positions}
+For one random four-step schedule, the left component's fitted variance ranged from 0.52 to 0.64 across geometries; for another it ranged from 0.74 to 0.92 (Appendix~\ref{app:variance_heatmap_random_schedule}).
+These disjoint ranges motivated testing a single schedule across geometries.
+
+\clearpage
+\subsection{Learning a schedule and testing it with a learned score}
+At eight steps the worst absolute error across 60 geometries fell from 15.1 pp with uniform spacing to 7.6 with quadratic and 5.5 with two-piece spacing.
+The learned schedules reserve even more of their evaluations for low noise than quadratic spacing does (Figure~\ref{fig:grids}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,trim=0 10 0 0,clip]{plots/schedules.pdf}\par
+\caption{Eight evaluations (filled dots) and the endpoint (open circle) for each schedule.
+At $w=2\%$, SchedulerNet places four evaluations below $\sqrt v=1$ for $s=0.8$ and three for $s=2.0$.}
+\label{fig:grids}
+\end{figure}
+
+The shared schedule improves on the best hand-designed mean by 0.24 pp (Table~\ref{tab:means}).
+SchedulerNet reduces it by another 0.24 pp, within 0.01 pp of fitting each geometry separately.
+Replacing the exact score with M5 preserves the ranking on the development cases.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\hline
+Cases and score & Uniform & Quadratic & Two-piece & Shared & SchedulerNet \\
+\hline
+60 geometries, exact & 7.13 & 3.55 & 2.91 & 2.67 & 2.43 \\
+12 development, exact & 9.23 & 4.77 & 3.94 & 3.60 & 3.39 \\
+12 development, M5 & 9.34 & 4.80 & 4.03 & 3.68 & 3.44 \\
+6 final, exact & 6.90 & 3.08 & 2.84 & 2.49 & 2.26 \\
+6 final, M5 & 6.80 & 2.98 & 2.89 & 2.58 & 2.30 \\
+\hline
+\end{tabular*}
+\caption{Mean absolute rare-rate error (pp) at eight steps.
+The sweep uses the analytical target and the development and final cases use independent clean samples.}
+\label{tab:means}
+\end{table}
+
+\textbf{Testing the original predictions.}
+Quadratic spacing more than halved both final errors (Table~\ref{tab:final}), with paired reductions of 1.61 pp $[1.41,1.81]$ and 6.02 pp $[5.64,6.40]$.
+M5 changed each mean uniform rate by less than 0.15 pp.
+By comparison, the exact-score uniform errors varied across seeds from 2.74 to 3.22 pp and from 9.69 to 12.22 pp, respectively (Appendix~\ref{app:uncertainty}).
+After subtracting M5's 1,024-step error, the largest discrepancy from the exact-score error over seven budgets and two schedules was 0.28 pp, below the 1 pp tolerance.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\hline
+Weight, $s$ & Uniform, exact & Quadratic, exact & M5 minus exact, uniform \\
+\hline
+1\%, 2.8 & $2.98\ [2.66,3.29]$ & $1.36\ [1.12,1.61]$ & $-0.14\ [-0.24,-0.04]$ \\
+4\%, 1.4 & $10.82\ [10.24,11.40]$ & $4.80\ [4.33,5.27]$ & $-0.05\ [-0.20,0.09]$ \\
+\hline
+\end{tabular*}
+\caption{Eight-step final results (pp) averaged over seeds 940, 941 and 942, with 95\% Monte Carlo intervals.
+The first two estimates compare with clean data; the last is paired on shared starts.}
+\label{tab:final}
+\end{table}
+
+\textbf{Later test of SchedulerNet.}
+Without retraining, SchedulerNet reduced the final rare rate relative to quadratic spacing by a further 0.82 pp $[0.72,0.93]$ with the exact score and 0.69 pp $[0.59,0.78]$ with M5.
+Both reductions brought the generated rate closer to the clean reference.
+
+\clearpage
+\subsection{Generalizing from Gaussian mixtures to handwritten digits}
+The digit groups have irregular shapes and no known exact score.
+We test whether the effects of step count and spacing persist by transferring SchedulerNet without retraining, using the seven frequency and distance to the nearest other digit centre (Appendix~\ref{app:transfer}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{plots/transfer.pdf}\par
+\caption{\textbf{Left:} Learned coordinates for MNIST images, with sevens in red.
+\textbf{Right:} Mean excess frequency in the seven region relative to 512 uniform steps, over three seeds with 5,000 shared initial samples each.
+Quadratic and SchedulerNet curves overlap at several budgets.}
+\label{fig:transfer}
+\end{figure}
+
+Four uniform steps put 2.57\% of samples in the seven region, against 0.30\% at 512 steps (Figure~\ref{fig:transfer}).
+At eight steps the excess was 1.11 pp with uniform spacing, 1.03 with two-piece, 0.47 with quadratic and 0.46 with SchedulerNet.
+Step placement mattered, but SchedulerNet's paired difference from quadratic was only $-0.007$ pp $[-0.054,0.040]$.
+
+\subsection{Overall distribution quality beyond rare frequency}
+The most accurate rare frequency did not imply the best overall distribution.
+Across 60 geometries, SchedulerNet had lower mean absolute error than the shared schedule at eight steps, but higher median sliced Wasserstein distance (0.128 versus 0.118).
+In all 12 development cases, TID was higher at four learned steps than at 128 steps, averaging 4.32 versus $-1.97$.
+A negative value indicates less concentration than in the reference, not equality of distributions.
+
+
+\subsection{Selecting individual samples for refinement}
+Of 6,328 eight-step rare-region assignments with the exact score, 1,903 were numerically unstable: the high-resolution reference labelled them common.
+None changed in the opposite direction.
+Sensitivity ranked an unstable assignment above a stable one 79.5\% of the time, counting ties as half a success.
+Refining by sensitivity rather than choosing the same number at random reduced disagreements per 5,000 starts from 127.0 to 93.5.
+
+The ranking itself cost 8.44 evaluations per start, more than the initial run.
+At the gate's full cost of 21.79 evaluations per start, ordinary sampling left only 61.2 disagreements, or 32.3 fewer $[28.6,36.1]$ (Figure~\ref{fig:diagnostics}, left).
+With M5 the advantage was 33.8 $[30.0,37.6]$.
+Ordinary sampling won all 12 development cases with either score and all six final cases in the original two-piece comparison at approximately matched cost (Appendix~\ref{app:sensitivity-details}).
+
+\clearpage
+\subsection{Predicting when the rare frequency stabilizes}
+Instead of checking individual points, we next chose one step count for a whole batch.
+A budget is sufficient for convergence if the rare frequency stays within 0.5 pp of the 256-step rate at that budget and every larger tested budget.
+This measures stability, not accuracy against clean data.
+We fitted a convergence curve on all 12 development cases using SchedulerNet and the exact score.
+For a new case we rescale the curve to match the observed drop from eight to 16 steps and predict the first sufficient budget (Appendix~\ref{app:pilot}).
+This prediction uses neither the clean reference frequency nor the new case's 256-step rate.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{plots/diagnostics.pdf}\par
+\caption{\textbf{Left:} Mean disagreements with the high-resolution reference on development data.
+Only the gate and plain runs have equal cost.
+\textbf{Middle:} One dot per case, offset so repeats can be counted.
+Grey marks the 12 cases used for fitting, blue the six final cases held out of fitting.
+The diagonal marks correct predictions.
+\textbf{Right:} Rare-weight multipliers in the score, with 95\% Monte Carlo intervals over three development seeds.}
+\label{fig:diagnostics}
+\end{figure}
+
+We evaluated the pilot on the six final cases only.
+These were held out of fitting, but we had seen their outcomes before expanding the fit from six to 12 development cases.
+Three required 64 steps and the pilot predicted 64 for all three (Figure~\ref{fig:diagnostics}, middle).
+The other three required 16 and the pilot predicted 32 for each.
+All six predictions were sufficient, but only three were minimal.
+The predicted budget averaged 48 steps.
+Adding 24 pilot evaluations per point for one equally sized fresh batch raises the cost to 72, above the fixed 64 steps that also sufficed in all six cases.
+
+\subsection{When sampling error hides model error}
+To mimic a model that underrepresents the rare group, we changed only the weight used to compute the score, keeping the data, starts and schedules fixed at $w=2\%$, $s=0.8$.
+The $1\times$ curve uses the correct weight; $0.5\times$ and $0.25\times$ halve or quarter it before we rescale all three weights to sum to one.
+This gives rare weights of about 1.01\% and 0.51\% in the model, not in the reference data.
+
+At 32 steps, the half-weight model appeared more accurate than the correct model: its error was $+0.29$ pp rather than $+1.15$ pp.
+At 512 steps the correct model was within 0.01 pp of the target, but the half-weight model fell short by 0.96 pp (Figure~\ref{fig:diagnostics}, right).
+Its rate dropped by 1.25 pp $[1.07,1.42]$ as we increased the budget.
+The mean error changes sign between 32 and 64 steps at half weight and between 16 and 32 at quarter weight.
+In both cases, extra rare labels from short runs masked underrepresentation by the model.

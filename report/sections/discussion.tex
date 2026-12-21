@@ -1,0 +1,43 @@
+A fast sampler can substantially overproduce rare outcomes even when the model is correct.
+In our three-component mixtures, changing the distance between groups had a larger effect on the number of extra rare labels than changing the rare weight tenfold.
+The weight still matters: the same excess can be a small fraction of one target and several times another.
+We would therefore report both the percentage-point error and the generated frequency relative to the target.
+
+The fitted components suggest why the error peaks at intermediate separations.
+When groups are far apart, even a substantial increase in their spread may leave most points on the correct side of the boundary.
+When groups strongly overlap, many clean points already lie in the rare region.
+Between these extremes, a modest change in spread can move many points across the boundary.
+The isolated Gaussian calculation explains the direction of the variance change, but it cannot identify which mixture component generated an individual point.
+
+\textbf{Spending a fixed budget.}
+For the mixtures we tested, we would change step placement before adding a diagnostic.
+Quadratic spacing more than halved the eight-step error in both final geometries without training.
+SchedulerNet reduced the mean further, but required a target probability and substantial training.
+Even the schedule fitted separately to each geometry left a worst error of about 4.9 pp at eight steps.
+On MNIST, quadratic spacing cut the eight-step excess by 0.65 pp relative to uniform spacing, but we found no clear advantage to SchedulerNet over quadratic spacing.
+The benefit of moving steps transferred more clearly than the benefit of learning their positions.
+
+Predicting which labels will change is useful only if the prediction costs less than the work it saves.
+The sensitivity gate lost to ordinary sampling once we counted the extra paths.
+The batch pilot chose enough steps on both final geometries, but cost more than a fixed budget for one batch.
+Reusing a prediction could change that comparison if later batches follow the same distribution.
+The six cases cover only two geometries, and the 0.5 pp threshold is sensitive to sampling noise.
+One final gap was 0.46 pp with a 95\% interval of $[0.27,0.65]$ pp, spanning the threshold.
+
+\textbf{Evaluating a generative model when errors cancel.}
+At 32 steps, choosing the model whose rare frequency was closest to the data would have selected the deliberately biased model.
+The same comparison at 512 steps favoured the correct one.
+For the biased model, the 95\% interval for the error included zero at 32 steps ($[-0.14,0.71]$ pp) but lay entirely below zero at 512 steps ($[-1.36,-0.57]$ pp).
+Only the sampling budget changed.
+The short run added rare labels that the biased model tended to omit, so reducing sampling error exposed the model error.
+This is a constructed failure case, not evidence that trained networks routinely make compensating errors.
+
+We would evaluate each model at the intended deployment budget and again with a much longer run from the same starts.
+Comparing the two runs measures how sensitive the reported frequency is to the sampler.
+Comparing both with independent data tests whether the model reproduces the target.
+Without that reference, a stable frequency tells us only that the sampler is consistent with its own long run.
+Even agreement at both budgets can hide distortion elsewhere, as the different rankings for rare frequency and sliced Wasserstein distance illustrate.
+
+Our tests use first-order Euler sampling in two dimensions, including the learned digit representation.
+They do not establish a universal step count for images.
+For an application where rare outcomes matter, we would choose the cheapest schedule that meets a stated error tolerance against independent data, then check that the conclusion survives a larger sampling budget.

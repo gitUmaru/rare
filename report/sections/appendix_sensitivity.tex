@@ -6,7 +6,7 @@ The rare label requires both to be positive.
 Within each circular Gaussian these coordinates are independent with variance $\sigma_0^2$.
 The rare component has mean $s/\sqrt{2}$ in both coordinates, while each common component has one positive and one negative mean of this magnitude.
 With $a=s/(\sqrt{2}\sigma_0)$ the respective probabilities of a rare label are $\Phi(a)^2$ and $\Phi(a)\Phi(-a)$.
-Weighting by $w$ and $1-w$ gives Eq.~\eqref{eq:rare-rate}.
+Weighting by $w$ and $1-w$ gives the exact target in Eq.~\eqref{eq:rare-rate}.
 
 \subsection{Monte Carlo uncertainty on the final cases}
 \label{app:uncertainty}
@@ -41,6 +41,8 @@ The sample standard deviations of the errors across seeds are 0.24 and 1.28 pp, 
 \label{tab:seed-rates}
 \end{table}
 
+Table~\ref{tab:final} in the main text reports the corresponding three-seed means and paired differences.
+\FloatBarrier
 \subsection{Original final sensitivity comparison}
 \label{app:sensitivity-details}
 The original gate uses the fourth checkpoint at $v_0=1$ on the eight-step \texttt{two\_piece} grid.
@@ -73,10 +75,21 @@ The last two columns give disagreements per 5,000 starts and mean evaluations pe
 \label{app:diagnostic-details}
 For TID we use 5,000 points per sample and set the neighbourhood radius to the fifth percentile of pairwise distances among 1,500 reference points.
 We exclude self-neighbours and use a standard Hill estimator on the largest 10\% of positive neighbour counts.
+We subtract the generated sample's estimated tail index from the clean reference index.
+Large positive values indicate more local concentration in the generated sample.
 We treat this as an adaptation, not a verified reproduction of the precise estimator in Zhang et al.~\cite{zhang2025collapseerrorsinduceddeterministic}.
 For the schedule sweep, sliced Wasserstein distance averages absolute differences between sorted projected coordinates along 32 directions, using 20,000 points per distribution.
 
-Table~\ref{tab:policies} compares the learned-grid policies.
+The schedule network provides separate grids at 4, 8, 16 and 32 steps.
+For larger budgets we subdivide each 32-step interval evenly in $\sqrt v$.
+For the 16-step trial paths and 128-step refinements we instead subdivide the four remaining intervals after the saved fourth step of the eight-step grid.
+Let $\ell$ denote the binary rare label and $\operatorname{finish}$ the 16-step continuation.
+Equation~\eqref{eq:sensitivity} compares each perturbed label to the unperturbed continuation, not to the fast label or the fine reference.
+Here $K=4$, $\sigma=0.35$, and $\Phi_{v_0}$ is a label, distinct from the normal cumulative distribution function.
+If two copies change label then $S=0.5$; we refine whenever $S\geq0.25$.
+With fractions $f$ and $g$ of all starts checked and refined, respectively, the cost is $8+80f+128g$ score evaluations per start.
+The 1,024-step run is used for evaluation only.
+Table~\ref{tab:policies} compares the learned-grid policies, with NFE denoting the number of score evaluations per start.
 The cached four-step prefix is part of the eight-step cost and is not recomputed.
 For example, one gate costs 22.9024 evaluations per start.
 We assign 2,843 starts to the 16-step grid and 2,157 to the 32-step grid, matching exactly $114{,}512$ evaluations over all starts.
@@ -110,7 +123,9 @@ Each trained grid is reused without further training.}
 
 \subsection{Estimating the smallest stable budget}
 \label{app:pilot}
-We alternate cases in the development manifest to form a fitting set and a check set of six cases each.
+We use all 12 development cases for fitting and no final cases.
+Here $r_N$ denotes the rare rate in percent after $N$ steps with the exact score and SchedulerNet.
+We test 4, 8, 16, 32, 64, 128 and 256 steps.
 On the fitting set let $D_N$ be the mean of $r_N-r_{256}$, and normalize by $h_N=D_N/D_8$.
 For a new case we assume only for prediction that its gap follows the shape $h_N$ multiplied by an unknown scale $a$.
 Subtracting the predicted gaps at eight and 16 steps removes the unknown long-run rate.
@@ -119,17 +134,44 @@ This gives the rule
  a=\frac{r_8-r_{16}}{h_8-h_{16}},\qquad
  \widehat N=\min\{N: |a h_N|\leq 0.5\}.
 \]
-For example, a pilot drop of 2.00 pp gives $a=2.00/(1-0.469)=3.77$ pp.
-The predicted gaps at 32 and 64 steps are 0.75 and 0.30 pp, so we select 64.
+For example, a pilot drop of 2.00 pp gives $a\approx2.00/(1-0.496)=3.97$ pp.
+The predicted gaps at 32 and 64 steps are 0.88 and 0.37 pp, so we select 64.
 We check predictions against every measured budget at or above the proposed minimum, using the case's own 256-step rate.
-The fitting sweep costs $6\times5{,}000\times508=15.24$ million evaluations once, excluding schedule training.
+The fitting sweep costs $12\times5{,}000\times508=30.48$ million evaluations once, excluding schedule training.
 Each new pilot costs $5{,}000\times24=120{,}000$ evaluations.
-This exploratory check reuses development layouts and does not constitute an independent final evaluation.
+The mean gaps at 8, 16, 32 and 64 steps are 3.26, 1.62, 0.72 and 0.30 pp, giving the fixed 64-step comparison.
+We kept the budget grid and tolerance unchanged when refitting with all 12 development cases.
+Only one final prediction changed relative to the earlier six-case fit: for $w=1\%$, $s=2.8$ and seed 942, the prediction increased from 16 to 32 steps.
 
-\paragraph{Reproduction.}
-With the archived M5 and schedule checkpoints, the following commands regenerate the development results, summarize them alongside the archived final records and draw the diagnostic figure without sampling the final cases again.
-\begin{verbatim}
-PYTHONPATH=src python -m experiments.learned_grid_diagnostics
-PYTHONPATH=src python -m utils.summarize_learned_grid_diagnostics
-PYTHONPATH=src python -m utils.plot_diagnostic_triptych
-\end{verbatim}
+\begin{table}[!htbp]
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\hline
+Weight, $s$ & Seed & $r_8-r_{16}$ & Predicted & Required & Gap at prediction [95\% interval] \\
+\hline
+1\%, 2.8 & 940 & 0.84 & 32 & 16 & $0.16\ [0.05,0.27]$ \\
+& 941 & 0.64 & 32 & 16 & $0.18\ [0.06,0.30]$ \\
+& 942 & 0.56 & 32 & 16 & $0.14\ [0.04,0.24]$ \\
+4\%, 1.4 & 940 & 2.10 & 64 & 64 & $0.34\ [0.18,0.50]$ \\
+& 941 & 1.60 & 64 & 64 & $0.34\ [0.18,0.50]$ \\
+& 942 & 1.68 & 64 & 64 & $0.46\ [0.27,0.65]$ \\
+\hline
+\end{tabular*}
+\caption{Final-case results for the pilot fitted on all 12 development cases.
+Gaps are differences in pp from the case's own 256-step rate, paired by start.
+The required budget is the smallest tested step count meeting the empirical tolerance from then on.
+Intervals at the selected budgets are pointwise, not guarantees after selection.}
+\end{table}
+
+\subsection{Constructing a controlled model error}
+With a multiplier $b$ the score uses weights $(0.49,0.49,0.02b)/(0.98+0.02b)$ throughout sampling.
+We normalize once before sampling, leaving the original reference and initial points unchanged.
+For clean reference rate $p$ in percent, adding and subtracting $r_{512}$ gives
+\[
+ r_N-p=(r_N-r_{512})+(r_{512}-p).
+\]
+The first term measures the effect of increasing the step count and the second is the remaining discrepancy, including any error at 512 steps.
+The identity does not imply that numerical error is independent of the model.
+With $b=0.5$ the mean error goes from $+0.29$ pp $[-0.14,0.71]$ at 32 steps to $-0.96$ pp $[-1.36,-0.57]$ at 512 steps.
+With $b=1$ the corresponding errors are $+1.15$ pp $[0.70,1.60]$ and $0.00$ pp $[-0.42,0.42]$.
+The half-weight mean changes sign between 32 and 64 steps, and the quarter-weight mean between 16 and 32 steps.

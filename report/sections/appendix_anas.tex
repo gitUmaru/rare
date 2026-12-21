@@ -3,10 +3,9 @@
 \subsection{Baseline reproduction}
 \label{app:m0}
 
-Table~\ref{tab:m0} shows again the results of the experiments for the 12 development cases with the starter's exact score and using the Euler sampler.
-For all cases up to a budget of 64 steps the rare region is over-produced.
-The error decreases with increasing number of steps.
-The \texttt{quadratic} schedule converges better than \texttt{uniform}.
+Table~\ref{tab:m0} compares Euler sampling with the exact score across the 12 development cases.
+At four, eight and 32 steps, both schedules overproduce rare labels in every geometry on average.
+Quadratic spacing gives the smaller excess in each comparison.
 
 \begin{table}[h]
 \centering
@@ -30,10 +29,9 @@ rare 8\%, sep 2.0 & 8.0 & 17.3 & 14.0 & 9.9 & 8.4 & 13.8 & 11.2 & 9.0 & 8.4 \\
 \subsection{Learned score network}
 \label{app:m5}
 
-Table~\ref{tab:m5-settings} contains the parameters for training and network.
-During sampling if the variance of noise was smaller than $10^{-3}$ then it is increased to $10^{-3}$.
-This will affect the score of noisy data by less than 1\% because the score of noisy data is dependent on $0.1225 + v$.
-No overfitting occurred as there was no rise in loss for 10\% holdout from training data for all 12 cases.
+M5 predicts the added noise $\varepsilon$ for $x=x_0+\sqrt v\,\varepsilon$, giving a score target of $-\varepsilon/\sqrt v$.
+We clamp variances below $10^{-3}$ to this minimum in both the network input and score conversion.
+We use the same settings (Table~\ref{tab:m5-settings}) for each development and final case, fitting a separate network on each case's own training split.
 
 \begin{table}[h]
 \centering
@@ -57,7 +55,7 @@ Checkpoint & one per case, reused for every comparison \\
 In Table~\ref{tab:m5} both errors are presented individually.
 Figure~\ref{fig:m5-steps} shows both errors for each budget.
 Figure~\ref{fig:m5-probe} shows the noise level at which the network does worst.
-The relative squared error to the exact score is under $0.003$ for noise variances of at least $0.1$ and approximately $0.05$ for variance $10^{-3}$ which is the low noise side where according to the sensitivity analysis most of the damage occurs for overlapping blobs.
+The relative squared error to the exact score is under $0.003$ for noise variances of at least $0.1$ and approximately $0.05$ for variance $10^{-3}$ at the low-noise end of training.
 
 \begin{table}[h]
 \centering
@@ -93,14 +91,31 @@ rare 8\%, sep 2.0 & $+0.38$ & $+0.51$ & $+5.98$ & $+6.06$ \\
 
 \FloatBarrier
 \subsection{Learned schedules at every budget}
-\label{app:bric}
+\label{app:schedules}
+For each budget $N$, we convert $N$ adjustable numbers into positive fractions summing to one using a softmax.
+Multiplying by four gives the step sizes in $\sqrt v$.
+For each geometry $b$, let $d_c(x)$ be the distance to the nearer common centre and $d_r(x)$ the distance to the rare centre.
+For a batch of $M$ samples $x_{bj}(\theta)$ produced by the Euler sampler with the proposed schedule, we use
+\[
+ \tilde q_b(\theta)=\frac{1}{M}\sum_{j=1}^{M}
+ \frac{1}{1+\exp\!\left(-[d_c(x_{bj})^2-d_r(x_{bj})^2]/(\tau s_b^2)\right)}.
+\]
+This label exceeds one half exactly when the rare centre is closer.
+During training $\tau$ decreases geometrically from 0.2 to 0.02.
+We differentiate the mean squared error in Section~3.3 through the Euler steps and use the binary nearest-centre rule for evaluation.
+SchedulerNet has two hidden layers of 64 units with SiLU activations.
+Both reusable schedules train on fresh three-component mixtures with $s$ and $w$ sampled independently and uniformly on a log scale over the sweep ranges.
+The final parameter pairs lie within these ranges but are not training cases.
+We train with Adam for 1,500 updates using $B=4$ geometries and $M=4{,}096$ initial samples per geometry at each update.
+At eight steps this costs $1{,}500\times4\times4{,}096\times8=196{,}608{,}000$ score evaluations, excluding differentiation costs.
+No extra score evaluations are needed to select steps after training.
 
 \begin{table}[h]
 \centering
 \small
 \begin{tabular}{c c c c c}
 \hline
-Steps & Best hand-made (\texttt{two\_piece}) & Shared & Network & Upper bound (per layout) \\
+Steps & Best hand-made (\texttt{two\_piece}) & Shared & Network & Separate fit per geometry \\
 \hline
 4 & 5.46 & 5.22 & 4.78 & 4.76 \\
 8 & 2.91 & 2.67 & 2.43 & 2.42 \\
@@ -109,26 +124,34 @@ Steps & Best hand-made (\texttt{two\_piece}) & Shared & Network & Upper bound (p
 \hline
 \end{tabular}
 \caption{Mean absolute rare-region error (percentage points) over the 60 sweep layouts, 100,000 fresh starting points per layout, exact score.}
-\label{tab:bric-budgets}
+\label{tab:all-budgets}
 \end{table}
 
 \begin{figure}[h]
 \centering
 \includegraphics[width=\linewidth]{../figures/learned_schedule_performance.png}
 \caption{Worst and median rare-region error over the 60 sweep layouts, and median sliced Wasserstein distance, for the eight hand-made schedules (dashed) and the three learned ones (solid).}
-\label{fig:bric-perf}
+\label{fig:schedule-perf}
 \end{figure}
 
 \FloatBarrier
-\subsection{Transfer to five components and MNIST}
+\subsection{Transfer to MNIST}
 \label{app:transfer}
+The MNIST encoder has three convolutional layers, a 128-unit layer and a two-coordinate output.
+A decoder reverses the mapping.
+We train for 12 epochs with Adam using both image reconstruction and clustering around class centres.
+For Figure~\ref{fig:transfer} we reuse the latent score model and the schedules trained on three-component mixtures.
+We scale the learned schedule increments in noise standard deviation from a total of 4 to 8 because the initial noise variance is 64 rather than 16.
+There is no unique mapping of ten digit groups to two mixture parameters.
+We use the distance from the seven centre to the nearest other centre divided by $2\sqrt{2}$, giving $s=1.915$.
+The factor of two adjusts for the noise scale and $\sqrt{2}$ converts centre distance to the separation used in training.
+We clip the observed seven frequency of $125/53{,}860=0.232\%$ to the training minimum $w=0.5\%$.
+These inputs are proxies, not fitted parameters of the MNIST distribution.
 
-\begin{figure}[h]
-\centering
-\includegraphics[width=\linewidth]{../figures/learned_schedule_five.png}
-\caption{Five-component data (four common blobs and one rare): signed rare-region error against steps for three hand-made schedules (dashed), the two schedules learned on three-component data (solid) and a schedule tuned on each five-component layout (dotted). Mean over three seeds.}
-\label{fig:five}
-\end{figure}
+For seeds 0, 1 and 2, the 512-step reference rates are 0.32\%, 0.22\% and 0.36\%.
+SchedulerNet's eight-step errors are 0.36, 0.64 and 0.38 pp.
+Its paired differences from quadratic spacing are $+0.02$, $+0.02$ and $-0.06$ pp.
+Figure~\ref{fig:mnist} adds the shared schedule to the same comparison.
 
 \begin{figure}[h]
 \centering

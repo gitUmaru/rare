@@ -1,0 +1,91 @@
+\subsection{Shared data and evaluation}
+Our three Gaussian mixture components have independent coordinates with standard deviation $\sigma_0=0.35$.
+The centres $(\pm s,0)$ each have weight $(1-w)/2$ and $(0,s)$ has weight $w$.
+Points closest to $(0,s)$ form the rare region $x_2>|x_1|$, with probability (Appendix~\ref{app:rare-rate})
+\begin{equation}
+ p=(1-w)\Phi(a)\Phi(-a)+w\Phi(a)^2,\qquad a=\frac{s}{\sqrt{2}\sigma_0}.
+ \label{eq:rare-rate}
+\end{equation}
+Here $\Phi$ is the standard normal cumulative distribution function.
+The first term in Eq.~\eqref{eq:rare-rate} counts common points in the rare region.
+At $w=2\%$ and $s=0.8$, overlap raises the target to 6.7\%.
+
+We draw initial samples from the mixture with Gaussian noise of variance $v=16$ added.
+At noise level $v$, component $k$ has centre $\mu_k$, weight $w_k$ and density $g_{k,v}$ with variance $\sigma_0^2+v$ per axis.
+The noisy density $p_v=\sum_k w_k g_{k,v}$ has exact \emph{score}
+\begin{equation}
+ \nabla_x\log p_v(x)=\sum_{k=1}^3\frac{w_k g_{k,v}(x)}{p_v(x)}\frac{\mu_k-x}{\sigma_0^2+v}.
+ \label{eq:score}
+\end{equation}
+In Eq.~\eqref{eq:score}, each component pulls towards its centre according to its share of the local density.
+
+Development crosses $w=2\%,8\%$ with $s=0.8,2.0$; final testing uses $(w,s)=(1\%,2.8),(4\%,1.4)$.
+Three seeds give 12 development and six final cases, each with 6,000 training, 50,000 clean reference and 5,000 shared initial samples.
+We report generated minus reference rates in percentage points (pp), paired comparisons and 95\% Monte Carlo intervals (Appendix~\ref{app:uncertainty}).
+
+\subsection{Separating rarity, geometry and step placement}
+We follow the probability flow $dx/dv=-\tfrac12\nabla_x\log p_v(x)$ from $v=16$ to zero.
+Euler's method holds the score fixed for one step.
+A \emph{schedule} sets where we evaluate it.
+Uniform and quadratic schedules space evaluations evenly in $v$ and $\sqrt v$, respectively.
+The latter takes shorter steps near zero; a two-piece schedule puts half the steps below $v=1$.
+
+We cross ten separations from 0.4 to 4.0 with six weights from 0.5\% to 20\%.
+We test eight schedules at 4, 8, 16 and 32 steps using 100,000 initial samples per geometry and Eq.~\eqref{eq:rare-rate}.
+To check for variance inflation, we fit mixtures by expectation maximization (EM) with fixed centres, repeating the analysis with 100 random four-step schedules (Appendix~\ref{app:design}).
+
+\subsection{Optimizing the discretization schedule}
+SchedulerNet maps $(s,w)$ to $N$ step sizes.
+We train its parameters $\theta$ on $B$ random geometries per update, minimizing squared error between the mean smoothed rare label $\tilde q_b$ after $N$ steps and the analytical probability $p_b$ from Eq.~\eqref{eq:rare-rate}:
+\[
+ \mathcal L(\theta)=\frac{1}{B}\sum_{b=1}^{B}\bigl(\tilde q_b(\theta)-p_b\bigr)^2.
+\]
+We use binary labels at evaluation and compare with one shared schedule and separate fits per geometry.
+At eight steps, training each reusable method costs 197 million evaluations once, then eight per sample (Appendix~\ref{app:schedules}).
+
+\clearpage
+\subsection{Separating sampler error from model error}
+Even with the exact score, a large step can leave a sample too far from the centre.
+With a learned score, even the initial direction can be wrong.
+To isolate the effect of that change, we train one noise-conditioned network, M5, per case and reuse it across schedules (Appendix~\ref{app:m5}).
+SchedulerNet chooses \emph{when} to evaluate the score; M5 estimates \emph{which way} to move.
+
+Let $r_N$ be the percentage labelled rare after $N$ steps with M5, $r_N^*$ the corresponding percentage with the exact score, and $p_{\rm ref}$ the clean reference percentage.
+Adding and subtracting $r_N^*$ gives
+\begin{equation}
+ r_N-p_{\rm ref}=\underbrace{(r_N^*-p_{\rm ref})}_{\text{sampling error with exact score}}
+ +\underbrace{(r_N-r_N^*)}_{\text{effect of replacing the score}}.
+ \label{eq:errors}
+\end{equation}
+The second term in Eq.~\eqref{eq:errors} includes any interaction between model and sampler.
+It need not stay constant as we change the step count.
+
+Before examining final outcomes, we fixed the settings and predicted overproduction at eight uniform steps, a reduction with quadratic spacing, and a change below 1 pp when substituting M5 at eight uniform steps.
+We also tested whether subtracting M5's 1,024-step error brought its error within 1 pp of the exact-score error at each budget (Appendix~\ref{app:protocol}).
+The final learned-schedule and batch-budget tests came later.
+
+\subsection{Generalization and overall distribution quality}
+For MNIST we retain 2\% of the handwritten sevens, leaving 125 among 53,860 images.
+An autoencoder represents each digit by two coordinates from which it reconstructs the image.
+We train a diffusion model on these coordinates and compare the fraction of points closest to the seven centre with the model's own 512-step rate (Appendix~\ref{app:transfer}).
+
+A sampler could hit the target rare frequency while distorting everything else.
+We measure overall quality by projecting samples onto lines and averaging distances between corresponding sorted points (sliced Wasserstein distance).
+TID checks local concentration by comparing unusually large neighbour counts with those in the reference sample (Appendix~\ref{app:diagnostic-details}).
+
+\subsection{Choosing which samples need more steps}
+Rather than spend the same effort on every point, we test for unstable labels using local stochastic perturbations.
+We compare eight SchedulerNet steps with a high-resolution numerical reference: 1,024 uniform steps using the same score and initial sample.
+
+For each fast rare label we revisit the point $x$ saved after four steps at variance $v_0$.
+Let $\Phi_{v_0}(x)=\ell(\operatorname{finish}(x))$ be the binary rare label after a 16-step continuation.
+We compare it with $K=4$ independently perturbed continuations, using $\sigma=0.35$:
+\begin{equation}
+ S(x,v_0)=\frac1K\sum_{k=1}^K\big|\Phi_{v_0}(x)-\Phi_{v_0}(x+\delta_k)\big|,\qquad
+ \delta_k\sim\mathcal N\!\left(0,0.2^2(\sigma^2+v_0)I\right).
+ \label{eq:sensitivity}
+\end{equation}
+Equation~\eqref{eq:sensitivity} gives the fraction of perturbations that change the label.
+If $S\geq0.25$, our \emph{gate} continues the unperturbed point for 128 steps.
+We charge all five trial paths and every rerun.
+The ordinary sampler randomly assigns adjacent SchedulerNet budgets to match this total without using labels.
