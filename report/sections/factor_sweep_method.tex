@@ -1,0 +1,26 @@
+\subsection{Factor Sweep}
+In this experiment, we generate samples for a Gaussian mixture of one rare and two common regions using its probability flow ODE and explicit Euler discretization. The means of the common components are at $(-s, 0)$ and $(s, 0)$ and the rare mean is at $(0, s)$ where $s$ denotes the separation. Each mixture component has a base variance of 4. To generate noisy samples, we add noise, $z\sim \mathcal{N}(0, 16)$ to each point of the mixture. The exact probability flow ODE for this specific distribution is the following:
+\begin{equation}
+    \frac{d\mathbf{x}}{dv}
+    = -\frac{1}{2}\nabla_{\mathbf{x}}\log p_v(\mathbf{x})
+    =
+    \frac{1}{2(\sigma_0^2+v)}
+    \frac{
+    \displaystyle\sum_{k=1}^{K}
+    w_k(\mathbf{x}-\boldsymbol{\mu}_k)
+    \exp\!\left(-\frac{\|\mathbf{x}-\boldsymbol{\mu}_k\|^2}
+    {2(\sigma_0^2+v)}\right)
+    }{
+    \displaystyle\sum_{k=1}^{K}
+    w_k
+    \exp\!\left(-\frac{\|\mathbf{x}-\boldsymbol{\mu}_k\|^2}
+    {2(\sigma_0^2+v)}\right)
+    }.
+\end{equation}
+Here $w_k$ and $\mu_k$ are the component weights and component means respectively. $\sigma_0$ is the base variance of the components i.e. the variance of the components in the true distribution. $v$ is the current added noise variance on top of base variance.
+
+Each layout can be denoted as a tuple $(s, w)$ where $s$ is the separation and $w$ is the weight of the rare component. We generate samples for all layouts $(s, w)$ with $s \in (0.4, 0.6, 0.8, 1.0, 1.2, 1.6, 2.0, 2.4, 3.2, 4.0)$ and $r \in (0.005, 0.01, 0.02, 0.05, 0.1, 0.2)$. We discretize with 4, 8, 16, 32 steps for all hand-designed and learned schedules mentioned above. For each layout and step count, we measure the signed absolute error of the rare region probability, $q-p$. Here $q$ is the observed probability percentage of the rare region and $p$ is the expected probability percentage of the rare region calculated analytically.
+\[
+    p=(1-w)\Phi(a)\Phi(-a)+w\Phi(a)^2
+\]
+where $a=\frac{s}{\sqrt{2}\sigma}$, $\Phi$ is the standard normal CDF and $w$ is the weight of the rare region. We are dividing the plane according to the nearest-mean i.e. points closest to the rare mean constitutes the rare region. The purpose of this experiment is to confirm which factors influence the rare region over-representation in the generated samples. Results are discussed in Section ~\ref{sec:factors_behind_rare_over_representation}.
