@@ -1,39 +1,44 @@
 \subsection{Factor sweep}
 \label{app:factor_sweep}
-Figure~\ref{fig:toy} varies step count for one schedule; Figure~\ref{fig:schedules} varies step positions at a fixed count.
-Each curve holds the rare weight fixed.
-\begin{figure}[!htbp]
+Figure~\ref{fig:factor-sweep-signed-error-hand-designed} extends the quadratic comparison in Figure~\ref{fig:toy} to all eight hand-designed schedules and four step counts.
+\begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth]{../figures/factor-sweep-signed-error-hand-designed.pdf}
-\caption{Signed rare-rate error in percentage points across the eight hand-designed schedules at eight steps.}
-\label{fig:schedules}
+\includegraphics[width=.90\linewidth]{../figures/factor-sweep-signed-error-hand-designed.png}\par
+\caption{Signed rare-region error in percentage points for all eight hand-designed schedules.
+Each curve holds the rare weight fixed as separation varies.}
+\label{fig:factor-sweep-signed-error-hand-designed}
 \end{figure}
-\FloatBarrier
+\clearpage
 \subsection{Fitted variance across geometries}
 \label{app:variance_heatmap_hand_designed}
-The hand-designed schedules use the 60 sweep geometries.
-For random schedules, the displayed grid instead crosses six separations (0.4, 1, 2, 3, 4 and 5) with five weights (0.5, 2, 5, 10 and 20 percent).
-Each row of three heatmaps uses one schedule; its noise standard deviations appear above the row.
-The ranges in the main text refer to schedules S008 and S087.
-\begin{figure}[!htbp]
+Figure~\ref{fig:clean-comparison} compares the generated samples with clean data on a common scale.
+Figure~\ref{fig:common_blobs_variance_hand_designed} shows how the fitted variances change across schedules and geometries.
+\begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth]{../figures/common_blobs_variance_hand_designed.png}
-\caption{Variance of the two fitted common components relative to their clean variance, $0.35^2$, for four and 32 evaluations (NFE) per sample.}
+\includegraphics[width=\linewidth]{plots/toy.pdf}\par
+\caption{Clean and generated samples at $s=2$ and $w=2\%$, with 10,000 points per panel.
+The shaded wedge determines the rare label independently of the sampled component colour.}
+\label{fig:clean-comparison}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../figures/common_blobs_variance_hand_designed.png}\par
+\caption{Variance heatmaps for hand-designed schedules at four and 32 steps.
+Each cell shows fitted variance per axis for a common component, not a ratio to the clean variance of $0.35^2$.
+The heatmaps show ten separations and five of the six sweep weights.}
+\label{fig:common_blobs_variance_hand_designed}
 \end{figure}
 \clearpage
 \subsection{Random four-step schedules}
 \label{app:variance_heatmap_random_schedule}
-\begin{figure}[!htbp]
+Figure~\ref{fig:variance_heatmap_for_random_schedules} shows three random schedules across six separations and five rare weights.
+The noise standard deviations appear above each row.
+\begin{figure}[H]
 \centering
-\includegraphics[width=.96\linewidth]{../figures/S008.png}
-\includegraphics[width=.96\linewidth]{../figures/S068.png}
-\includegraphics[width=.96\linewidth]{../figures/S074.png}
+\includegraphics[width=.95\linewidth]{../figures/S008.png}\par
+\includegraphics[width=.95\linewidth]{../figures/S068.png}\par
+\includegraphics[width=.95\linewidth]{../figures/S074.png}\par
 \caption{Fitted variances under three random schedules, with the left, right and rare components in separate columns.
 Darker cells mean higher variance within a panel; colour scales differ.}
-\end{figure}
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=.96\linewidth]{../figures/S083.png}
-\includegraphics[width=.96\linewidth]{../figures/S087.png}
-\caption{Two further random schedules on the same geometries, with the same columns.}
+\label{fig:variance_heatmap_for_random_schedules}
 \end{figure}

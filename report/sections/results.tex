@@ -5,27 +5,25 @@ Here separation matters more for absolute error, while rarity magnifies relative
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=.97\linewidth]{../figures/rare_signed_error_quadratic.pdf}\par
-\includegraphics[width=\linewidth]{plots/toy.pdf}\par
-\caption{\textbf{Top:} Quadratic sampling across 60 geometries, one curve per rare weight.
-\textbf{Bottom:} Clean and generated samples at $s=2$, $w=2\%$ (10,000 per panel).
-Colours denote component draws (blue and green common, red rare); the shaded wedge alone defines the rare label.}
+\includegraphics[width=.93\linewidth]{../figures/factor-sweep-signed-error-quadratic.png}\par
+\includegraphics[width=.93\linewidth]{../figures/s2.0_w0.02_uniform_quadratic.png}\par
+\caption{\textbf{Top:} Generated minus target rare frequency ($q-p$) at 4, 8 and 32 score evaluations (NFE).
+\textbf{Bottom:} Fitted components at $s=2$, $w=2\%$ (10,000 samples per panel).
+The upper wedge defines the rare label regardless of colour.}
 \label{fig:toy}
 \end{figure}
 
 With quadratic spacing, the excess generally peaks near $s=1$ (Figure~\ref{fig:toy}, top).
 At $w=2\%$ and $s=1$, it falls from 12.55 pp at four steps to 7.00 at eight and 1.89 at 32.
 
-The bottom row shows why spread matters.
-At four uniform steps, 1,385 points lie in the wedge, of which 1,128 are assigned to the fitted common components.
-At 32 steps those counts fall to 382 and 93.
-The fitted variance of the left component falls from 1.43 to 0.30, compared with 0.12 in the clean data.
-For a single Gaussian, Euler steps provably leave too much variance: four uniform steps give $10.60$ times the clean variance, versus $5.29$ with quadratic spacing (Appendix~\ref{app:broadening}).
-The mixture evidence is empirical because the components interact.
+Of 1,385 points in the wedge after four uniform steps, 1,128 are assigned to common components (Figure~\ref{fig:toy}, bottom).
+At 32 steps these counts fall to 382 and 93 as the left component's fitted variance falls from 1.43 to 0.30 (clean: 0.12).
+For one Gaussian, four Euler steps inflate variance by a factor of $10.60$ with uniform spacing and $5.29$ with quadratic spacing (Appendix~\ref{app:broadening}).
+This proof does not extend directly to interacting mixture components.
 
 \subsection{Variation across geometries at fixed step positions}
-For one random four-step schedule, the left component's fitted variance ranged from 0.52 to 0.64 across geometries; for another it ranged from 0.74 to 0.92 (Appendix~\ref{app:variance_heatmap_random_schedule}).
-These disjoint ranges motivated testing a single schedule across geometries.
+The left component's fitted variance ranged from 0.52 to 0.65 for S008 and 0.61 to 0.78 for S074 (Appendix~\ref{app:variance_heatmap_random_schedule}).
+The lower range for S008 motivated testing one schedule across geometries.
 
 \clearpage
 \subsection{Learning a schedule and testing it with a learned score}
