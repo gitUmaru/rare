@@ -10,6 +10,6 @@ We start with a known Gaussian mixture and count a point as rare if it lands in 
 This lets us study sampling error alone before introducing model error.
 
 We make three contributions.
-\textbf{First}, we vary rarity and geometry independently to distinguish what drives absolute error from what magnifies relative error.
-\textbf{Second}, we optimize the discretization schedule, the placement of a fixed number of steps, and test whether the gains persist with a learned model.
-\textbf{Third}, we test whether diagnostics save work on individual points or whole batches and show how opposing errors can mask a biased model.
+{First}, we vary rarity and geometry independently to distinguish what drives absolute error in the exact score model from what magnifies relative error in a learned model.
+{Second}, we optimize the discretization schedule, the placement of a fixed number of steps, and test whether the gains persist with a learned model.
+{Third}, we test whether diagnostics save work on individual points or whole batches and show how opposing errors can mask a biased model.
