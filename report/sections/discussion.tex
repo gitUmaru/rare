@@ -1,7 +1,7 @@
 A fast sampler can substantially overproduce rare outcomes even when the model is correct.
 In our three-component mixtures, changing the distance between groups had a larger effect on the number of extra rare labels than changing the rare weight tenfold.
 The weight still matters: the same excess can be a small fraction of one target and several times another.
-We would therefore report both the percentage-point error and the generated frequency relative to the target.
+We would therefore report both the percentage-point error and its Monte Carlo uncertainty.
 
 The fitted components suggest why the error peaks at intermediate separations.
 When groups are far apart, even a substantial increase in their spread may leave most points on the correct side of the boundary.
