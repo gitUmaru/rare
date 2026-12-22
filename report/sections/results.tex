@@ -1,5 +1,5 @@
 \subsection{How geometry and rarity change the error}
-At $w=2\%$, increasing $s$ from 0.8 to 2.0 cuts the excess with eight uniform steps from 13.7 to 6.7 pp.
+The signed rare-rare error denotes the absolute difference between sampled rare region probability and true rare region probability calculated analytically according to Equation~\ref{eq:rare-rate}. At $w=2\%$, increasing $s$ from 0.8 to 2.0 cuts the excess with eight uniform steps from 13.7 to 6.7 pp.
 At $s=1.6$, increasing $w$ tenfold from 0.5\% to 5\% changes the excess from 10.2 to 9.4 pp, yet the generated rate falls from 19.2 times the target to 2.9 times the target.
 Here separation matters more for absolute error, while rarity magnifies relative error.
 
@@ -16,14 +16,14 @@ Colours denote component draws (blue and green common, red rare); the shaded wed
 With quadratic spacing, the excess generally peaks near $s=1$ (Figure~\ref{fig:toy}, top).
 At $w=2\%$ and $s=1$, it falls from 12.55 pp at four steps to 7.00 at eight and 1.89 at 32.
 
-Of 1,385 points in the wedge after four uniform steps, 1,128 are assigned to common components (Figure~\ref{fig:toy}, bottom).
+Of 1,385 points in the rare region after four uniform steps, 1,128 are assigned to common components (Figure~\ref{fig:toy}, bottom).
 At 32 steps these counts fall to 382 and 93 as the left component's fitted variance falls from 1.43 to 0.30 (clean: 0.12).
 For one Gaussian, four Euler steps inflate variance by a factor of $10.60$ with uniform spacing and $5.29$ with quadratic spacing (Appendix~\ref{app:broadening}).
 This proof does not extend directly to interacting mixture components.
 
 \subsection{Variation across geometries at fixed step positions}
-The left component's fitted variance ranged from 0.52 to 0.65 for S008 and 0.61 to 0.78 for S074 (Appendix~\ref{app:variance_heatmap_random_schedule}).
-The lower range for S008 motivated testing one schedule across geometries.
+Both common components have a very similar variances across layouts for a fixed schedule (Appendix~\ref{app:variance_heatmap_random_schedule}).
+This indicates to the existence a common optimal schedule that results is low variances of common components across all layouts and subsequently less rare region error.
 
 \clearpage
 \subsection{Learning a schedule and testing it with a learned score}

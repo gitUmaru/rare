@@ -25,14 +25,15 @@ The heatmaps show ten separations and five of the six sweep weights.}
 \clearpage
 \subsection{Random four-step schedules}
 \label{app:variance_heatmap_random_schedule}
+Observing the variance heatmaps of the random schedules, we observe that, for the common components, their variance across layouts are very close to each other for a fixed random schedule. This leads us to hypothesize that, if the schedule is fixed then the variance of the common components of the generated samples is approximately constant across layouts i.e. has a very low variance. The statement can be more rigorously rephrased as the following - the distribution of the variances of the common components of the generated samples across all layouts is a random function of the schedule with a very low variance. As observed from the results of ~\ref{sec:what_decomposed_clusters_show}, variance of the common components is a major factor behind rare over-representation. Thus if we can find a schedule that results in low variance for common components for all layouts, it would be a good enough general schedule for all layouts. This hypothesis is further strengthened in the learned schedule experiments in the upcoming sections.
+
 Figure~\ref{fig:variance_heatmap_for_random_schedules} shows three random schedules across six separations and five rare weights.
 The noise standard deviations appear above each row.
 \begin{figure}[H]
 \centering
 \includegraphics[width=.95\linewidth]{../figures/S008.png}\par
 \includegraphics[width=.95\linewidth]{../figures/S068.png}\par
-\includegraphics[width=.95\linewidth]{../figures/S074.png}\par
-\caption{Fitted variances under three random schedules, with the left, right and rare components in separate columns.
+\caption{Fitted variances under two random schedules, with the left, right and rare components in separate columns.
 Darker cells mean higher variance within a panel; colour scales differ.}
 \label{fig:variance_heatmap_for_random_schedules}
 \end{figure}
