@@ -38,6 +38,4 @@ Comparing both with independent data tests whether the model reproduces the targ
 Without that reference, a stable frequency tells us only that the sampler is consistent with its own long run.
 Even agreement at both budgets can hide distortion elsewhere, as the different rankings for rare frequency and sliced Wasserstein distance illustrate.
 
-Our tests use first-order Euler sampling in two dimensions, including the learned digit representation.
-They do not establish a universal step count for images.
-For an application where rare outcomes matter, we would choose the cheapest schedule that meets a stated error tolerance against independent data, then check that the conclusion survives a larger sampling budget.
+\textbf{Limitations}: Experiments were restricted to 2D Gaussian mixtures and a 2D MNIST latent space. Only first-order Euler sampling was evaluated, leaving higher-order solvers unexplored. The variance based explanation for rare region error does not hold up for very close separations.
